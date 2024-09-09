@@ -15,7 +15,7 @@ let espacamento = 60;
 let compostos = [];
 
 function setup() {
-  createCanvas(screenWidth, screenHeight);
+  const canvas = createCanvas(screenWidth, screenHeight);
   background(220);
   myMenu.addItem(new Header(headerX, headerY, myMenu.w, 20, "SISMA WEB", (dx, dy) => { myMenu.shift(dx, dy); }))
   myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "Inserir", () => { tecla = 'd'; }))
@@ -25,10 +25,11 @@ function setup() {
 }
 
 function mouseClicked() {
+  console.log(compostos);
   if (tecla == 'd') {
     insereComposto();
   } else if (tecla == 'r') {
-    //removeComposto(mouseX, mouseY);
+    removeComposto(mouseX, mouseY);
   } else if (tecla == 'n') {
     //renomeiaComposto(mouseX, mouseY);
   }
@@ -51,6 +52,16 @@ function insereComposto() {
   }
 }
 
+function removeComposto(mx, my) {
+  for (let j = 0; j < compostos.length; j++) {
+    if (dist(mx, 0, compostos[j].x, 0) < 30 && dist(0, my, 0, compostos[j].y) < 20) {
+      console.log("removendo o composto", compostos[j].x, compostos[j].y);
+      compostos.splice(j, 1);
+      break;
+    }
+  }
+}
+
 function getComposto(mx, my) {
   composto = null;
   for (let j = 0; j < compostos.length; j++) {
@@ -60,19 +71,20 @@ function getComposto(mx, my) {
   return composto;
 }
 
-function dentroCanva(){
+function dentroCanva() {
   let mx = mouseX;
   let my = mouseY;
-  return(mx > 30 && mx < (screenWidth) && my > 45 && my < (screenHeight - 45));
+  return (mx > 30 && mx < (screenWidth) && my > 45 && my < (screenHeight - 45));
 }
 
 
 function draw() {
+  background(220);
   let elem = myMenu.interact(mouseX, mouseY);
   if (elem != null)
     elem.mousePress(mouseIsPressed, mouseButton);
   myMenu.draw();
-  for(objetos of compostos){
+  for (objetos of compostos) {
     objetos.show();
   }
 }
