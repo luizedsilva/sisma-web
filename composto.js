@@ -1,4 +1,4 @@
-class Compostos {
+class Composto {
     constructor(x, y, name) {
         this.x = x;
         this.y = y;
@@ -9,10 +9,7 @@ class Compostos {
         this.colorText = color(0);
         this.points = [];
         this.ligacoes = 0;
-        this.compostos = [];
     }
-    
-    
 
     show() {
         push();
@@ -31,20 +28,20 @@ class Compostos {
         pop();
     }
 
-    getComposto(mx, my) {
-        composto = null;
-        xDif = dist(this.x, 0, mx, 0);
-        yDif = dist(0, this.y, 0, my);
-        for (let i = 0; i < this.compostos.length; i++) {
-            if (this.compostos[i].x - this.compostos[i].w / 2 < mx && this.compostos[i].x + this.compostos[i].w / 2 > mx && this.compostos[i].y - this.compostos[i].h / 2 < my && this.compostos[i].y + this.compostos[i].h / 2 > my) {
-                composto = this.compostos[i];
-            }
-        }
-        return composto;
-    }
+    // getComposto(mx, my) {
+    //     composto = null;
+    //     xDif = dist(this.x, 0, mx, 0);
+    //     yDif = dist(0, this.y, 0, my);
+    //     for (let i = 0; i < this.compostos.length; i++) {
+    //         if (this.compostos[i].x - this.compostos[i].w / 2 < mx && this.compostos[i].x + this.compostos[i].w / 2 > mx && this.compostos[i].y - this.compostos[i].h / 2 < my && this.compostos[i].y + this.compostos[i].h / 2 > my) {
+    //             composto = this.compostos[i];
+    //         }
+    //     }
+    //     return composto;
+    // }
 
-    addComposto(mx, my, name) {
-        this.compostos.push(new Composto(mx, my, name));
-    }
+    // addComposto(mx, my, name) {
+    //     this.compostos.push(new Composto(mx, my, name));
+    // }
 
 }
