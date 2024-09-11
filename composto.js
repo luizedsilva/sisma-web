@@ -11,7 +11,28 @@ class Composto {
         this.ligacoes = 0;
     }
 
+    inserePonto(composto) {
+        this.points.push({ i: this, j: composto});
+        composto.points.push({ i: composto, j: this});
+        this.ligacoes++;
+        composto.ligacoes++;
+    }
+
+    //desenhaCompostos()
+
+    //Revisar função show() para ser chamada uma unica vez.
+    //loops ficam fora do show()
+
     show() {
+        push();
+        stroke(0);
+        strokeWeight(2);
+        // console.log("", this.points.length);
+        for (let i = 0; i < this.points.length; i++) {
+            let p = this.points[i];
+            line(this.x, this.y, p.j.x, p.j.y);
+        }
+        pop();
         push();
         fill(this.color);
         noStroke();
@@ -27,21 +48,4 @@ class Composto {
         text(this.name, this.x, this.y);
         pop();
     }
-
-    // getComposto(mx, my) {
-    //     composto = null;
-    //     xDif = dist(this.x, 0, mx, 0);
-    //     yDif = dist(0, this.y, 0, my);
-    //     for (let i = 0; i < this.compostos.length; i++) {
-    //         if (this.compostos[i].x - this.compostos[i].w / 2 < mx && this.compostos[i].x + this.compostos[i].w / 2 > mx && this.compostos[i].y - this.compostos[i].h / 2 < my && this.compostos[i].y + this.compostos[i].h / 2 > my) {
-    //             composto = this.compostos[i];
-    //         }
-    //     }
-    //     return composto;
-    // }
-
-    // addComposto(mx, my, name) {
-    //     this.compostos.push(new Composto(mx, my, name));
-    // }
-
 }
