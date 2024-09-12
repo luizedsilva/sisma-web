@@ -1,5 +1,7 @@
 // Recupera o tamanho da tela do usuário
 
+//MAPA, VIA, COMPOSTOS
+
 const screenWidth = 800;//window.screen.width;
 const screenHeight = 600;//window.screen.height;
 
@@ -16,9 +18,11 @@ let compostos = [];
 let x1, y1, x2, y2;
 let primeiraVez = true;
 var composto1;
+let mapa;
 
 function setup() {
-  const canvas = createCanvas(screenWidth, screenHeight);
+  createCanvas(screenWidth, screenHeight);
+  mapa = new Mapa(screenWidth, screenHeight);
   background(220);
   myMenu.addItem(new Header(headerX, headerY, myMenu.w, 20, "SISMA WEB", (dx, dy) => { myMenu.shift(dx, dy); }))
   myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "Inserir", () => { tecla = 'd'; }))
@@ -32,11 +36,10 @@ function mouseClicked() {
   if (tecla == 'd') {
     insereComposto();
   } else if (tecla == 'r') {
-    removeComposto(mouseX, mouseY);
+    removeComposto();
   } else if (tecla == 'n') {
-    //renomeiaComposto(mouseX, mouseY);
-  }
-  else if (tecla == 'c') {
+    renomeiaComposto();
+  } else if (tecla == 'c') {
     conectaComposto();
   }
 }
@@ -44,24 +47,24 @@ function mouseClicked() {
 function conectaComposto() {
   let mx = mouseX;
   let my = mouseY;
-  let composto = getComposto(mx, my);
+  let composto = mapa.getComposto(mx, my);
   if (composto != null) {
     if (primeiraVez) {
       composto1 = composto;
       primeiraVez = false;
     } else {
       primeiraVez = true;
-      let composto2 = getComposto(mx, my); //trocar composto
-      if (composto2 != composto1 && composto2 != null) {
-        composto1.inserePonto(composto2);
+      let composto2 = composto;
+      if (composto2 != composto1) {
+        composto1.insereVia(composto2);
       }
     }
   }
 }
 
 function mouseDragged() {
-  if (tecla == 'm' && dentroCanva()) {
-    let composto = getComposto(mouseX, mouseY);
+  if (tecla == 'm' && mapa.mouseDentro(mouseX, mouseY)) {
+    let composto = mapa.getComposto(mouseX, mouseY);
     if (composto != null) {
       composto.x = mouseX;
       composto.y = mouseY;
@@ -73,34 +76,36 @@ function mouseDragged() {
 function insereComposto() {
   let mx = mouseX;
   let my = mouseY;
-  let insere = getComposto(mx, my);
-  if (insere == null && dentroCanva()) {
+  let insere = mapa.getComposto(mx, my);
+  if (insere == null && mapa.mouseDentro(mx, my)) {
     let name = prompt("Digite o nome do composto: ", "Composto");
     if (!name) {
       alert("Erro: Composto vazio!");
       return;
     }
-    compostos.push(new Composto(mx, my, name));
+    mapa.compostos.push(new Composto(mx, my, name));
+    console.log(mapa.compostos);
   }
 }
 
-function removeComposto(mx, my) {
-  for (let j = 0; j < compostos.length; j++) {
-    if (dist(mx, 0, compostos[j].x, 0) < 30 && dist(0, my, 0, compostos[j].y) < 20) {
-      console.log("removendo o composto", compostos[j].x, compostos[j].y);
-      compostos.splice(j, 1);
-      break;
+function removeComposto() {
+  let mx = mouseX;
+  let my = mouseY;
+  mapa.removeComposto(mx, my);
+}
+
+function renomeiaComposto() {
+  let mx = mouseX;
+  let my = mouseY;
+  let composto = mapa.getComposto(mx, my);
+  if (composto != null) {
+    let name = prompt("Digite o novo nome do composto: ", composto.name);
+    if (!name) {
+      alert("Erro: Nome vazio!");
+      return;
     }
+    composto.name = name;
   }
-}
-
-function getComposto(mx, my) {
-  composto = null;
-  for (let j = 0; j < compostos.length; j++) {
-    if (dist(mx, 0, compostos[j].x, 0) < 30 && dist(0, my, 0, compostos[j].y) < 20)
-      composto = compostos[j];
-  }
-  return composto;
 }
 
 function dentroCanva() {
@@ -115,7 +120,5 @@ function draw() {
   if (elem != null)
     elem.mousePress(mouseIsPressed, mouseButton);
   myMenu.draw();
-  for (objetos of compostos) {
-    objetos.show();
-  }
+  mapa.show();
 }

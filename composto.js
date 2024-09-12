@@ -7,32 +7,22 @@ class Composto {
         this.h = 40;
         this.color = color(255);
         this.colorText = color(0);
-        this.points = [];
-        this.ligacoes = 0;
+        this.vias = [];
     }
 
     inserePonto(composto) {
-        this.points.push({ i: this, j: composto});
-        composto.points.push({ i: composto, j: this});
+        this.points.push({ i: this, j: composto });
+        composto.points.push({ i: composto, j: this });
         this.ligacoes++;
         composto.ligacoes++;
     }
 
-    //desenhaCompostos()
-
-    //Revisar função show() para ser chamada uma unica vez.
-    //loops ficam fora do show()
+    insereVia(composto) {
+        this.vias.push({ i: this, j: composto });
+        composto.vias.push({ i: composto, j: this });
+    }
 
     show() {
-        push();
-        stroke(0);
-        strokeWeight(2);
-        // console.log("", this.points.length);
-        for (let i = 0; i < this.points.length; i++) {
-            let p = this.points[i];
-            line(this.x, this.y, p.j.x, p.j.y);
-        }
-        pop();
         push();
         fill(this.color);
         noStroke();
@@ -48,4 +38,5 @@ class Composto {
         text(this.name, this.x, this.y);
         pop();
     }
+
 }
