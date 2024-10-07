@@ -21,6 +21,9 @@ class Menu
     // -1 Pois o header não é um botão valido para contagem
     return this.items.length - 1;
   }
+  delete(){
+    this.items.pop();
+  }
   draw()
   {
     push();
@@ -157,5 +160,29 @@ class Button extends Item
         this.callback_fn();
         this.lastFramePressed = frameCount;
     }
+  }
+}
+
+class Texto extends Item{
+  constructor(x, y, w, h, txt, border = color(0), bg = color(220), textc = color(0)){
+    super(x, y, w, h);
+    this.txt = txt;
+    this.border = border;
+    this.bg = bg;
+    this.textc = textc;
+  }
+  draw(){
+    push();
+    stroke(this.border);
+    fill(this.bg);
+    rect(this.x, this.y, this.w, this.h, 5);
+    noStroke();
+    fill(this.textc)
+    textSize(this.h * 0.75); // for padding
+    text(this.txt,
+         this.x + ((this.w - textWidth(this.txt)) / 2),
+         this.y + this.h * 0.75 // padding
+      )
+    pop();
   }
 }

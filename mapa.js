@@ -36,6 +36,8 @@ class Mapa {
                 let via = composto.vias[i];
                 let index = via.j.vias.findIndex(v => v.j == composto);
                 via.j.vias.splice(index, 1);
+                via.i.vias.splice(index, 1);
+                console.log("Via removida!");
             }
             let index = this.compostos.indexOf(composto);
             this.compostos.splice(index, 1);
@@ -68,13 +70,11 @@ class Mapa {
             rectMode(CENTER);
             rect(this.compostos[i].x, this.compostos[i].y, this.compostos[i].w, this.compostos[i].h);
             fill(0);
-            pop();
-            push();
-            textAlign(CENTER, CENTER);
             textSize(12);
             textStyle(BOLD);
             fill(this.compostos[i].colorText);
-            text(this.compostos[i].name, this.compostos[i].x, this.compostos[i].y);
+            textAlign(CENTER, CENTER);
+            text(this.compostos[i].name, this.compostos[i].x, this.compostos[i].y, this.compostos[i].w, this.compostos[i].h);
             pop();
         }
     }
