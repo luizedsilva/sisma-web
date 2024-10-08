@@ -17,7 +17,7 @@ class Composto {
         composto.ligacoes++;
     }
 
-    insereVia(composto) {
+    insereVia(composto, mapa) {
         //Verifica se a via já existe
         let index = this.vias.findIndex(v => v.j == composto);
         let index2 = composto.vias.findIndex(v => v.j == this);
@@ -28,6 +28,7 @@ class Composto {
         //Caso não exista, insere a via
         this.vias.push({ i: this, j: composto });
         composto.vias.push({ i: composto, j: this });
+        mapa.insereVia({ i: this, j: composto });
     }
 
     show() {

@@ -36,7 +36,7 @@ function setup() {
   let composto2 = new Composto(200, 200, "Composto 2");
   mapa.compostos.push(composto1);
   mapa.compostos.push(composto2);
-  composto1.insereVia(composto2);
+  composto1.insereVia(composto2, mapa);
 }
 
 function mouseClicked() {
@@ -69,7 +69,7 @@ function conectaComposto() {
       primeiraVez = true;
       let composto2 = composto;
       if (composto2 != composto1) {
-        composto1.insereVia(composto2);
+        composto1.insereVia(composto2, mapa);
       }
     }
   }
@@ -102,7 +102,8 @@ function desenhaMenuComposto(mx, my, composto) {
   menuComposto.addItem(new Button(105, 2, 15, 15, "X", () => { apagaMenuComposto(); }));
   menuComposto.addItem(new Button(10, 25, 100, 15, "Renomear", () => { renomeiaComposto(composto); }));
   menuComposto.addItem(new Button(10, 45, 100, 15, "Excluir", () => { removeComposto(composto); }));
-  menuComposto.addItem(new Texto(10, 65, 100, 15, "Conexões: " + composto.vias.length));
+  menuComposto.addItem(new Texto(10, 65, 100, 15, "Aqui fica um slider"));
+  menuComposto.addItem(new Texto(10, 85, 100, 15, "Vias: " + composto.vias.length));
   pop();
 }
 
