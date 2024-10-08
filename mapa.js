@@ -37,6 +37,7 @@ class Mapa {
                 let index = via.j.vias.findIndex(v => v.j == composto);
                 via.j.vias.splice(index, 1);
                 via.i.vias.splice(index, 1);
+                this.vias.splice(index, 1);
                 console.log("Via removida!");
             }
             let index = this.compostos.indexOf(composto);
@@ -80,9 +81,6 @@ class Mapa {
             y2 = y2 + 20 * tan(angle);
         }
         line(x1, y1, x2, y2);
-        //2o quadrante
-        //3o quadrante
-        //4o quadrante
         translate(x2, y2);
         rotate(angle - 90);
         line(0, 0, -15, -15);
