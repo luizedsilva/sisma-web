@@ -21,6 +21,7 @@ let x1, y1, x2, y2;
 let primeiraVez = true;
 var composto1;
 let mapa;
+let destacado;
 
 function setup() {
   let tela = createCanvas(screenWidth, screenHeight);
@@ -89,13 +90,19 @@ function doubleClicked() {
   let composto = mapa.getComposto(mouseX, mouseY);
   let mx = mouseX;
   let my = mouseY;
-  if (mapa.mouseDentro(mx, my) && composto != null)
+  if (mapa.mouseDentro(mx, my) && composto != null) {
+    tecla = '';
+    primeiraVez = true;
     desenhaMenuComposto(mx, my, composto);
+  }
   estaNoMenu = true;
 }
 
 function desenhaMenuComposto(mx, my, composto) {
   push();
+  composto1 = composto;
+  composto.color = color(255, 0, 0);
+  composto.colorText = color(255);
   translate(mx, my);
   menuComposto = new Menu(mx, my, 120, 110, []);
   menuComposto.addItem(new Header(0, 0, 120, 20, composto.name, (dx, dy) => { menuComposto.shift(dx, dy); }))
@@ -159,6 +166,11 @@ function renomeiaComposto(composto) {
 }
 
 function apagaMenuComposto() {
+  tecla = '';
+  if (composto1 != null) {
+    composto1.color = color(255);
+    composto1.colorText = color(0);
+  }
   menuComposto = null;
   elem2 = null;
   exitPointerLock();

@@ -32,16 +32,15 @@ class Mapa {
     removeComposto(x, y) {
         let composto = this.getComposto(x, y);
         if (composto != null) {
-            for (let i = 0; i < composto.vias.length; i++) {
-                let via = composto.vias[i];
-                let index = via.j.vias.findIndex(v => v.j == composto);
-                via.j.vias.splice(index, 1);
-                via.i.vias.splice(index, 1);
-                this.vias.splice(index, 1);
-                console.log("Via removida!");
-            }
             let index = this.compostos.indexOf(composto);
             this.compostos.splice(index, 1);
+            for (let i = 0; i < this.vias.length; i++) {
+                let via = this.vias[i];
+                if (via.i == composto || via.j == composto) {
+                    this.vias.splice(i, 1);
+                    i--;
+                }
+            }
         }
 
     }
