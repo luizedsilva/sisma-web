@@ -5,9 +5,10 @@ class Composto {
         this.name = name;
         this.w = 60;
         this.h = 40;
-        this.color = color(255);
+        this.color = color(255, 255, 255, 255);
         this.colorText = color(0);
         this.vias = [];
+        this.alpha = 1;
     }
 
     inserePonto(composto) {
@@ -18,7 +19,7 @@ class Composto {
     }
 
     insereVia(composto, mapa) {
-        //Verifica se a via já existe
+        //Verifica se exite a via de a para b
         let index = this.vias.findIndex(v => v.j == composto);
         let index2 = composto.vias.findIndex(v => v.j == this);
         if (index != -1 || index2 != -1) {
@@ -29,6 +30,29 @@ class Composto {
         this.vias.push({ i: this, j: composto });
         composto.vias.push({ i: composto, j: this });
         mapa.insereVia({ i: this, j: composto });
+    }
+
+    getColor() {
+        return this.color;
+    }
+
+    setColor(r, g, b, a) {
+        if (a == undefined) {
+            this.color = color(r, g, b, this.alpha);
+        }
+        else {
+            this.color = color(r, g, b, a);
+        }
+    }
+
+    setAlpha(a) {
+        this.alpha = a;
+        this.color = color(red(this.color), green(this.color), blue(this.color), this.alpha);
+        console.log(this.color);
+    }
+
+    getAlpha() {
+        return this.alpha;
     }
 
     show() {

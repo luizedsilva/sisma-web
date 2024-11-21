@@ -6,6 +6,7 @@ const screenWidth = 800;//window.screen.width;
 const screenHeight = 600;//window.screen.height;
 
 let estaNoMenu = false;
+let viaDestacada = false;
 var myMenu = new Menu(0, 0, screenWidth, 45, []);
 var menuComposto;
 let tecla;
@@ -22,6 +23,8 @@ let primeiraVez = true;
 var composto1;
 let mapa;
 let destacado;
+let viaSelecionada;
+let pontoMeio = ({x: 0, y: 0});
 
 function setup() {
   let tela = createCanvas(screenWidth, screenHeight);
@@ -33,6 +36,7 @@ function setup() {
   myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "Mover", () => { tecla = 'm'; }));
   myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "Renomear", () => { tecla = 'n'; }));
   myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "Conectar", () => { tecla = 'c'; }));
+  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW + 20, botaoH, "Desconectar", () => { removeVia(viaSelecionada); }));
   let composto1 = new Composto(100, 100, "Composto 1");
   let composto2 = new Composto(200, 200, "Composto 2");
   mapa.compostos.push(composto1);
@@ -54,8 +58,29 @@ function mouseClicked() {
       apagaMenuComposto();
       estaNoMenu = false;
     }
-  }
+  } 
   exitPointerLock();
+}
+
+function mousePressed() {
+  if (viaDestacada){
+    if(mapa.mouseDentro(mouseX, mouseY)){
+      pontoMeio.x = mouseX;
+      pontoMeio.y = mouseY;
+    }
+  }
+  // if(viaDestacada){
+  //   viaDestacada = false;
+  //   viaSelecionada = null;
+  // }
+}
+
+function keyPressed() {
+  if (keyCode === ESCAPE) {
+    apagaMenuComposto();
+    viaDestacada = false;
+    viaSelecionada = null;
+  }
 }
 
 function conectaComposto() {
@@ -87,16 +112,38 @@ function mouseDragged() {
 }
 
 function doubleClicked() {
+  viaSelecionada = null;
+  viaDestacada = false;
   let composto = mapa.getComposto(mouseX, mouseY);
+  viaSelecionada = mapa.getVia(mouseX, mouseY);
   let mx = mouseX;
   let my = mouseY;
   if (mapa.mouseDentro(mx, my) && composto != null) {
     tecla = '';
     primeiraVez = true;
     desenhaMenuComposto(mx, my, composto);
+    estaNoMenu = true;
+  } else if (mapa.mouseDentro(mx, my) && viaSelecionada != null) {
+    console.log("Via selecionada!");
+    viaDestacada = true;
   }
-  estaNoMenu = true;
 }
+
+
+function selecionaVia(via) {
+  push();
+  strokeWeight(2);
+  stroke(255, 0, 0);
+  let x1 = via.i.x;
+  let y1 = via.i.y;
+  let x2 = via.j.x;
+  let y2 = via.j.y;
+  mapa.desenhaSeta(x1, y1, x2, y2);
+  //mapa.show();
+  pop();
+  
+}
+
 
 function desenhaMenuComposto(mx, my, composto) {
   push();
@@ -109,10 +156,30 @@ function desenhaMenuComposto(mx, my, composto) {
   menuComposto.addItem(new Button(105, 2, 15, 15, "X", () => { apagaMenuComposto(); }));
   menuComposto.addItem(new Button(10, 25, 100, 15, "Renomear", () => { renomeiaComposto(composto); }));
   menuComposto.addItem(new Button(10, 45, 100, 15, "Excluir", () => { removeComposto(composto); }));
-  menuComposto.addItem(new Texto(10, 65, 100, 15, "Aqui fica um slider"));
+  menuComposto.addItem(new Button(10, 65, 100, 15, "Valor: " + (composto.getAlpha() * 100), () => { defineValor(composto); }));
   menuComposto.addItem(new Texto(10, 85, 100, 15, "Vias: " + composto.vias.length));
   pop();
 }
+
+function defineValor(composto) {
+  let min = 0;
+  let max = 100;
+  let valor = prompt("Digite o novo valor do composto (0-100): ", composto.getAlpha() * 100);
+  if (!valor) {
+    alert("Erro: Valor vazio!");
+    apagaMenuComposto();
+    return;
+  } else if (valor < min || valor > max) {
+    alert("Erro: Valor fora do intervalo!");
+    apagaMenuComposto();
+    return;
+  }
+  //Normalizando o valor para o intervalo 0-1
+  let valorNormalizado = valor / 100;
+  composto.setAlpha(valorNormalizado);
+  apagaMenuComposto();
+}
+
 
 function insereComposto() {
   let mx = mouseX;
@@ -139,6 +206,19 @@ function removeComposto(composto) {
   let my = mouseY;
   mapa.removeComposto(mx, my);
 }
+
+function removeVia(via) {
+  if(viaSelecionada == null){
+    alert("Erro: Nenhuma via selecionada!");
+    return;
+  }
+  mapa.deleteVia(via);
+  apagaMenuComposto();
+  viaSelecionada = null;
+  viaDestacada = false;
+  return;
+}
+
 
 function renomeiaComposto(composto) {
   if (composto != undefined) {
@@ -196,5 +276,8 @@ function draw() {
     if (menuComposto != null) {
       menuComposto.draw();
     }
+  }
+  if(viaDestacada){
+    selecionaVia(viaSelecionada);
   }
 }
