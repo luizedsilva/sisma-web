@@ -5,7 +5,7 @@ class Composto {
         this.name = name;
         this.w = 60;
         this.h = 40;
-        this.color = color(255, 255, 255, 255);
+        this.color = color(255,255,255,1);
         this.colorText = color(0);
         this.vias = [];
         this.alpha = 1;
@@ -46,9 +46,11 @@ class Composto {
     }
 
     setAlpha(a) {
-        this.alpha = a;
-        this.color = color(red(this.color), green(this.color), blue(this.color), this.alpha);
-        console.log(this.color);
+        let red = this.color.levels[0];
+        let green = this.color.levels[1];
+        let blue = this.color.levels[2];
+        this.color = color(red, green, blue, parseInt(a));
+        console.log(red, green, blue, a);
     }
 
     getAlpha() {

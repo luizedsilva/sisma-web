@@ -2,21 +2,21 @@
 
 //MAPA, VIA, COMPOSTOS
 
-const screenWidth = 800;//window.screen.width;
-const screenHeight = 600;//window.screen.height;
+const screenWidth = 640;//window.screen.width;
+const screenHeight = 480;//window.screen.height;
 
 let estaNoMenu = false;
 let viaDestacada = false;
-var myMenu = new Menu(0, 0, screenWidth, 45, []);
+var myMenu = new Menu(0, 0, screenWidth, 65, []);
 var menuComposto;
 let tecla;
 let headerX = 0;
 let headerY = 0;
 let botaoX = 5;
-let botaoY = 25;
-let botaoW = 55;
-let botaoH = 15;
-let espacamento = 60;
+let botaoY = 30;
+let botaoW = 40;
+let botaoH = 25;
+let espacamento = 50;
 let compostos = [];
 let x1, y1, x2, y2;
 let primeiraVez = true;
@@ -24,19 +24,19 @@ var composto1;
 let mapa;
 let destacado;
 let viaSelecionada;
-let pontoMeio = ({x: 0, y: 0});
 
 function setup() {
+  colorMode(RGB, 255, 255, 255, 1);
   let tela = createCanvas(screenWidth, screenHeight);
   mapa = new Mapa(screenWidth, screenHeight);
   background(220);
-  myMenu.addItem(new Header(headerX, headerY, myMenu.w, 20, "SISMA WEB", (dx, dy) => { myMenu.shift(dx, dy); }))
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "Inserir", () => { tecla = 'd'; }));
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "Remover", () => { tecla = 'r'; }));
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "Mover", () => { tecla = 'm'; }));
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "Renomear", () => { tecla = 'n'; }));
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "Conectar", () => { tecla = 'c'; }));
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW + 20, botaoH, "Desconectar", () => { removeVia(viaSelecionada); }));
+  myMenu.addItem(new Header(headerX, headerY, myMenu.w, 25, "SISMA WEB", (dx, dy) => { myMenu.shift(dx, dy); }))
+  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "add", false, () => { tecla = 'd'; }));
+  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "remove", false, () => { tecla = 'r'; }));
+  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "open_with", false, () => { tecla = 'm'; }));
+  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "edit", false, () => { tecla = 'n'; }));
+  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "arrow_forward", false, () => { tecla = 'c'; }));
+  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW + 20, botaoH, "share_off", false, () => { removeVia(viaSelecionada); }));
   let composto1 = new Composto(100, 100, "Composto 1");
   let composto2 = new Composto(200, 200, "Composto 2");
   mapa.compostos.push(composto1);
@@ -58,21 +58,17 @@ function mouseClicked() {
       apagaMenuComposto();
       estaNoMenu = false;
     }
-  } 
+  }
   exitPointerLock();
 }
 
 function mousePressed() {
-  if (viaDestacada){
-    if(mapa.mouseDentro(mouseX, mouseY)){
+  if (viaDestacada) {
+    if (mapa.mouseDentro(mouseX, mouseY)) {
       pontoMeio.x = mouseX;
       pontoMeio.y = mouseY;
     }
   }
-  // if(viaDestacada){
-  //   viaDestacada = false;
-  //   viaSelecionada = null;
-  // }
 }
 
 function keyPressed() {
@@ -112,22 +108,181 @@ function mouseDragged() {
 }
 
 function doubleClicked() {
+  // Resetar seleções anteriores
   viaSelecionada = null;
   viaDestacada = false;
-  let composto = mapa.getComposto(mouseX, mouseY);
-  viaSelecionada = mapa.getVia(mouseX, mouseY);
-  let mx = mouseX;
-  let my = mouseY;
-  if (mapa.mouseDentro(mx, my) && composto != null) {
+
+  // Obter coordenadas ajustadas (considerando scroll/pan do canvas se aplicável)
+  const mx = mouseX;
+  const my = mouseY;
+
+  // Verificar se o clique foi dentro da área do mapa
+  if (!mapa.mouseDentro(mx, my)) {
+    if (menuComposto) {
+      menuComposto = null;
+      estaNoMenu = false;
+    }
+    return;
+  }
+
+  // Verificar se clicou em um composto
+  const composto = mapa.getComposto(mx, my);
+  if (composto != null) {
     tecla = '';
     primeiraVez = true;
+
+    // Fechar menu anterior se existir
+    if (menuComposto) {
+      menuComposto = null;
+    }
+
+    // Criar novo menu para o composto
     desenhaMenuComposto(mx, my, composto);
     estaNoMenu = true;
-  } else if (mapa.mouseDentro(mx, my) && viaSelecionada != null) {
-    console.log("Via selecionada!");
-    viaDestacada = true;
+    return;
+  }
+
+  // Verificar se clicou em uma via
+  viaSelecionada = mapa.getVia(mx, my);
+  if (viaSelecionada != null) {
+    // Fechar menu anterior se existir
+    if (menuComposto) {
+      menuComposto = null;
+    }
+
+    // Criar novo menu para a via
+    desenhaMenuVia(mx, my, viaSelecionada);
+    estaNoMenu = true;
+    console.log("Via selecionada:", viaSelecionada);
+    return;
+  }
+
+  // Caso clique em área vazia do mapa
+  if (menuComposto) {
+    menuComposto = null;
+    estaNoMenu = false;
   }
 }
+
+// function desenhaMenuVia(mx, my, via) {
+//   viaDestacada = true;
+//   viaSelecionada = via;
+//   push();
+//   via.color = color(255, 0, 0);
+//   via.colorText = color(255);
+//   translate(mx, my);
+//   menuComposto = new Menu(mx, my, 120, 110, []);
+//   menuComposto.addItem(new Header(0, 0, 120, 20, "Via", (dx, dy) => { menuComposto.shift(dx, dy); }))
+//   menuComposto.addItem(new Button(105, 2, 15, 15, "X", true, () => { apagaMenuComposto(); }));
+//   menuComposto.addItem(new Button(10, 25, 100, 15, "Inserir formula", true, () => { insereFormula(via); }));
+//   menuComposto.addItem(new Button(10, 45, 100, 15, "Excluir", true, () => { removeVia(via); }));
+//   pop();
+//   return;
+// }
+
+function desenhaMenuVia(x, y, via) {
+  // Fecha qualquer menu existente
+  if (menuViaContainer) {
+    menuViaContainer.remove();
+  }
+
+  // Cria o container principal do menu
+  menuViaContainer = createDiv();
+  menuViaContainer.id('via-menu-container');
+  menuViaContainer.style('left', `${x}px`);
+  menuViaContainer.style('top', `${y}px`);
+
+  // Cabeçalho do menu
+  const header = createDiv(`<h3>Via</h3>`);
+  header.parent(menuViaContainer);
+
+  // Lista de fórmulas pré-definidas
+  const formulas = [
+    { value: "", label: "Selecione uma fórmula..." },
+    { value: "((E*A)/(C+A))", label: "((E*A)/(C+A))" },
+    { value: "((E*A)/(C*(1+(B/D))+A))", label: "((E*A)/(C*(1+(B/D))+A))" },
+    { value: "((E*(1+(B/C))*A)/(D+A))", label: "((E*(1+(B/C))*A)/(D+A))" },
+    { value: "((Object*Vm)/(Object+Km))", label: "(((Object*Vm)/(Object+Km)))" },
+  ];
+
+  // Cria dropdown de fórmulas
+  const dropdownLabel = createDiv('<h4>Fórmulas disponíveis:</h4>');
+  dropdownLabel.parent(menuViaContainer);
+
+  const dropdown = createSelect();
+  dropdown.addClass('formula-dropdown');
+
+  // Preenche o dropdown com as opções
+  formulas.forEach(formula => {
+    dropdown.option(formula.label, formula.value);
+  });
+
+  dropdown.parent(menuViaContainer);
+
+  // Seção de fórmula personalizada
+  const customSection = createDiv('<h4>Ou insira uma fórmula personalizada:</h4>');
+  customSection.parent(menuViaContainer);
+
+  // Campo de entrada
+  const input = createInput();
+  input.attribute('placeholder', 'Digite sua fórmula...');
+  input.addClass('formula-input');
+  input.parent(menuViaContainer);
+
+  // Atualiza o campo de texto quando seleciona uma fórmula
+  dropdown.changed(() => {
+    if (dropdown.value()) {
+      input.value(dropdown.value());
+    }
+  });
+
+  // Botão de aplicar
+  const applyBtn = createButton('Aplicar Fórmula');
+  applyBtn.addClass('action-btn apply-btn');
+
+  applyBtn.mousePressed(() => {
+    if (input.value().trim() !== '') {
+      via.formula = input.value().trim();
+      console.log(`Fórmula aplicada à via ${via.id}: ${via.formula}`);
+      menuViaContainer.remove();
+    } else {
+      alert('Por favor, selecione ou digite uma fórmula válida.');
+    }
+  });
+
+  applyBtn.parent(menuViaContainer);
+
+  // Botão de fechar
+  const closeBtn = createButton('Fechar');
+  closeBtn.addClass('action-btn close-btn');
+
+  closeBtn.mousePressed(() => {
+    menuViaContainer.remove();
+  });
+
+  closeBtn.parent(menuViaContainer);
+
+  // Ajusta posição se o menu estiver saindo da tela
+  adjustMenuPosition(menuViaContainer, x, y);
+}
+
+// Função auxiliar para ajustar posição do menu
+function adjustMenuPosition(menu, x, y) {
+  const menuWidth = parseInt(menu.style('width'));
+  const menuHeight = 350; // Altura aproximada do menu
+
+  if (x + menuWidth > width) {
+    menu.style('left', `${width - menuWidth - 10}px`);
+  }
+
+  if (y + menuHeight > height) {
+    menu.style('top', `${height - menuHeight - 10}px`);
+  }
+}
+
+// Variável global para controle do menu
+let menuViaContainer = null;
+
 
 
 function selecionaVia(via) {
@@ -139,9 +294,7 @@ function selecionaVia(via) {
   let x2 = via.j.x;
   let y2 = via.j.y;
   mapa.desenhaSeta(x1, y1, x2, y2);
-  //mapa.show();
   pop();
-  
 }
 
 
@@ -153,18 +306,18 @@ function desenhaMenuComposto(mx, my, composto) {
   translate(mx, my);
   menuComposto = new Menu(mx, my, 120, 110, []);
   menuComposto.addItem(new Header(0, 0, 120, 20, composto.name, (dx, dy) => { menuComposto.shift(dx, dy); }))
-  menuComposto.addItem(new Button(105, 2, 15, 15, "X", () => { apagaMenuComposto(); }));
-  menuComposto.addItem(new Button(10, 25, 100, 15, "Renomear", () => { renomeiaComposto(composto); }));
-  menuComposto.addItem(new Button(10, 45, 100, 15, "Excluir", () => { removeComposto(composto); }));
-  menuComposto.addItem(new Button(10, 65, 100, 15, "Valor: " + (composto.getAlpha() * 100), () => { defineValor(composto); }));
-  menuComposto.addItem(new Texto(10, 85, 100, 15, "Vias: " + composto.vias.length));
+  menuComposto.addItem(new Button(105, 2, 15, 15, "X", true, () => { apagaMenuComposto(); }));
+  menuComposto.addItem(new Button(10, 25, 100, 15, "Renomear", true, () => { renomeiaComposto(composto); }));
+  menuComposto.addItem(new Button(10, 45, 100, 15, "Excluir", true, () => { removeComposto(composto); }));
+  menuComposto.addItem(new Button(10, 65, 100, 15, "Valor: " + (composto.getAlpha() * 100), true, () => { defineValor(composto); }));
+  menuComposto.addItem(new Texto(10, 85, 100, 15, "Vias: " + composto.vias.length), true);
   pop();
 }
 
 function defineValor(composto) {
   let min = 0;
-  let max = 100;
-  let valor = prompt("Digite o novo valor do composto (0-100): ", composto.getAlpha() * 100);
+  let max = 255;
+  let valor = prompt("Digite o novo valor do composto (0-255): ", composto.getAlpha() * 100);
   if (!valor) {
     alert("Erro: Valor vazio!");
     apagaMenuComposto();
@@ -175,8 +328,9 @@ function defineValor(composto) {
     return;
   }
   //Normalizando o valor para o intervalo 0-1
-  let valorNormalizado = valor / 100;
-  composto.setAlpha(valorNormalizado);
+  //let valorNormalizado = valor / 100;
+  composto.setAlpha(valor);
+  console.log(composto.getColor());
   apagaMenuComposto();
 }
 
@@ -208,7 +362,7 @@ function removeComposto(composto) {
 }
 
 function removeVia(via) {
-  if(viaSelecionada == null){
+  if (viaSelecionada == null) {
     alert("Erro: Nenhuma via selecionada!");
     return;
   }
@@ -253,6 +407,8 @@ function apagaMenuComposto() {
   }
   menuComposto = null;
   elem2 = null;
+  viaDestacada = false;
+  viaSelecionada = null;
   exitPointerLock();
 }
 
@@ -277,7 +433,7 @@ function draw() {
       menuComposto.draw();
     }
   }
-  if(viaDestacada){
+  if (viaDestacada) {
     selecionaVia(viaSelecionada);
   }
 }
