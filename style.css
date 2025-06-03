@@ -1,7 +1,189 @@
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
 }
+
 canvas {
   display: block;
+}
+
+/*Menu-Via*/
+#via-menu-container {
+  position: absolute;
+  width: 300px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  z-index: 1000;
+  font-family: Arial, sans-serif;
+}
+
+#via-menu-container h3 {
+  text-align: center;
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+#via-menu-container h4 {
+  margin-bottom: 8px;
+  margin-top: 15px;
+}
+
+/* Dropdown de fórmulas */
+.formula-dropdown {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #f8f9fa;
+  cursor: pointer;
+}
+
+.formula-dropdown:hover {
+  background: #e9ecef;
+}
+
+/* Campo de entrada personalizado */
+.formula-input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #f8f9fa;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #333;
+  box-sizing: border-box;
+  transition: background 0.3s, border 0.3s;
+}
+
+/* Botões de ação */
+.action-btn {
+  width: 100%;
+  padding: 8px;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.apply-btn {
+  background: #3498db;
+}
+
+.apply-btn:hover {
+  background: #2980b9;
+}
+
+.close-btn {
+  background: #e74c3c;
+  margin-top: 8px;
+}
+
+.close-btn:hover {
+  background: #c0392b;
+}
+
+.remove-btn {
+  background: #e74c3c;
+  margin-top: 8px;
+}
+
+.remove-btn:hover {
+  background: #c0392b;
+}
+
+.action-btn+.action-btn {
+  margin-top: 8px;
+}
+
+
+/* Menu-Composto */
+#composto-menu-container {
+  position: absolute;
+  width: 200px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  z-index: 1000;
+  font-family: Arial, sans-serif;
+}
+
+.composto-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 10px;
+}
+
+.composto-menu-title {
+  margin: 0;
+  font-size: 16px;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.composto-close-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #7f8c8d;
+}
+
+.composto-close-btn:hover {
+  color: #e74c3c;
+}
+
+.composto-menu-btn {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  text-align: left;
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.composto-menu-btn:hover {
+  background: #e9ecef;
+}
+
+.composto-menu-info {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  text-align: left;
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.composto-color-picker {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  height: 30px;
+}
+
+.composto-color-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #7f8c8d;
 }
