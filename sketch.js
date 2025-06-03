@@ -26,8 +26,11 @@ let destacado;
 let viaSelecionada;
 
 function setup() {
-  colorMode(RGB, 255, 255, 255, 1);
+  colorMode(RGB, 100);
   let tela = createCanvas(screenWidth, screenHeight);
+  frameRate(75);
+  tela.position(0, 0);
+  tela.style('border', '1px solid black');
   mapa = new Mapa(screenWidth, screenHeight);
   background(220);
   myMenu.addItem(new Header(headerX, headerY, myMenu.w, 25, "SISMA WEB", (dx, dy) => { myMenu.shift(dx, dy); }))
@@ -37,8 +40,8 @@ function setup() {
   myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "edit", false, () => { tecla = 'n'; }));
   myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "arrow_forward", false, () => { tecla = 'c'; }));
   myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW + 20, botaoH, "share_off", false, () => { removeVia(viaSelecionada); }));
-  let composto1 = new Composto(100, 100, "Composto 1");
-  let composto2 = new Composto(200, 200, "Composto 2");
+  let composto1 = new Composto(100, 100, "Composto 1", 50);
+  let composto2 = new Composto(200, 200, "Composto 2", 50);
   mapa.compostos.push(composto1);
   mapa.compostos.push(composto2);
   composto1.insereVia(composto2, mapa);
@@ -74,8 +77,17 @@ function mousePressed() {
 function keyPressed() {
   if (keyCode === ESCAPE) {
     apagaMenuComposto();
-    viaDestacada = false;
+    tecla = '';
+    if (menuComposto) {
+      menuComposto = null;
+    }
+    if (menuViaContainer) {
+      menuViaContainer.remove();
+    }
+    menuViaContainer = null;
     viaSelecionada = null;
+    viaDestacada = false;
+    return;
   }
 }
 
@@ -236,6 +248,8 @@ function desenhaMenuVia(x, y, via) {
     }
   });
 
+
+
   // Botão de aplicar
   const applyBtn = createButton('Aplicar Fórmula');
   applyBtn.addClass('action-btn apply-btn');
@@ -251,6 +265,23 @@ function desenhaMenuVia(x, y, via) {
   });
 
   applyBtn.parent(menuViaContainer);
+
+  // Botão de remover a via
+  const removeBtn = createButton('Remover Via');
+  removeBtn.addClass('action-btn remove-btn');
+
+  removeBtn.mousePressed(() => {
+    if (confirm('Deseja remover esta via?')) {
+      if (via && typeof removeVia === 'function') {
+        removeVia(via);
+        console.log(`Via ${via.id} removida.`);
+        menuViaContainer.remove();
+      } else {
+        alert('Erro ao remover a via. Tente novamente.');
+      }
+    }
+  });
+  removeBtn.parent(menuViaContainer);
 
   // Botão de fechar
   const closeBtn = createButton('Fechar');
@@ -298,26 +329,108 @@ function selecionaVia(via) {
 }
 
 
+// function desenhaMenuComposto(mx, my, composto) {
+//   push();
+//   composto1 = composto;
+//   //composto.color = color(255, 0, 0);
+//   //composto.colorText = color(255);
+//   translate(mx, my);
+//   menuComposto = new Menu(mx, my, 120, 110, []);
+//   menuComposto.addItem(new Header(0, 0, 120, 20, composto.name, (dx, dy) => { menuComposto.shift(dx, dy); }))
+//   menuComposto.addItem(new Button(105, 2, 15, 15, "X", true, () => { apagaMenuComposto(); }));
+//   menuComposto.addItem(new Button(10, 25, 100, 15, "Renomear", true, () => { renomeiaComposto(composto); }));
+//   menuComposto.addItem(new Button(10, 45, 100, 15, "Excluir", true, () => { removeComposto(composto); }));
+//   menuComposto.addItem(new Button(10, 65, 100, 15, "Valor: " + (composto.getTransparencia()), true, () => { defineValor(composto); }));
+//   menuComposto.addItem(new Texto(10, 85, 100, 15, "Vias: " + composto.vias.length), true);
+//   pop();
+// }
+
+let menuCompostoContainer = null;
+let compostoSelecionado = null;
+
 function desenhaMenuComposto(mx, my, composto) {
-  push();
-  composto1 = composto;
-  composto.color = color(255, 0, 0);
-  composto.colorText = color(255);
-  translate(mx, my);
-  menuComposto = new Menu(mx, my, 120, 110, []);
-  menuComposto.addItem(new Header(0, 0, 120, 20, composto.name, (dx, dy) => { menuComposto.shift(dx, dy); }))
-  menuComposto.addItem(new Button(105, 2, 15, 15, "X", true, () => { apagaMenuComposto(); }));
-  menuComposto.addItem(new Button(10, 25, 100, 15, "Renomear", true, () => { renomeiaComposto(composto); }));
-  menuComposto.addItem(new Button(10, 45, 100, 15, "Excluir", true, () => { removeComposto(composto); }));
-  menuComposto.addItem(new Button(10, 65, 100, 15, "Valor: " + (composto.getAlpha() * 100), true, () => { defineValor(composto); }));
-  menuComposto.addItem(new Texto(10, 85, 100, 15, "Vias: " + composto.vias.length), true);
-  pop();
+  // Fecha qualquer menu existente
+  if (menuComposto) {
+    menuComposto.remove();
+  }
+  compostoSelecionado = composto;
+
+  menuCompostoContainer = createDiv();
+  menuCompostoContainer.id('composto-menu-container');
+  menuCompostoContainer.style('left', `${mx}px`);
+  menuCompostoContainer.style('top', `${my}px`);
+
+  const header = createDiv();
+  header.class('composto-menu-header');
+
+  const title = createDiv(`<h3>${composto.name}</h3>`);
+  title.class('composto-menu-title');
+  title.parent(header);
+
+  const closeBtn = createButton('x');
+  closeBtn.class('composto-close-btn');
+  closeBtn.mousePressed(apagaMenuComposto);
+  closeBtn.parent(header);
+
+  header.parent(menuCompostoContainer);
+
+  // Seletor de cor
+  const colorLabel = createElement('label', 'Alterar Cor:');
+  colorLabel.class('composto-color-label');
+  colorLabel.parent(menuCompostoContainer);
+
+  const colorPicker = createColorPicker(composto.color || '#FF0000');
+  //Salva a transparencia
+  let alpha = composto.getTransparencia();
+  colorPicker.class('composto-color-picker');
+  colorPicker.input(function () {
+    composto.color = colorPicker.color();
+    composto.defineTransparencia(alpha);
+    // Atualiza visualização
+    if (composto.updateColor) {
+      composto.defineCor(red(composto.color), green(composto.color), blue(composto.color));
+      composto.defineTransparencia(alpha);
+    }
+  });
+  colorPicker.parent(menuCompostoContainer);
+
+  //Renomear
+  const renameBtn = createButton('Renomear Composto');
+  renameBtn.class('composto-menu-btn');
+  renameBtn.mousePressed(() => renomeiaComposto(composto));
+  renameBtn.parent(menuCompostoContainer);
+
+  //Excluir
+  const deleteBtn = createButton('Excluir Composto');
+  deleteBtn.class('composto-menu-btn');
+  deleteBtn.mousePressed(() => {
+    if (confirm('Deseja remover o composto ' + composto.name + '?')) {
+      removeComposto(composto);
+      apagaMenuComposto();
+    }
+  });
+  deleteBtn.parent(menuCompostoContainer);
+
+  //Valor/Transparência
+  const valueBtn = createButton('Valor: ' + composto.getTransparencia());
+  valueBtn.class('composto-menu-btn');
+  valueBtn.mousePressed(() => defineValor(composto));
+  valueBtn.parent(menuCompostoContainer);
+
+  //Vias
+  const viaInfo = createDiv('Vias conectadas: ' + composto.vias.length);
+  viaInfo.class('composto-menu-info');
+  viaInfo.parent(menuCompostoContainer);
+
+  // Ajusta a posição do menu se necessário
+  adjustMenuPosition(menuCompostoContainer, mx, my);
+
 }
 
 function defineValor(composto) {
   let min = 0;
-  let max = 255;
-  let valor = prompt("Digite o novo valor do composto (0-255): ", composto.getAlpha() * 100);
+  let max = 100;
+  let valor = prompt("Digite o novo valor do composto (0-100): ", composto.getTransparencia());
   if (!valor) {
     alert("Erro: Valor vazio!");
     apagaMenuComposto();
@@ -327,9 +440,7 @@ function defineValor(composto) {
     apagaMenuComposto();
     return;
   }
-  //Normalizando o valor para o intervalo 0-1
-  //let valorNormalizado = valor / 100;
-  composto.setAlpha(valor);
+  composto.defineTransparencia(valor);
   console.log(composto.getColor());
   apagaMenuComposto();
 }
@@ -399,18 +510,41 @@ function renomeiaComposto(composto) {
   }
 }
 
+// function apagaMenuComposto() {
+//   tecla = '';
+//   // if (composto1 != null) {
+//   //   composto1.color = color(255);
+//   //   composto1.colorText = color(0);
+//   // }
+//   menuComposto = null;
+//   elem2 = null;
+//   viaDestacada = false;
+//   viaSelecionada = null;
+//   exitPointerLock();
+// }
+
 function apagaMenuComposto() {
-  tecla = '';
-  if (composto1 != null) {
-    composto1.color = color(255);
-    composto1.colorText = color(0);
+  if (menuCompostoContainer) {
+    menuCompostoContainer.remove();
+    menuCompostoContainer = null;
+    compostoSelecionado = null;
   }
-  menuComposto = null;
-  elem2 = null;
-  viaDestacada = false;
-  viaSelecionada = null;
-  exitPointerLock();
+  tecla = '';
 }
+
+function adjustMenuPosition(menu, x, y) {
+  const menuWidth = parseInt(menu.style('width'));
+  const menuHeight = 250; // Altura aproximada do menu
+
+  if (x + menuWidth > width) {
+    menu.style('left', `${width - menuWidth - 10}px`);
+  }
+
+  if (y + menuHeight > height) {
+    menu.style('top', `${height - menuHeight - 10}px`);
+  }
+}
+
 
 function dentroCanva() {
   let mx = mouseX;

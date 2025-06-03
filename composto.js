@@ -1,14 +1,33 @@
 class Composto {
-    constructor(x, y, name) {
+    constructor(x, y, name, transparencia) {
         this.x = x;
         this.y = y;
         this.name = name;
+        if (transparencia == undefined) {
+            this.transparencia = 100;
+        } else {
+            this.transparencia = transparencia;
+        }
         this.w = 60;
         this.h = 40;
-        this.color = color(255,255,255,1);
+        this.color = color(100, 0, 0, this.transparencia);
         this.colorText = color(0);
         this.vias = [];
-        this.alpha = 1;
+        //this.alpha = 1;
+    }
+
+    // Define a cor do composto
+    defineCor(r, g, b) {
+        this.color = color(r, g, b, this.transparencia);
+    }
+
+    // Define a transparência do composto
+    defineTransparencia(valor) {
+        this.color.setAlpha(valor);
+    } 
+
+    getTransparencia() {
+        return alpha(this.color);
     }
 
     inserePonto(composto) {
