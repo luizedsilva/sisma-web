@@ -51,8 +51,16 @@ class Mapa {
     }
 
     //Verifica se o mouse está dentro do canvas
+    // mouseDentro(x, y) {
+    //     if (x < 0 || x > this.width || y < myMenu.h || y > this.height) {
+    //         return false;
+    //     }
+    //     return true;
+    // }
+
+    //Verifica se o mouse está dentro do canvas
     mouseDentro(x, y) {
-        if (x < 0 || x > this.width || y < myMenu.h || y > this.height) {
+        if (x < 0 || x > this.width || y < 0 || y > this.height) {
             return false;
         }
         return true;
@@ -95,50 +103,50 @@ class Mapa {
             y1 = y1 + 20 * tan(angle);
             x2 = x2 - 30;
             y2 = y2 - 20 * tan(angle);
-        
-        //Composto 1 na esquerda/baixo do composto 2
+
+            //Composto 1 na esquerda/baixo do composto 2
         } else if (angle < -45 && angle >= -90) {
             x1 = x1 - 30 / tan(angle);
             y1 = y1 - 20;
             x2 = x2 + 30 / tan(angle);
             y2 = y2 + 20;
 
-        //Composto 1 na direita/baixo do composto 2
+            //Composto 1 na direita/baixo do composto 2
         } else if (angle < -90 && angle >= -135) {
             x1 = x1 - 30 / tan(angle);
             y1 = y1 - 20;
             x2 = x2 + 30 / tan(angle);
             y2 = y2 + 20;
 
-        //Composto 1 na direita/baixo do composto 2
+            //Composto 1 na direita/baixo do composto 2
         } else if (angle < -135 && angle >= -180) {
             x1 = x1 - 30;
             y1 = y1 - 20 * tan(angle);
             x2 = x2 + 30;
             y2 = y2 + 20 * tan(angle);
 
-        //Composto 1 na esqueda/cima do composto 2
+            //Composto 1 na esqueda/cima do composto 2
         } else if (angle >= 0 && angle <= 45) {
             x1 = x1 + 30;
             y1 = y1 + 20 * tan(angle);
             x2 = x2 - 30;
             y2 = y2 - 20 * tan(angle);
-        
-        //Composto 1 em cima/esquerda do composto 2
+
+            //Composto 1 em cima/esquerda do composto 2
         } else if (angle > 45 && angle <= 90) {
             x1 = x1 + 30 / tan(angle);
             y1 = y1 + 20;
             x2 = x2 - 30 / tan(angle);
             y2 = y2 - 20;
 
-        //Composto 1 em cima/direita do composto 2
+            //Composto 1 em cima/direita do composto 2
         } else if (angle > 90 && angle <= 135) {
             x1 = x1 + 30 / tan(angle);
             y1 = y1 + 20;
             x2 = x2 - 30 / tan(angle);
             y2 = y2 - 20;
 
-        //Composto 1 na direita/cima do composto 2
+            //Composto 1 na direita/cima do composto 2
         } else if (angle > 135 && angle <= 180) {
             x1 = x1 - 30;
             y1 = y1 - 20 * tan(angle);
