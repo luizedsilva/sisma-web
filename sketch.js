@@ -1,13 +1,4 @@
-// Recupera o tamanho da tela do usuário
-
-//MAPA, VIA, COMPOSTOS
-
-const screenWidth = 640;//window.screen.width;
-const screenHeight = 480;//window.screen.height;
-
-let estaNoMenu = false;
-let viaDestacada = false;
-var myMenu = new Menu(0, 0, screenWidth, 65, []);
+//var myMenu = new Menu(0, 0, screenWidth, 65, []);
 var menuComposto;
 let tecla;
 let headerX = 0;
@@ -24,28 +15,149 @@ var composto1;
 let mapa;
 let destacado;
 let viaSelecionada;
+let canvasWidth;
+let canvasHeight;
+
 
 function setup() {
   colorMode(RGB, 100);
-  let tela = createCanvas(screenWidth, screenHeight);
+  canvasWidth = 800;
+  canvasHeight = 600;
+  let canvas = createCanvas(canvasWidth, canvasHeight - 65);
+  canvas.parent('canvas-container');
+  canvas.style('margin', '0 auto');
+  canvas.style('background-color', '#f0f0f0');
+  canvas.style('border', '5px solid #ccc');
   frameRate(75);
-  tela.position(0, 0);
-  tela.style('border', '1px solid black');
-  mapa = new Mapa(screenWidth, screenHeight);
+  mapa = new Mapa(width, height);
   background(220);
-  myMenu.addItem(new Header(headerX, headerY, myMenu.w, 25, "SISMA WEB", (dx, dy) => { myMenu.shift(dx, dy); }))
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "add", false, () => { tecla = 'd'; }));
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "remove", false, () => { tecla = 'r'; }));
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "open_with", false, () => { tecla = 'm'; }));
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "edit", false, () => { tecla = 'n'; }));
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW, botaoH, "arrow_forward", false, () => { tecla = 'c'; }));
-  myMenu.addItem(new Button(botaoX + espacamento * myMenu.getItemsLength(), botaoY, botaoW + 20, botaoH, "share_off", false, () => { removeVia(viaSelecionada); }));
   let composto1 = new Composto(100, 100, "Composto 1", 50);
   let composto2 = new Composto(200, 200, "Composto 2", 50);
   mapa.compostos.push(composto1);
   mapa.compostos.push(composto2);
   composto1.insereVia(composto2, mapa);
+  // Cria o menu de botões
+  setupMenuButtons();
 }
+
+function windowsResized() {
+  resizeCanvas(screenWidth, screenHeight - 65);
+  mapa.resize(width, height - 65);
+}
+
+function setupMenuButtons() {
+  document.getElementById('btn-add').addEventListener('click', () => {
+    if (tecla === 'd') {
+      // Se o botão ja estiver ativo, desativa
+      desactiveButton();
+      tecla = '';
+      return;
+    }
+    toggleActiveButton('btn-add');
+    tecla = 'd';
+  });
+
+  document.getElementById('btn-remove').addEventListener('click', () => {
+    if (tecla === 'r') {
+      // Se o botão ja estiver ativo, desativa
+      desactiveButton();
+      tecla = '';
+      return;
+    }
+    tecla = 'r';
+    toggleActiveButton('btn-remove');
+  });
+
+  document.getElementById('btn-move').addEventListener('click', () => {
+    if (tecla === 'm') {
+      // Se o botão ja estiver ativo, desativa
+      desactiveButton();
+      tecla = '';
+      return;
+    }
+    tecla = 'm';
+    toggleActiveButton('btn-move');
+  });
+
+  document.getElementById('btn-edit').addEventListener('click', () => {
+    if (tecla === 'n') {
+      // Se o botão ja estiver ativo, desativa
+      desactiveButton();
+      tecla = '';
+      return;
+    }
+    tecla = 'n';
+    toggleActiveButton('btn-edit');
+  });
+
+  document.getElementById('btn-connect').addEventListener('click', () => {
+    if (tecla === 'c') {
+      // Se o botão ja estiver ativo, desativa
+      desactiveButton();
+      tecla = '';
+      return;
+    }
+    tecla = 'c';
+    toggleActiveButton('btn-connect');
+  });
+
+  document.getElementById('btn-play').addEventListener('click', () => {
+    if (tecla === 'p') {
+      // Se o botão ja estiver ativo, desativa
+      desactiveButton();
+      tecla = '';
+      return;
+    }
+    tecla = 'p';
+    toggleActiveButton('btn-play');
+  });
+
+  document.getElementById('btn-stop').addEventListener('click', () => {
+    if (tecla === 's') {
+      // Se o botão ja estiver ativo, desativa
+      desactiveButton();
+      tecla = '';
+      return;
+    }
+    tecla = 's';
+    toggleActiveButton('btn-stop');
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    if (tecla === 'x') {
+      // Se o botão ja estiver ativo, desativa
+      desactiveButton();
+      tecla = '';
+      return;
+    }
+    tecla = 'x';
+    toggleActiveButton('btn-reset');
+  });
+
+}
+
+
+//Desativa o botão ativo no menu superior
+function desactiveButton() {
+  const buttons = document.querySelectorAll('.menu-buttons button');
+  buttons.forEach(btn => {
+    btn.classList.remove('active');
+  });
+}
+
+
+// Ativa o botão selecionado no menu superior
+function toggleActiveButton(activeId) {
+  const buttons = document.querySelectorAll('.menu-buttons button');
+  buttons.forEach(btn => {
+    if (btn.id === activeId) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+  });
+}
+
 
 function mouseClicked() {
   if (tecla == 'd') {
@@ -56,29 +168,29 @@ function mouseClicked() {
     renomeiaComposto();
   } else if (tecla == 'c') {
     conectaComposto();
-  } else if (estaNoMenu) {
-    if (dentroCanva()) {
-      apagaMenuComposto();
-      estaNoMenu = false;
-    }
   }
   exitPointerLock();
 }
 
 function mousePressed() {
-  if (viaDestacada) {
-    if (mapa.mouseDentro(mouseX, mouseY)) {
-      pontoMeio.x = mouseX;
-      pontoMeio.y = mouseY;
-    }
-  }
+  // if (viaDestacada) {
+  //   if (mapa.mouseDentro(mouseX, mouseY)) {
+  //     pontoMeio.x = mouseX;
+  //     pontoMeio.y = mouseY;
+  //   }
+  // }
 }
 
 function keyPressed() {
   if (keyCode === ESCAPE) {
     apagaMenuComposto();
+    const buttons = document.querySelectorAll('.menu-buttons button');
+    buttons.forEach(btn => {
+      btn.classList.remove('active');
+    });
     tecla = '';
     if (menuComposto) {
+      menuComposto.remove();
       menuComposto = null;
     }
     if (menuViaContainer) {
@@ -132,7 +244,6 @@ function doubleClicked() {
   if (!mapa.mouseDentro(mx, my)) {
     if (menuComposto) {
       menuComposto = null;
-      estaNoMenu = false;
     }
     return;
   }
@@ -150,7 +261,6 @@ function doubleClicked() {
 
     // Criar novo menu para o composto
     desenhaMenuComposto(mx, my, composto);
-    estaNoMenu = true;
     return;
   }
 
@@ -164,7 +274,6 @@ function doubleClicked() {
 
     // Criar novo menu para a via
     desenhaMenuVia(mx, my, viaSelecionada);
-    estaNoMenu = true;
     console.log("Via selecionada:", viaSelecionada);
     return;
   }
@@ -172,7 +281,6 @@ function doubleClicked() {
   // Caso clique em área vazia do mapa
   if (menuComposto) {
     menuComposto = null;
-    estaNoMenu = false;
   }
 }
 
@@ -208,7 +316,40 @@ function desenhaMenuVia(x, y, via) {
   const header = createDiv(`<h3>Via</h3>`);
   header.parent(menuViaContainer);
 
-  // Lista de fórmulas pré-definidas
+  //Seção de informações dos compostos conectados
+  const infoSection = createDiv();
+  infoSection.parent(menuViaContainer);
+  infoSection.class('via-info-section');
+
+  //Função para obter informações dos compostos
+  const getCompostoInfo = (comp) => ({
+    nome: comp?.name || 'N/A',
+    valor: comp?.getTransparencia?.() || 'N/A',
+  });
+
+  const infoComp1 = getCompostoInfo(via.i);
+  const composto1Info = createDiv(`
+    <div class="composto-info">
+      <h4>Composto 1</h4>
+      <p><strong>Nome:</strong> ${infoComp1.nome}</p>
+      <p><strong>Valor:</strong> ${infoComp1.valor}</p>
+    </div>
+  `);
+  composto1Info.parent(infoSection);
+
+  // Informações do composto 2 (via.comp2)
+  const infoComp2 = getCompostoInfo(via.j);
+  const composto2Info = createDiv(`
+    <div class="composto-info">
+      <h4>Composto 2</h4>
+      <p><strong>Nome:</strong> ${infoComp2.nome}</p>
+      <p><strong>Valor:</strong> ${infoComp2.valor}</p>
+    </div>
+  `);
+  composto2Info.parent(infoSection);
+
+
+  // Lista de fórmulas pré-definidas que liga os compostos conectados
   const formulas = [
     { value: "", label: "Selecione uma fórmula..." },
     { value: "((E*A)/(C+A))", label: "((E*A)/(C+A))" },
@@ -237,7 +378,7 @@ function desenhaMenuVia(x, y, via) {
 
   // Campo de entrada
   const input = createInput();
-  input.attribute('placeholder', 'Digite sua fórmula...');
+  input.attribute('placeholder', via.formula || 'Digite sua fórmula aqui...');
   input.addClass('formula-input');
   input.parent(menuViaContainer);
 
@@ -249,7 +390,6 @@ function desenhaMenuVia(x, y, via) {
   });
 
 
-
   // Botão de aplicar
   const applyBtn = createButton('Aplicar Fórmula');
   applyBtn.addClass('action-btn apply-btn');
@@ -258,6 +398,9 @@ function desenhaMenuVia(x, y, via) {
     if (input.value().trim() !== '') {
       via.formula = input.value().trim();
       console.log(`Fórmula aplicada à via ${via.id}: ${via.formula}`);
+      //Transforma a formula utilizando NPR
+      via.npr = infixaParaNPR(via.formula);
+      // Fecha o menu
       menuViaContainer.remove();
     } else {
       alert('Por favor, selecione ou digite uma fórmula válida.');
@@ -276,6 +419,8 @@ function desenhaMenuVia(x, y, via) {
         removeVia(via);
         console.log(`Via ${via.id} removida.`);
         menuViaContainer.remove();
+        menuViaContainer = null;
+        viaSelecionada = null;
       } else {
         alert('Erro ao remover a via. Tente novamente.');
       }
@@ -289,6 +434,7 @@ function desenhaMenuVia(x, y, via) {
 
   closeBtn.mousePressed(() => {
     menuViaContainer.remove();
+    menuViaContainer = null;
   });
 
   closeBtn.parent(menuViaContainer);
@@ -350,9 +496,14 @@ let compostoSelecionado = null;
 
 function desenhaMenuComposto(mx, my, composto) {
   // Fecha qualquer menu existente
-  if (menuComposto) {
-    menuComposto.remove();
+  if (menuViaContainer) {
+    return;
   }
+
+  if (menuCompostoContainer) {
+    menuCompostoContainer.remove();
+  }
+
   compostoSelecionado = composto;
 
   menuCompostoContainer = createDiv();
@@ -549,15 +700,15 @@ function adjustMenuPosition(menu, x, y) {
 function dentroCanva() {
   let mx = mouseX;
   let my = mouseY;
-  return (mx > 30 && mx < (screenWidth) && my > 45 && my < (screenHeight - 45));
+  return (mx > 30 && mx < (canvasWidth) && my > 45 && my < (canvasHeight - 45));
 }
 
 function draw() {
   background(220);
-  let elem = myMenu.interact(mouseX, mouseY);
-  if (elem != null)
-    elem.mousePress(mouseIsPressed, mouseButton);
-  myMenu.draw();
+  //let elem = myMenu.interact(mouseX, mouseY);
+  // if (elem != null)
+  //   elem.mousePress(mouseIsPressed, mouseButton);
+  // myMenu.draw();
   mapa.show();
   if (menuComposto != null) {
     let elem2 = menuComposto.interact(mouseX, mouseY);
@@ -567,7 +718,7 @@ function draw() {
       menuComposto.draw();
     }
   }
-  if (viaDestacada) {
-    selecionaVia(viaSelecionada);
-  }
+  // if (viaDestacada) {
+  //   selecionaVia(viaSelecionada);
+  // }
 }

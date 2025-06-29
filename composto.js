@@ -24,7 +24,7 @@ class Composto {
     // Define a transparência do composto
     defineTransparencia(valor) {
         this.color.setAlpha(valor);
-    } 
+    }
 
     getTransparencia() {
         return alpha(this.color);
