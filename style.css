@@ -249,3 +249,18 @@ body {
   font-size: 14px;
   color: #7f8c8d;
 }
+
+
+.via-info-section {
+  display: flex;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.composto-info {
+  flex: 1;
+  background: #f8f9fa;
+  padding: 10px;
+  border-radius: 5px;
+  text-align: center;
+}

@@ -1,7 +1,3 @@
-
-
-//MAPA, VIA, COMPOSTOS
-
 //var myMenu = new Menu(0, 0, screenWidth, 65, []);
 var menuComposto;
 let tecla;
@@ -126,7 +122,7 @@ function setupMenuButtons() {
     tecla = 's';
     toggleActiveButton('btn-stop');
   });
-  
+
   document.getElementById('btn-reset').addEventListener('click', () => {
     if (tecla === 'x') {
       // Se o botão ja estiver ativo, desativa
@@ -194,6 +190,7 @@ function keyPressed() {
     });
     tecla = '';
     if (menuComposto) {
+      menuComposto.remove();
       menuComposto = null;
     }
     if (menuViaContainer) {
@@ -305,10 +302,6 @@ function doubleClicked() {
 
 function desenhaMenuVia(x, y, via) {
   // Fecha qualquer menu existente
-  if(menuCompostoContainer){
-    return;
-  }
-
   if (menuViaContainer) {
     menuViaContainer.remove();
   }
@@ -323,7 +316,40 @@ function desenhaMenuVia(x, y, via) {
   const header = createDiv(`<h3>Via</h3>`);
   header.parent(menuViaContainer);
 
-  // Lista de fórmulas pré-definidas
+  //Seção de informações dos compostos conectados
+  const infoSection = createDiv();
+  infoSection.parent(menuViaContainer);
+  infoSection.class('via-info-section');
+
+  //Função para obter informações dos compostos
+  const getCompostoInfo = (comp) => ({
+    nome: comp?.name || 'N/A',
+    valor: comp?.getTransparencia?.() || 'N/A',
+  });
+
+  const infoComp1 = getCompostoInfo(via.i);
+  const composto1Info = createDiv(`
+    <div class="composto-info">
+      <h4>Composto 1</h4>
+      <p><strong>Nome:</strong> ${infoComp1.nome}</p>
+      <p><strong>Valor:</strong> ${infoComp1.valor}</p>
+    </div>
+  `);
+  composto1Info.parent(infoSection);
+
+  // Informações do composto 2 (via.comp2)
+  const infoComp2 = getCompostoInfo(via.j);
+  const composto2Info = createDiv(`
+    <div class="composto-info">
+      <h4>Composto 2</h4>
+      <p><strong>Nome:</strong> ${infoComp2.nome}</p>
+      <p><strong>Valor:</strong> ${infoComp2.valor}</p>
+    </div>
+  `);
+  composto2Info.parent(infoSection);
+
+
+  // Lista de fórmulas pré-definidas que liga os compostos conectados
   const formulas = [
     { value: "", label: "Selecione uma fórmula..." },
     { value: "((E*A)/(C+A))", label: "((E*A)/(C+A))" },
@@ -364,7 +390,6 @@ function desenhaMenuVia(x, y, via) {
   });
 
 
-
   // Botão de aplicar
   const applyBtn = createButton('Aplicar Fórmula');
   applyBtn.addClass('action-btn apply-btn');
@@ -394,6 +419,8 @@ function desenhaMenuVia(x, y, via) {
         removeVia(via);
         console.log(`Via ${via.id} removida.`);
         menuViaContainer.remove();
+        menuViaContainer = null;
+        viaSelecionada = null;
       } else {
         alert('Erro ao remover a via. Tente novamente.');
       }
@@ -407,6 +434,7 @@ function desenhaMenuVia(x, y, via) {
 
   closeBtn.mousePressed(() => {
     menuViaContainer.remove();
+    menuViaContainer = null;
   });
 
   closeBtn.parent(menuViaContainer);
@@ -468,7 +496,7 @@ let compostoSelecionado = null;
 
 function desenhaMenuComposto(mx, my, composto) {
   // Fecha qualquer menu existente
-  if (menuViaContainer){
+  if (menuViaContainer) {
     return;
   }
 
