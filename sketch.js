@@ -10,13 +10,18 @@ let botaoH = 25;
 let espacamento = 50;
 let compostos = [];
 let x1, y1, x2, y2;
-let primeiraVez = true;
+let primeiraSelecao = true;
+let compostoSelecionado = null;
 var composto1;
 let mapa;
 let destacado;
 let viaSelecionada;
 let canvasWidth;
 let canvasHeight;
+let simulando = false;
+let activeViaIndex = -1;
+const taxaSimulacao = 0.5;
+const epsilon = 0.01;
 
 
 function setup() {
@@ -33,9 +38,10 @@ function setup() {
   background(220);
   let composto1 = new Composto(100, 100, "Composto 1", 50);
   let composto2 = new Composto(200, 200, "Composto 2", 50);
-  mapa.compostos.push(composto1);
-  mapa.compostos.push(composto2);
-  composto1.insereVia(composto2, mapa);
+  mapa.insereComposto(composto1);
+  mapa.insereComposto(composto2);
+  mapa.insereVia(composto1, composto2);
+  mapa.insereVia(composto2, composto1);
   // Cria o menu de botões
   setupMenuButtons();
 }
@@ -109,6 +115,11 @@ function setupMenuButtons() {
       return;
     }
     tecla = 'p';
+    simulando = !simulando;
+    if(!simulando){
+      desactiveButton();
+      tecla = '';
+    }
     toggleActiveButton('btn-play');
   });
 
@@ -120,6 +131,9 @@ function setupMenuButtons() {
       return;
     }
     tecla = 's';
+    simulando = false;
+    desactiveButton();
+    tecla = '';
     toggleActiveButton('btn-stop');
   });
 
@@ -160,6 +174,11 @@ function toggleActiveButton(activeId) {
 
 
 function mouseClicked() {
+
+  //Não processa conexão se estiver arrastando ou fora do mapa
+  if (compostoArrastado || !mapa.mouseDentro(mouseX, mouseY)) {
+    return;
+  }
   if (tecla == 'd') {
     insereComposto();
   } else if (tecla == 'r') {
@@ -206,30 +225,84 @@ function keyPressed() {
 function conectaComposto() {
   let mx = mouseX;
   let my = mouseY;
+
+  if (!mapa.mouseDentro(mx, my)) {
+    return;
+  }
+
   let composto = mapa.getComposto(mx, my);
+
   if (composto != null) {
-    if (primeiraVez) {
-      composto1 = composto;
-      primeiraVez = false;
+    if (primeiraSelecao) {
+      // Primeira seleção - armazena o composto
+      compostoSelecionado = composto;
+      primeiraSelecao = false;
+      composto.destaque = true; // Adicione esta propriedade à classe Composto para feedback visual
     } else {
-      primeiraVez = true;
-      let composto2 = composto;
-      if (composto2 != composto1) {
-        composto1.insereVia(composto2, mapa);
+      // Segunda seleção - cria a via
+      primeiraSelecao = true;
+
+      if (composto !== compostoSelecionado) {
+        // Cria a via entre os dois compostos
+        mapa.insereVia(compostoSelecionado, composto);
       }
+
+      // Remove o destaque
+      compostoSelecionado.destaque = false;
+      compostoSelecionado = null;
+    }
+  } else {
+    // Clicou em área vazia - cancela a seleção
+    if (compostoSelecionado) {
+      compostoSelecionado.destaque = false;
+      compostoSelecionado = null;
+    }
+    primeiraSelecao = true;
+  }
+}
+
+
+let compostoArrastado = null;
+let offsetX = 0;
+let offsetY = 0;
+
+
+function mouseDragged() {
+  // Verifica se está dentro do mapa
+  if (mapa.mouseDentro(mouseX, mouseY)) {
+    // Se não está arrastando um composto ainda, verifica se pegou um
+    if (!compostoArrastado) {
+      compostoArrastado = mapa.getComposto(mouseX, mouseY);
+
+      if (compostoArrastado) {
+        // Calcula a diferença entre o mouse e o centro do composto
+        offsetX = compostoArrastado.x - mouseX;
+        offsetY = compostoArrastado.y - mouseY;
+
+        // Se estava no meio de uma conexão, cancela
+        if (!primeiraSelecao && compostoSelecionado) {
+          compostoSelecionado = null;
+          primeiraSelecao = true;
+        }
+      }
+    }
+
+    // Move o composto se estiver sendo arrastado
+    if (compostoArrastado) {
+      compostoArrastado.x = mouseX + offsetX;
+      compostoArrastado.y = mouseY + offsetY;
     }
   }
 }
 
-function mouseDragged() {
-  if (tecla == 'm' || mapa.mouseDentro(mouseX, mouseY)) {
-    let composto = mapa.getComposto(mouseX, mouseY);
-    if (composto != null) {
-      composto.x = mouseX;
-      composto.y = mouseY;
-    }
+
+function mouseReleased() {
+  // Quando soltar o mouse, para de arrastar
+  if (compostoArrastado) {
+    compostoArrastado = null;
   }
 }
+
 
 function doubleClicked() {
   // Resetar seleções anteriores
@@ -492,7 +565,6 @@ function selecionaVia(via) {
 // }
 
 let menuCompostoContainer = null;
-let compostoSelecionado = null;
 
 function desenhaMenuComposto(mx, my, composto) {
   // Fecha qualquer menu existente
@@ -703,22 +775,77 @@ function dentroCanva() {
   return (mx > 30 && mx < (canvasWidth) && my > 45 && my < (canvasHeight - 45));
 }
 
-function draw() {
-  background(220);
-  //let elem = myMenu.interact(mouseX, mouseY);
-  // if (elem != null)
-  //   elem.mousePress(mouseIsPressed, mouseButton);
-  // myMenu.draw();
-  mapa.show();
-  if (menuComposto != null) {
-    let elem2 = menuComposto.interact(mouseX, mouseY);
-    if (elem2 != null)
-      elem2.mousePress(mouseIsPressed, mouseButton);
-    if (menuComposto != null) {
-      menuComposto.draw();
+function iniciaSimulacao(){
+  simulando = true;
+  //Procura a primeira via com composto > 0
+  activeViaIndex = mapa.vias.findIndex(v => v.i && v.i.getTransparencia() > epsilon);
+  if(activeViaIndex === -1){
+    //nada para simular
+    simulando = false;
+  }else{
+    console.log("Iniciando simulação na via index:", activeViaIndex);
+  }
+}
+
+function atualizaSimulacao(){
+  if(!simulando) return;
+  if(!mapa.vias || mapa.vias.length === 0){
+    simulando = false;
+    return;
+  }
+
+  if(activeViaIndex < 0 || activeViaIndex >= mapa.vias.length){
+    activeViaIndex = mapa.vias.findIndex(v => v.i && v.i.getTransparencia() > epsilon);
+    if(activeViaIndex === -1){
+      //nada para simular
+      simulando = false;
+      console.log("Nenhuma via ativa encontrada. Parando simulação.");
+      return;
     }
   }
-  // if (viaDestacada) {
-  //   selecionaVia(viaSelecionada);
-  // }
+
+  const via = mapa.vias[activeViaIndex];
+  const origem = via.i;
+  const destino = via.j;
+
+  if(!origem || !destino){
+    activeViaIndex = mapa.vias.findIndex((v, idx) => idx > activeViaIndex && v.i && v.i.getTransparencia() > epsilon);
+    return;
+  }
+
+  let valorOrigem = origem.getTransparencia();
+  let valorDestino = destino.getTransparencia();
+
+  if(valorOrigem <= epsilon){
+    origem.defineTransparencia(0);
+    console.log(`Origem ${origem.name} esgotada. Procurando próxima via ativa.`);
+    let next = mapa.vias.findIndex((v, idx) => idx > activeViaIndex && v.i && v.i.getTransparencia() > epsilon);
+    if(next === -1){
+      next = mapa.vias.findIndex(v => v.i && v.i.getTransparencia() > epsilon);
+    }
+    if(next === -1){
+      //nada para simular
+      simulando = false;
+      console.log("Nenhuma via ativa encontrada. Parando simulação.");
+      return;
+    } else{
+      activeViaIndex = next;
+      console.log("Próxima via ativa encontrada no index:", activeViaIndex);
+    }
+    return;
+  }
+
+  const transferencia = Math.min(taxaSimulacao, valorOrigem);
+  origem.defineTransparencia(constrain(valorOrigem - transferencia, 0, 100));
+  destino.defineTransparencia(constrain(valorDestino + transferencia, 0, 100));
+  console.log(`Transferindo ${transferencia} de ${origem.name} para ${destino.name}`);
+}
+
+function draw() {
+  background(220);
+  mapa.show();
+
+  if(simulando){
+    atualizaSimulacao();
+  }
 }

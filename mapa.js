@@ -21,13 +21,7 @@ class Mapa {
     getVia(x, y) {
         for (let i = 0; i < this.vias.length; i++) {
             let via = this.vias[i];
-            let x1 = via.i.x;
-            let y1 = via.i.y;
-            let x2 = via.j.x;
-            let y2 = via.j.y;
-            let d = dist(x, y, x1, y1) + dist(x, y, x2, y2);
-            let d2 = dist(x1, y1, x2, y2);
-            if (d - d2 < 3) {
+            if (via.contemPonto(x, y)) {
                 return via;
             }
         }
@@ -35,18 +29,10 @@ class Mapa {
     }
 
     deleteVia(via) {
-        //Percorre todas as vias e desassocia de todos os compostos
-        for (let i = 0; i < this.vias.length; i++) {
-            if (this.vias[i] == via) {
-                let composto1 = this.vias[i].i;
-                let composto2 = this.vias[i].j;
-                let index = composto1.vias.findIndex(v => v.j == composto2);
-                composto1.vias.splice(index, 1);
-                index = composto2.vias.findIndex(v => v.j == composto1);
-                composto2.vias.splice(index, 1);
-                this.vias.splice(i, 1);
-                break;
-            }
+        const index = this.vias.indexOf(via);
+        if (index !== -1) {
+            this.vias.splice(index, 1);
+            via.remover();
         }
     }
 
@@ -60,10 +46,7 @@ class Mapa {
 
     //Verifica se o mouse está dentro do canvas
     mouseDentro(x, y) {
-        if (x < 0 || x > this.width || y < 0 || y > this.height) {
-            return false;
-        }
-        return true;
+        return (x >= 0 && x <= this.width && y >= 0 && y <= this.height);
     }
 
     insereComposto(composto) {
@@ -73,121 +56,158 @@ class Mapa {
     removeComposto(x, y) {
         let composto = this.getComposto(x, y);
         if (composto != null) {
-            let index = this.compostos.indexOf(composto);
-            this.compostos.splice(index, 1);
-            //Atualiza todos os compostos que tinham ligação com o composto removido
-            for (let i = 0; i < composto.vias.length; i++) {
-                let composto2 = composto.vias[i].j;
-                let index2 = composto2.vias.findIndex(v => v.j == composto);
-                composto2.vias.splice(index2, 1);
-                let index3 = this.vias.findIndex(v => v.j == composto);
-                this.vias.splice(index3, 1);
-            }
-        }
+            //Remove as vias conectadas no composto
+            const viasParaRemover = [...composto.vias];
+            viasParaRemover.forEach(v => this.deleteVia(v));
 
+            //Remove o composto
+            const index = this.compostos.indexOf(composto);
+            this.compostos.splice(index, 1);
+        }
     }
 
-    desenhaSeta(x1, y1, x2, y2) {
+    insereVia(compostoInicial, compostoFinal) {
+        // Verifica se ja existe uma via
+        const viaExistente = this.vias.find(v => (v.i === compostoInicial && v.j === compostoFinal));
+
+        if (!viaExistente) {
+            const reversa = this.vias.find(v => (v.i === compostoFinal && v.j === compostoInicial));
+            let offsetIndex = 0;
+            const novaVia = new Via(compostoInicial, compostoFinal, offsetIndex);
+            if (reversa) {
+                //Existe via no sentido contrário
+                offsetIndex = +1;
+                reversa.offsetIndex = -1; //Ajusta a via reversa
+                reversa.curva = true;
+                novaVia.curva = true;
+                novaVia.offsetIndex = offsetIndex;
+            } else {
+                novaVia.curva = false;
+                novaVia.offsetIndex = 0;
+            }
+            this.vias.push(novaVia);
+            //Adiciona referencia aos compostos
+            compostoInicial.vias.push(novaVia);
+            compostoFinal.vias.push(novaVia);
+
+            return novaVia;
+        }
+        return viaExistente; // Retorna a via existente se já existir
+    }
+
+
+    desenhaSeta(x1, y1, x2, y2, offsetIndex, totalVias = 1) {
         push();
         strokeWeight(2);
         fill(0);
         angleMode(DEGREES);
+
+        // Calcula o ângulo original
         let angle = atan2(y2 - y1, x2 - x1);
-        console.log(angle);
-        //console.log(angle);
-        //Matematica para definir a posição da seta
-
-        //Composto 1 na esquerda/baixo do composto 2
-        if (angle <= 0 && angle >= -45) {
-            x1 = x1 + 30;
-            y1 = y1 + 20 * tan(angle);
-            x2 = x2 - 30;
-            y2 = y2 - 20 * tan(angle);
-
-            //Composto 1 na esquerda/baixo do composto 2
-        } else if (angle < -45 && angle >= -90) {
-            x1 = x1 - 30 / tan(angle);
-            y1 = y1 - 20;
-            x2 = x2 + 30 / tan(angle);
-            y2 = y2 + 20;
-
-            //Composto 1 na direita/baixo do composto 2
-        } else if (angle < -90 && angle >= -135) {
-            x1 = x1 - 30 / tan(angle);
-            y1 = y1 - 20;
-            x2 = x2 + 30 / tan(angle);
-            y2 = y2 + 20;
-
-            //Composto 1 na direita/baixo do composto 2
-        } else if (angle < -135 && angle >= -180) {
-            x1 = x1 - 30;
-            y1 = y1 - 20 * tan(angle);
-            x2 = x2 + 30;
-            y2 = y2 + 20 * tan(angle);
-
-            //Composto 1 na esqueda/cima do composto 2
-        } else if (angle >= 0 && angle <= 45) {
-            x1 = x1 + 30;
-            y1 = y1 + 20 * tan(angle);
-            x2 = x2 - 30;
-            y2 = y2 - 20 * tan(angle);
-
-            //Composto 1 em cima/esquerda do composto 2
-        } else if (angle > 45 && angle <= 90) {
-            x1 = x1 + 30 / tan(angle);
-            y1 = y1 + 20;
-            x2 = x2 - 30 / tan(angle);
-            y2 = y2 - 20;
-
-            //Composto 1 em cima/direita do composto 2
-        } else if (angle > 90 && angle <= 135) {
-            x1 = x1 + 30 / tan(angle);
-            y1 = y1 + 20;
-            x2 = x2 - 30 / tan(angle);
-            y2 = y2 - 20;
-
-            //Composto 1 na direita/cima do composto 2
-        } else if (angle > 135 && angle <= 180) {
-            x1 = x1 - 30;
-            y1 = y1 - 20 * tan(angle);
-            x2 = x2 + 30;
-            y2 = y2 + 20 * tan(angle);
+        //Evitar divisão por zero
+        if (angle === 0) {
+            angle = 0.0001;
+        } else if (angle === 90 ) {
+            angle = 90.0001;
+        } else if (angle === -90) {
+            angle = -89.9999;
+        } else if (angle === 180 || angle === -180) {
+            angle = 179.9999;
         }
-        line(x1, y1, x2, y2);
-        translate(x2, y2);
-        rotate(angle - 90);
-        line(0, 0, -15, -15);
-        line(0, 0, 15, -15);
+
+        //console.log('Angle:', angle);
+
+        //Desloca o ponto inicial para a borda do composto
+        const compostoInicial = this.getComposto(x1, y1);
+        const compostoFinal = this.getComposto(x2, y2);
+
+        if (compostoInicial) {
+            const offsetX1 = (compostoInicial.w / 2) * cos(angle);
+            const offsetY1 = (compostoInicial.h / 2) * sin(angle);
+            x1 += offsetX1;
+            y1 += offsetY1;
+        }
+        if (compostoFinal) {
+            const offsetX2 = (compostoFinal.w / 2) * cos(angle);
+            const offsetY2 = (compostoFinal.h / 2) * sin(angle);
+            x2 -= offsetX2;
+            y2 -= offsetY2;
+        }
+
+        // Verifica se tem via reversa
+        const tempVias = this.vias.filter(v => (v.i === this.getComposto(x1, y1) && v.j === this.getComposto(x2, y2)) || (v.j === this.getComposto(x1, y1) && v.i === this.getComposto(x2, y2)));
+        totalVias = tempVias.length;
+
+        if (totalVias === 2) {
+            // Ponto médio entre compostos
+            const mx = (x1 + x2) / 2;
+            const my = (y1 + y2) / 2;
+
+            const baseOffset = 40; // força da curva
+            const offsetDirection = offsetIndex === 0 ? -1 : 1;
+
+            // Calcula ponto de controle perpendicular
+            const perpendicularAngle = angle + 90;
+            const cx = mx + cos(perpendicularAngle) * baseOffset * offsetDirection;
+            const cy = my + sin(perpendicularAngle) * baseOffset * offsetDirection;
+
+            //Atualiza o ponto controle da via
+            const viaAtual = this.vias.find(v => v.i === this.getComposto(x1, y1) && v.j === this.getComposto(x2, y2));
+            if (viaAtual) {
+                viaAtual.pontoControle = { x: cx, y: cy };
+            }
+
+            // Desenha curva (quadrática)
+            noFill();
+            beginShape();
+            vertex(x1, y1);
+            quadraticVertex(cx, cy, x2, y2);
+            endShape();
+
+            // Ângulo da seta (derivado da curva final)
+            const arrowAngle = atan2(y2 - cy, x2 - cx);
+
+            push();
+            translate(x2, y2);
+            rotate(arrowAngle);
+            fill(0);
+            triangle(-10, -5, -10, 5, 0, 0);
+            pop();
+
+        } else {
+            // Linha reta se só tiver 1 via
+            line(x1, y1, x2, y2);
+
+            translate(x2, y2);
+            rotate(angle);
+            fill(0);
+            triangle(-10, -5, -10, 5, 0, 0);
+        }
+
         pop();
     }
 
-    insereVia(via) {
-        this.vias.push(via);
-    }
 
     show() {
         //Desenha a via
-        for (let i = 0; i < this.vias.length; i++) {
-            let x1 = this.vias[i].i.x;
-            let y1 = this.vias[i].i.y;
-            let x2 = this.vias[i].j.x;
-            let y2 = this.vias[i].j.y;
-            this.desenhaSeta(x1, y1, x2, y2);
+        for (let via of this.vias) {
+            via.desenhar(this.desenhaSeta.bind(this));
         }
         //Desenha compostos
-        for (let i = 0; i < this.compostos.length; i++) {
+        for (let composto of this.compostos) {
             push();
-            fill(this.compostos[i].color);
+            fill(composto.color);
             noStroke();
             rectMode(CENTER);
-            rect(this.compostos[i].x, this.compostos[i].y, this.compostos[i].w, this.compostos[i].h);
+            rect(composto.x, composto.y, composto.w, composto.h);
             fill(0);
             textSize(12);
             textStyle(BOLD);
-            fill(this.compostos[i].colorText);
+            fill(composto.colorText);
             textAlign(CENTER, CENTER);
-            text(this.compostos[i].name, this.compostos[i].x, this.compostos[i].y, this.compostos[i].w, this.compostos[i].h);
+            text(composto.name, composto.x, composto.y, composto.w, composto.h);
             pop();
         }
+
     }
 }
