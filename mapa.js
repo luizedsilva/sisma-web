@@ -17,6 +17,11 @@ class Mapa {
         return null;
     }
 
+    //Retorna o composto que tenha o nome solicitado
+    getCompostoPeloNome(nome){
+        return this.compostos.find(c => c.name === nome);
+    }
+
     //Retorna a via que está na posição x, y
     getVia(x, y) {
         for (let i = 0; i < this.vias.length; i++) {

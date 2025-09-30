@@ -20,8 +20,101 @@ let canvasWidth;
 let canvasHeight;
 let simulando = false;
 let activeViaIndex = -1;
-const taxaSimulacao = 0.5;
-const epsilon = 0.01;
+let frameCounter = 0;
+const epsilon = 0.001;
+
+/**
+* Carrega o exemplo do modelo Predador-Presa diretamente no mapa.
+* Limpa o mapa atual e configura os compostos e vias para a simulação.
+*/
+function carregarExemploPredadorPresa() {
+  // Limpa o mapa de quaisquer compostos ou vias existentes
+  mapa.compostos = [];
+  mapa.vias = [];
+
+  // 1. Cria os compostos com suas posições e valores iniciais
+  const fonte = new Composto(50, 100, "Fonte");
+  fonte.defineTransparencia(100);
+
+  const grama = new Composto(100, 200, "Grama");
+  grama.defineTransparencia(50);
+
+  const coelhos = new Composto(150, 300, "Coelhos");
+  coelhos.defineTransparencia(20);
+
+  const raposas = new Composto(200, 400, "Raposas");
+  raposas.defineTransparencia(10);
+
+  const sumidouro = new Composto(500, 200, "Sumidouro");
+  sumidouro.defineTransparencia(0);
+
+  // Adiciona os compostos ao mapa
+  mapa.insereComposto(fonte);
+  mapa.insereComposto(grama);
+  mapa.insereComposto(coelhos);
+  mapa.insereComposto(raposas);
+  mapa.insereComposto(sumidouro);
+
+
+  // 2. Cria as vias e define suas fórmulas
+  // Via 1: Crescimento da Grama
+  const via1 = mapa.insereVia(fonte, grama);
+  via1.formula = "Fonte * 0.01 * (100 - Grama) / 100";
+  via1.npr = infixaParaNPR(via1.formula);
+
+  // Via 2: Coelhos comem Grama
+  const via2 = mapa.insereVia(grama, coelhos);
+  via2.formula = "Grama * Coelhos * 0.001";
+  via2.npr = infixaParaNPR(via2.formula);
+
+  // Via 3: Coelhos morrem
+  const via3 = mapa.insereVia(coelhos, sumidouro);
+  via3.formula = "Coelhos * 0.01";
+  via3.npr = infixaParaNPR(via3.formula);
+
+  // Via 4: Raposas comem Coelhos
+  const via4 = mapa.insereVia(coelhos, raposas);
+  via4.formula = "Coelhos * Raposas * 0.002";
+  via4.npr = infixaParaNPR(via4.formula);
+
+  // Via 5: Raposas morrem
+  const via5 = mapa.insereVia(raposas, sumidouro);
+  via5.formula = "Raposas * 0.01";
+  via5.npr = infixaParaNPR(via5.formula);
+
+  console.log("Exemplo Predador-Presa carregado.");
+}
+
+
+function presaPredador() {
+  // Limpa o mapa de quaisquer compostos ou vias existentes
+  mapa.compostos = [];
+  mapa.vias = [];
+
+  // 1. Cria os compostos com suas posições e valores iniciais
+  const presa = new Composto(50, 100, "Presa");
+  presa.defineTransparencia(100);
+
+  const predador = new Composto(100, 200, "Predador");
+  predador.defineCor(0,0,255);
+  predador.defineTransparencia(0);
+  
+  mapa.insereComposto(presa);
+  mapa.insereComposto(predador);
+
+  // 2. Cria as vias e define suas fórmulas
+  // Via 1: Crescimento da Grama
+  const via1 = mapa.insereVia(presa, predador);
+  via1.formula = "((Presa*50)/(Presa+50))";
+  via1.npr = infixaParaNPR(via1.formula);
+
+  // Via 2: Coelhos comem Grama
+  const via2 = mapa.insereVia(predador, presa);
+  via2.formula = "((Predador*35)/(Predador+80))";
+  via2.npr = infixaParaNPR(via2.formula);
+
+  console.log("Exemplo Predador-Presa carregado.");
+}
 
 
 function setup() {
@@ -36,12 +129,14 @@ function setup() {
   frameRate(75);
   mapa = new Mapa(width, height);
   background(220);
-  let composto1 = new Composto(100, 100, "Composto 1", 50);
-  let composto2 = new Composto(200, 200, "Composto 2", 50);
-  mapa.insereComposto(composto1);
-  mapa.insereComposto(composto2);
-  mapa.insereVia(composto1, composto2);
-  mapa.insereVia(composto2, composto1);
+  // let composto1 = new Composto(100, 100, "Composto 1", 50);
+  // let composto2 = new Composto(200, 200, "Composto 2", 50);
+  // mapa.insereComposto(composto1);
+  // mapa.insereComposto(composto2);
+  // mapa.insereVia(composto1, composto2);
+  // mapa.insereVia(composto2, composto1);
+  //carregarExemploPredadorPresa();
+  presaPredador();
   // Cria o menu de botões
   setupMenuButtons();
 }
@@ -116,7 +211,7 @@ function setupMenuButtons() {
     }
     tecla = 'p';
     simulando = !simulando;
-    if(!simulando){
+    if (!simulando) {
       desactiveButton();
       tecla = '';
     }
@@ -775,77 +870,67 @@ function dentroCanva() {
   return (mx > 30 && mx < (canvasWidth) && my > 45 && my < (canvasHeight - 45));
 }
 
-function iniciaSimulacao(){
+function iniciaSimulacao() {
   simulando = true;
   //Procura a primeira via com composto > 0
   activeViaIndex = mapa.vias.findIndex(v => v.i && v.i.getTransparencia() > epsilon);
-  if(activeViaIndex === -1){
+  if (activeViaIndex === -1) {
     //nada para simular
     simulando = false;
-  }else{
+  } else {
     console.log("Iniciando simulação na via index:", activeViaIndex);
   }
 }
 
-function atualizaSimulacao(){
-  if(!simulando) return;
-  if(!mapa.vias || mapa.vias.length === 0){
+function atualizaSimulacao() {
+  if (!simulando || !mapa.compostos || mapa.compostos.length === 0) {
     simulando = false;
     return;
   }
 
-  if(activeViaIndex < 0 || activeViaIndex >= mapa.vias.length){
-    activeViaIndex = mapa.vias.findIndex(v => v.i && v.i.getTransparencia() > epsilon);
-    if(activeViaIndex === -1){
-      //nada para simular
-      simulando = false;
-      console.log("Nenhuma via ativa encontrada. Parando simulação.");
-      return;
+  // --- MODELO DE ATUALIZAÇÃO IMEDIATA COM CLAMPING IMEDIATO ---
+  for (const via of mapa.vias) {
+    if (via.npr && via.npr.length > 0) {
+      try {
+        const delta = avaliarNPR(via.npr, mapa);
+        
+        // Aplica e limita o valor da origem imediatamente
+        const valorOrigem = via.i.getTransparencia();
+        via.i.defineTransparencia(constrain(valorOrigem - delta, 0, 100));
+
+        // Aplica e limita o valor do destino imediatamente
+        const valorDestino = via.j.getTransparencia();
+        via.j.defineTransparencia(constrain(valorDestino + delta, 0, 100));
+
+      } catch (e) {
+        console.error(`Erro ao avaliar a fórmula para a via entre '${via.i.name}' e '${via.j.name}': ${e.message}`);
+        simulando = false;
+        desactiveButton();
+        tecla = '';
+        toggleActiveButton('btn-play');
+        alert(`Erro na fórmula da via entre '${via.i.name}' e '${via.j.name}'. Verifique a sintaxe.`);
+        return;
+      }
     }
   }
 
-  const via = mapa.vias[activeViaIndex];
-  const origem = via.i;
-  const destino = via.j;
+  // O loop de clamping no final já não é necessário, mas podemos mantê-lo por segurança.
 
-  if(!origem || !destino){
-    activeViaIndex = mapa.vias.findIndex((v, idx) => idx > activeViaIndex && v.i && v.i.getTransparencia() > epsilon);
-    return;
+  // Log para depuração
+  frameCounter++;
+  if (frameCounter % 20 === 0) { // O frameRate deve estar a 20 em setup()
+    const logOutput = mapa.compostos.map(c =>
+        `${c.name}: ${c.getTransparencia().toFixed(2)}`
+    ).join(' | ');
+    console.log(logOutput);
   }
-
-  let valorOrigem = origem.getTransparencia();
-  let valorDestino = destino.getTransparencia();
-
-  if(valorOrigem <= epsilon){
-    origem.defineTransparencia(0);
-    console.log(`Origem ${origem.name} esgotada. Procurando próxima via ativa.`);
-    let next = mapa.vias.findIndex((v, idx) => idx > activeViaIndex && v.i && v.i.getTransparencia() > epsilon);
-    if(next === -1){
-      next = mapa.vias.findIndex(v => v.i && v.i.getTransparencia() > epsilon);
-    }
-    if(next === -1){
-      //nada para simular
-      simulando = false;
-      console.log("Nenhuma via ativa encontrada. Parando simulação.");
-      return;
-    } else{
-      activeViaIndex = next;
-      console.log("Próxima via ativa encontrada no index:", activeViaIndex);
-    }
-    return;
-  }
-
-  const transferencia = Math.min(taxaSimulacao, valorOrigem);
-  origem.defineTransparencia(constrain(valorOrigem - transferencia, 0, 100));
-  destino.defineTransparencia(constrain(valorDestino + transferencia, 0, 100));
-  console.log(`Transferindo ${transferencia} de ${origem.name} para ${destino.name}`);
 }
 
 function draw() {
   background(220);
   mapa.show();
 
-  if(simulando){
+  if (simulando) {
     atualizaSimulacao();
   }
 }

@@ -88,61 +88,134 @@ function prioridade(c) {
     }
 }
 
-//Converter a expressão infixa para NPR
-function infixaParaNPR(infixa) {
-    const pilha = new Pilha();
-    let npr = '';
-    for (let i = 0; i < infixa.length; i++) {
-        const c = infixa[i];
-        if (/[A-Za-z0-9]/.test(c)) {//Se for operando (letra ou número)
-            npr += c;
-        } else if (c === '(') {//Se for Abre parênteses
-            pilha.empilha(c);
-        } else if (c === ')') {//Se for Fecha parenteses
-            while (!pilha.pilhaVazia() && pilha.topoPilha() !== '(') {
-                npr += pilha.desempilha();
-            }
-            pilha.desempilha();//Desempilha o abre parênteses
-        } else {//Se for operador
-            while (!pilha.pilhaVazia() && prioridade(c) <= prioridade(pilha.topoPilha())) {
-                npr += pilha.desempilha();
-            }
-            pilha.empilha(c);
-        }
-    }
-    //Desempilha todos os operadores que sobraram
-    while (!pilha.pilhaVazia()) {
-        npr += pilha.desempilha();
-    }
-    return npr;
+function isOperator(token) {
+    return ['+', '-', '*', '/'].includes(token);
 }
 
-//Avaliar a expressão NPR
-function avaliarNPR(npr, variaveis) {
-    const pilha = new Pilha();
-    for (let i = 0; i < npr.length; i++) {
-        const c = npr[i];
-        if (/[A-Za-z]/.test(c)) {//Se for variável
-            pilha.empilha(variaveis[c]);
-        } else if (/\d/.test(c)) {//Se for número
-            let num = c;
-            while (i + 1 < npr.length && /\d/.test(npr[i + 1])) { //Se for número com mais de um dígito
-                num += npr[++i];
+function precedence(op) {
+    switch (op) {
+        case '+':
+        case '-':
+            return 1;
+        case '*':
+        case '/':
+            return 2;
+        default:
+            return 0;
+    }
+}
+
+
+//Converter a expressão infixa para NPR
+function infixaParaNPR(infixa) {
+    const saida = [];
+    const operadores = [];
+    // Regex atualizado para incluir parênteses como tokens
+    const tokens = infixa.match(/[a-zA-Z_][a-zA-Z0-9_]*|\d+(\.\d+)?|[\+\-\*\/()]/g);
+
+    if (!tokens) {
+        console.error("Fórmula resultou em nenhum token: ", infixa);
+        return []; // Retorna vazio se a fórmula for inválida
+    }
+
+    tokens.forEach(token => {
+        if (!isNaN(token)) { // Se for um número
+            saida.push(parseFloat(token));
+        } else if (token === '(') { // Se for um parêntese de abertura
+            operadores.push(token);
+        } else if (token === ')') { // Se for um parêntese de fechamento
+            while (operadores.length > 0 && operadores[operadores.length - 1] !== '(') {
+                saida.push(operadores.pop());
             }
-            pilha.empilha(parseInt(num));//Converte para inteiro
-        } else {//Se for operador
-            const op2 = pilha.desempilha();
-            const op1 = pilha.desempilha();
-            switch (c) {
-                case '+': pilha.empilha(op1 + op2); break;
-                case '-': pilha.empilha(op1 - op2); break;
-                case '*': pilha.empilha(op1 * op2); break;
-                case '/': pilha.empilha(op1 / op2); break;
-                case '^': pilha.empilha(Math.pow(op1, op2)); break;
+            if (operadores.length === 0) {
+                console.error("Erro de sintaxe: Parênteses desiguais.");
+                return []; // Erro de sintaxe
+            }
+            operadores.pop(); // Descarta o '(' do topo da pilha
+        } else if (isOperator(token)) { // Se for um operador
+            while (
+                operadores.length > 0 &&
+                operadores[operadores.length - 1] !== '(' &&
+                precedence(operadores[operadores.length - 1]) >= precedence(token)
+            ) {
+                saida.push(operadores.pop());
+            }
+            operadores.push(token);
+        } else { // Se for uma variável (nome de composto)
+            saida.push(token);
+        }
+    });
+
+    // Desempilha todos os operadores restantes
+    while (operadores.length > 0) {
+        const op = operadores.pop();
+        if (op === '(') {
+            console.error("Erro de sintaxe: Parênteses desiguais.");
+            return []; // Erro de sintaxe
+        }
+        saida.push(op);
+    }
+
+    return saida;
+}
+
+
+//Avaliar a expressão NPR
+function avaliarNPR(nprTokens, mapa) {
+    const pilha = [];
+
+    for (const token of nprTokens) {
+        // Se o token for um número, empilha
+        if (!isNaN(parseFloat(token))) {
+            pilha.push(parseFloat(token));
+        }
+        // Se for um operador, desempilha, opera e empilha o resultado
+        else if (['+', '-', '*', '/'].includes(token)) {
+            const b = pilha.pop();
+            const a = pilha.pop();
+            if (a === undefined || b === undefined) {
+                throw new Error('Expressão mal formada: operandos insuficientes para o operador ' + token);
+            }
+            switch (token) {
+                case '+':
+                    pilha.push(a + b);
+                    break;
+                case '-':
+                    pilha.push(a - b);
+                    break;
+                case '*':
+                    pilha.push(a * b);
+                    break;
+                case '/':
+                    if (b === 0) {
+                        // Lida com a divisão por zero retornando 0 para evitar erros
+                        pilha.push(0);
+                    } else {
+                        pilha.push(a / b);
+                    }
+                    break;
+            }
+        }
+        // Se não for número nem operador, deve ser uma variável (nome de um composto)
+        else {
+            const composto = mapa.getCompostoPeloNome(token);
+            if (composto) {
+                // Usa o valor real do composto, como no Java.
+                const valor = composto.getTransparencia() / 100;
+                pilha.push(valor);
+            } else {
+                console.warn(`Aviso: Composto "${token}" não encontrado no mapa. Usando valor 0.`);
+                pilha.push(0);
             }
         }
     }
-    return pilha.desempilha();
+
+    // O resultado final deve ser o único item na pilha
+    if (pilha.length !== 1) {
+        throw new Error('Expressão mal formada: a pilha final tem ' + pilha.length + ' itens.');
+    }
+
+    return pilha.pop();
 }
 
 //Função para processar multiplicação implícita (ex: 2x = 2*x)
