@@ -10,13 +10,111 @@ let botaoH = 25;
 let espacamento = 50;
 let compostos = [];
 let x1, y1, x2, y2;
-let primeiraVez = true;
+let primeiraSelecao = true;
+let compostoSelecionado = null;
 var composto1;
 let mapa;
 let destacado;
 let viaSelecionada;
 let canvasWidth;
 let canvasHeight;
+let simulando = false;
+let activeViaIndex = -1;
+let frameCounter = 0;
+const epsilon = 0.001;
+
+/**
+* Carrega o exemplo do modelo Predador-Presa diretamente no mapa.
+* Limpa o mapa atual e configura os compostos e vias para a simulação.
+*/
+function carregarExemploPredadorPresa() {
+  // Limpa o mapa de quaisquer compostos ou vias existentes
+  mapa.compostos = [];
+  mapa.vias = [];
+
+  // 1. Cria os compostos com suas posições e valores iniciais
+  const fonte = new Composto(50, 100, "Fonte");
+  fonte.defineTransparencia(100);
+
+  const grama = new Composto(100, 200, "Grama");
+  grama.defineTransparencia(50);
+
+  const coelhos = new Composto(150, 300, "Coelhos");
+  coelhos.defineTransparencia(20);
+
+  const raposas = new Composto(200, 400, "Raposas");
+  raposas.defineTransparencia(10);
+
+  const sumidouro = new Composto(500, 200, "Sumidouro");
+  sumidouro.defineTransparencia(0);
+
+  // Adiciona os compostos ao mapa
+  mapa.insereComposto(fonte);
+  mapa.insereComposto(grama);
+  mapa.insereComposto(coelhos);
+  mapa.insereComposto(raposas);
+  mapa.insereComposto(sumidouro);
+
+
+  // 2. Cria as vias e define suas fórmulas
+  // Via 1: Crescimento da Grama
+  const via1 = mapa.insereVia(fonte, grama);
+  via1.formula = "Fonte * 0.01 * (100 - Grama) / 100";
+  via1.npr = infixaParaNPR(via1.formula);
+
+  // Via 2: Coelhos comem Grama
+  const via2 = mapa.insereVia(grama, coelhos);
+  via2.formula = "Grama * Coelhos * 0.001";
+  via2.npr = infixaParaNPR(via2.formula);
+
+  // Via 3: Coelhos morrem
+  const via3 = mapa.insereVia(coelhos, sumidouro);
+  via3.formula = "Coelhos * 0.01";
+  via3.npr = infixaParaNPR(via3.formula);
+
+  // Via 4: Raposas comem Coelhos
+  const via4 = mapa.insereVia(coelhos, raposas);
+  via4.formula = "Coelhos * Raposas * 0.002";
+  via4.npr = infixaParaNPR(via4.formula);
+
+  // Via 5: Raposas morrem
+  const via5 = mapa.insereVia(raposas, sumidouro);
+  via5.formula = "Raposas * 0.01";
+  via5.npr = infixaParaNPR(via5.formula);
+
+  console.log("Exemplo Predador-Presa carregado.");
+}
+
+
+function presaPredador() {
+  // Limpa o mapa de quaisquer compostos ou vias existentes
+  mapa.compostos = [];
+  mapa.vias = [];
+
+  // 1. Cria os compostos com suas posições e valores iniciais
+  const presa = new Composto(50, 100, "Presa");
+  presa.defineTransparencia(100);
+
+  const predador = new Composto(100, 200, "Predador");
+  predador.defineCor(0, 0, 255);
+  predador.defineTransparencia(0);
+
+  mapa.insereComposto(presa);
+  mapa.insereComposto(predador);
+
+  // 2. Cria as vias e define suas fórmulas
+  // Via 1: Crescimento da Grama
+  const via1 = mapa.insereVia(presa, predador);
+  via1.formula = "((Presa*50)/(Presa+50))";
+  via1.npr = infixaParaNPR(via1.formula);
+
+  // Via 2: Coelhos comem Grama
+  const via2 = mapa.insereVia(predador, presa);
+  via2.formula = "((Predador*35)/(Predador+80))";
+  via2.npr = infixaParaNPR(via2.formula);
+
+  console.log("Exemplo Predador-Presa carregado.");
+}
 
 
 function setup() {
@@ -28,14 +126,17 @@ function setup() {
   canvas.style('margin', '0 auto');
   canvas.style('background-color', '#f0f0f0');
   canvas.style('border', '5px solid #ccc');
-  frameRate(75);
+  frameRate(20);
   mapa = new Mapa(width, height);
   background(220);
-  let composto1 = new Composto(100, 100, "Composto 1", 50);
-  let composto2 = new Composto(200, 200, "Composto 2", 50);
-  mapa.compostos.push(composto1);
-  mapa.compostos.push(composto2);
-  composto1.insereVia(composto2, mapa);
+  // let composto1 = new Composto(100, 100, "Composto 1", 50);
+  // let composto2 = new Composto(200, 200, "Composto 2", 50);
+  // mapa.insereComposto(composto1);
+  // mapa.insereComposto(composto2);
+  // mapa.insereVia(composto1, composto2);
+  // mapa.insereVia(composto2, composto1);
+  carregarExemploPredadorPresa();
+  //presaPredador();
   // Cria o menu de botões
   setupMenuButtons();
 }
@@ -109,6 +210,11 @@ function setupMenuButtons() {
       return;
     }
     tecla = 'p';
+    simulando = !simulando;
+    if (!simulando) {
+      desactiveButton();
+      tecla = '';
+    }
     toggleActiveButton('btn-play');
   });
 
@@ -120,6 +226,9 @@ function setupMenuButtons() {
       return;
     }
     tecla = 's';
+    simulando = false;
+    desactiveButton();
+    tecla = '';
     toggleActiveButton('btn-stop');
   });
 
@@ -160,6 +269,11 @@ function toggleActiveButton(activeId) {
 
 
 function mouseClicked() {
+
+  //Não processa conexão se estiver arrastando ou fora do mapa
+  if (compostoArrastado || !mapa.mouseDentro(mouseX, mouseY)) {
+    return;
+  }
   if (tecla == 'd') {
     insereComposto();
   } else if (tecla == 'r') {
@@ -206,30 +320,84 @@ function keyPressed() {
 function conectaComposto() {
   let mx = mouseX;
   let my = mouseY;
+
+  if (!mapa.mouseDentro(mx, my)) {
+    return;
+  }
+
   let composto = mapa.getComposto(mx, my);
+
   if (composto != null) {
-    if (primeiraVez) {
-      composto1 = composto;
-      primeiraVez = false;
+    if (primeiraSelecao) {
+      // Primeira seleção - armazena o composto
+      compostoSelecionado = composto;
+      primeiraSelecao = false;
+      composto.destaque = true; // Adicione esta propriedade à classe Composto para feedback visual
     } else {
-      primeiraVez = true;
-      let composto2 = composto;
-      if (composto2 != composto1) {
-        composto1.insereVia(composto2, mapa);
+      // Segunda seleção - cria a via
+      primeiraSelecao = true;
+
+      if (composto !== compostoSelecionado) {
+        // Cria a via entre os dois compostos
+        mapa.insereVia(compostoSelecionado, composto);
       }
+
+      // Remove o destaque
+      compostoSelecionado.destaque = false;
+      compostoSelecionado = null;
+    }
+  } else {
+    // Clicou em área vazia - cancela a seleção
+    if (compostoSelecionado) {
+      compostoSelecionado.destaque = false;
+      compostoSelecionado = null;
+    }
+    primeiraSelecao = true;
+  }
+}
+
+
+let compostoArrastado = null;
+let offsetX = 0;
+let offsetY = 0;
+
+
+function mouseDragged() {
+  // Verifica se está dentro do mapa
+  if (mapa.mouseDentro(mouseX, mouseY)) {
+    // Se não está arrastando um composto ainda, verifica se pegou um
+    if (!compostoArrastado) {
+      compostoArrastado = mapa.getComposto(mouseX, mouseY);
+
+      if (compostoArrastado) {
+        // Calcula a diferença entre o mouse e o centro do composto
+        offsetX = compostoArrastado.x - mouseX;
+        offsetY = compostoArrastado.y - mouseY;
+
+        // Se estava no meio de uma conexão, cancela
+        if (!primeiraSelecao && compostoSelecionado) {
+          compostoSelecionado = null;
+          primeiraSelecao = true;
+        }
+      }
+    }
+
+    // Move o composto se estiver sendo arrastado
+    if (compostoArrastado) {
+      compostoArrastado.x = mouseX + offsetX;
+      compostoArrastado.y = mouseY + offsetY;
     }
   }
 }
 
-function mouseDragged() {
-  if (tecla == 'm' || mapa.mouseDentro(mouseX, mouseY)) {
-    let composto = mapa.getComposto(mouseX, mouseY);
-    if (composto != null) {
-      composto.x = mouseX;
-      composto.y = mouseY;
-    }
+
+function mouseReleased() {
+  // Quando soltar o mouse, para de arrastar
+  if (compostoArrastado) {
+    compostoArrastado = null;
   }
 }
+
 
 function doubleClicked() {
   // Resetar seleções anteriores
@@ -492,7 +660,6 @@ function selecionaVia(via) {
 // }
 
 let menuCompostoContainer = null;
-let compostoSelecionado = null;
 
 function desenhaMenuComposto(mx, my, composto) {
   // Fecha qualquer menu existente
@@ -703,22 +870,60 @@ function dentroCanva() {
   return (mx > 30 && mx < (canvasWidth) && my > 45 && my < (canvasHeight - 45));
 }
 
-function draw() {
-  background(220);
-  //let elem = myMenu.interact(mouseX, mouseY);
-  // if (elem != null)
-  //   elem.mousePress(mouseIsPressed, mouseButton);
-  // myMenu.draw();
-  mapa.show();
-  if (menuComposto != null) {
-    let elem2 = menuComposto.interact(mouseX, mouseY);
-    if (elem2 != null)
-      elem2.mousePress(mouseIsPressed, mouseButton);
-    if (menuComposto != null) {
-      menuComposto.draw();
+function iniciaSimulacao() {
+  simulando = true;
+  //Procura a primeira via com composto > 0
+  activeViaIndex = mapa.vias.findIndex(v => v.i && v.i.getTransparencia() > epsilon);
+  if (activeViaIndex === -1) {
+    //nada para simular
+    simulando = false;
+  } else {
+    console.log("Iniciando simulação na via index:", activeViaIndex);
+  }
+}
+
+function atualizaSimulacao() {
+  if (!simulando || !mapa.compostos || mapa.compostos.length === 0) {
+    simulando = false;
+    return;
+  }
+
+  for (const via of mapa.vias) {
+    if (via.npr && via.npr.length > 0) {
+      try {
+        const delta = avaliarNPR(via.npr, mapa);
+        // Aplica e limita o valor da origem imediatamente
+        const valorOrigem = via.i.getTransparencia();
+        via.i.defineTransparencia(constrain(valorOrigem - delta, 0, 100));
+        // Aplica e limita o valor do destino imediatamente
+        const valorDestino = via.j.getTransparencia();
+        via.j.defineTransparencia(constrain(valorDestino + delta, 0, 100));
+      } catch (e) {
+        console.error(`Erro ao avaliar a fórmula para a via entre '${via.i.name}' e '${via.j.name}': ${e.message}`);
+        simulando = false;
+        desactiveButton();
+        tecla = '';
+        toggleActiveButton('btn-play');
+        alert(`Erro na fórmula da via entre '${via.i.name}' e '${via.j.name}'. Verifique a sintaxe.`);
+        return;
+      }
     }
   }
-  // if (viaDestacada) {
-  //   selecionaVia(viaSelecionada);
-  // }
+  // Log para depuração
+  frameCounter++;
+  if (frameCounter % 20 === 0) {
+    const logOutput = mapa.compostos.map(c =>
+      `${c.name}: ${c.getTransparencia().toFixed(2)}`
+    ).join(' | ');
+    console.log(logOutput);
+  }
+}
+
+function draw() {
+  background(220);
+  mapa.show();
+
+  if (simulando) {
+    atualizaSimulacao();
+  }
 }

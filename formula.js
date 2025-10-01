@@ -1,151 +1,119 @@
-let variaveis = {};
-
-//Adiciona variáveis
-function adicionarVariavel() {
-    const nome = document.getElementById('variavelNome').value.trim();
-    const valor = parseFloat(document.getElementById('variavelValor').value);
-
-    if (nome && !isNaN(valor)) {
-        variaveis[nome] = valor;
-        alert('Variavel ' + nome + ' adicionada com o valor ' + valor);
-    } else {
-        alert('Por favor, insira um nome e um valor válido para a variável.');
-    }
+function isOperator(token) {
+    return ['+', '-', '*', '/'].includes(token);
 }
 
-//Funcao para calcular
-function calcular() {
-    const expressao = document.getElementById('expressao').value.trim();
-    if (!expressao) {
-        alert('Por favor, insira uma expressão.');
-        return;
-    }
-
-    //Processa multiplicação implícita
-    const expressaoProcessada = processaMultiplicacaoImplicita(expressao);
-
-    //Remove o "=" e avalia apenas o lado esquerdo da equação
-    const expressaoLadoEsquerdo = expressaoProcessada.split('=')[0];
-
-    //Converte a expressão infixa para NPR
-    const npr = infixaParaNPR(expressaoLadoEsquerdo);
-
-    //Avalia a expressão NPR e calcula o resultado
-    const resultado = avaliarNPR(npr, variaveis);
-
-    //Atribui o resultado à variável do lado direito da equação
-    const variavelResultado = expressaoProcessada.split('=')[1].trim();
-    variaveis[variavelResultado] = resultado;
-
-    //Exibe o resultado
-    document.getElementById('resultadoTexto').textContent = `Resultado: ${resultado}`;
-    document.getElementById('variaveisAtualizadas').textContent = JSON.stringify(variaveis, null, 2);
-
-}
-
-class Pilha {
-    constructor() {
-        this.items = [];
-        this.topo = -1;
-    }
-
-    empilha(valor) {
-        this.items[++this.topo] = valor;
-    }
-
-    desempilha() {
-        if (!this.pilhaVazia()) {
-            return this.items[this.topo--];
-        }
-        return null;
-    }
-
-    pilhaVazia() {
-        return this.topo === -1;
-    }
-
-    topoPilha() {
-        if (!this.pilhaVazia()) {
-            return this.items[this.topo];
-        }
-        return null;
-    }
-}
-
-//Prioridade de operadores
-function prioridade(c) {
-    switch (c) {
+function precedence(op) {
+    switch (op) {
         case '+':
         case '-':
             return 1;
         case '*':
         case '/':
             return 2;
-        case '^':
-            return 3;
         default:
             return 0;
     }
 }
 
+
 //Converter a expressão infixa para NPR
 function infixaParaNPR(infixa) {
-    const pilha = new Pilha();
-    let npr = '';
-    for (let i = 0; i < infixa.length; i++) {
-        const c = infixa[i];
-        if (/[A-Za-z0-9]/.test(c)) {//Se for operando (letra ou número)
-            npr += c;
-        } else if (c === '(') {//Se for Abre parênteses
-            pilha.empilha(c);
-        } else if (c === ')') {//Se for Fecha parenteses
-            while (!pilha.pilhaVazia() && pilha.topoPilha() !== '(') {
-                npr += pilha.desempilha();
+    const saida = [];
+    const operadores = [];
+    // Regex atualizado para incluir parênteses como tokens
+    const tokens = infixa.match(/[a-zA-Z_][a-zA-Z0-9_]*|\d+(\.\d+)?|[\+\-\*\/()]/g);
+
+    if (!tokens) {
+        console.error("Fórmula resultou em nenhum token: ", infixa);
+        return []; // Retorna vazio se a fórmula for inválida
+    }
+
+    tokens.forEach(token => {
+        if (!isNaN(token)) { // Se for um número
+            saida.push(parseFloat(token));
+        } else if (token === '(') { // Se for um parêntese de abertura
+            operadores.push(token);
+        } else if (token === ')') { // Se for um parêntese de fechamento
+            while (operadores.length > 0 && operadores[operadores.length - 1] !== '(') {
+                saida.push(operadores.pop());
             }
-            pilha.desempilha();//Desempilha o abre parênteses
-        } else {//Se for operador
-            while (!pilha.pilhaVazia() && prioridade(c) <= prioridade(pilha.topoPilha())) {
-                npr += pilha.desempilha();
+            if (operadores.length === 0) {
+                console.error("Erro de sintaxe: Parênteses desiguais.");
+                return []; // Erro de sintaxe
             }
-            pilha.empilha(c);
+            operadores.pop(); // Descarta o '(' do topo da pilha
+        } else if (isOperator(token)) { // Se for um operador
+            while (
+                operadores.length > 0 &&
+                operadores[operadores.length - 1] !== '(' &&
+                precedence(operadores[operadores.length - 1]) >= precedence(token)
+            ) {
+                saida.push(operadores.pop());
+            }
+            operadores.push(token);
+        } else { // Se for uma variável (nome de composto)
+            saida.push(token);
         }
+    });
+
+    // Desempilha todos os operadores restantes
+    while (operadores.length > 0) {
+        const op = operadores.pop();
+        if (op === '(') {
+            console.error("Erro de sintaxe: Parênteses desiguais.");
+            return []; // Erro de sintaxe
+        }
+        saida.push(op);
     }
-    //Desempilha todos os operadores que sobraram
-    while (!pilha.pilhaVazia()) {
-        npr += pilha.desempilha();
-    }
-    return npr;
+
+    return saida;
 }
+
 
 //Avaliar a expressão NPR
-function avaliarNPR(npr, variaveis) {
-    const pilha = new Pilha();
-    for (let i = 0; i < npr.length; i++) {
-        const c = npr[i];
-        if (/[A-Za-z]/.test(c)) {//Se for variável
-            pilha.empilha(variaveis[c]);
-        } else if (/\d/.test(c)) {//Se for número
-            let num = c;
-            while (i + 1 < npr.length && /\d/.test(npr[i + 1])) { //Se for número com mais de um dígito
-                num += npr[++i];
+function avaliarNPR(nprTokens, mapa) {
+    const pilha = [];
+
+    for (const token of nprTokens) {
+        if (!isNaN(parseFloat(token))) {
+            pilha.push(parseFloat(token));
+        } else if (['+', '-', '*', '/'].includes(token)) {
+            const b = pilha.pop();
+            const a = pilha.pop();
+            if (a === undefined || b === undefined) {
+                throw new Error('Expressão mal formada: operandos insuficientes.');
             }
-            pilha.empilha(parseInt(num));//Converte para inteiro
-        } else {//Se for operador
-            const op2 = pilha.desempilha();
-            const op1 = pilha.desempilha();
-            switch (c) {
-                case '+': pilha.empilha(op1 + op2); break;
-                case '-': pilha.empilha(op1 - op2); break;
-                case '*': pilha.empilha(op1 * op2); break;
-                case '/': pilha.empilha(op1 / op2); break;
-                case '^': pilha.empilha(Math.pow(op1, op2)); break;
+            switch (token) {
+                case '+':
+                    pilha.push(a + b);
+                    break;
+                case '-':
+                    pilha.push(a - b);
+                    break;
+                case '*':
+                    pilha.push(a * b);
+                    break;
+                case '/':
+                    if (b === 0) {
+                        throw new Error('Divisão por zero.');
+                    }
+                    pilha.push(a / b);
+                    break;
+            }
+        } else {
+            const composto = mapa.getCompostoPeloNome(token);
+            if (composto) {
+                const valor = composto.getTransparencia() / 100.0;
+                pilha.push(valor);
+            } else {
+                throw new Error(`Variável desconhecida na fórmula: ${token}`);
             }
         }
     }
-    return pilha.desempilha();
-}
 
-//Função para processar multiplicação implícita (ex: 2x = 2*x)
-function processaMultiplicacaoImplicita(expressao) {
-    return expressao.replace(/(\d+)([A-Za-z])/g, '$1*$2');
+    if (pilha.length !== 1) {
+        throw new Error('Expressão mal formada.');
+    }
+
+    return pilha.pop();
 }
