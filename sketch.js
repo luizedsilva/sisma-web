@@ -96,9 +96,9 @@ function presaPredador() {
   presa.defineTransparencia(100);
 
   const predador = new Composto(100, 200, "Predador");
-  predador.defineCor(0,0,255);
+  predador.defineCor(0, 0, 255);
   predador.defineTransparencia(0);
-  
+
   mapa.insereComposto(presa);
   mapa.insereComposto(predador);
 
@@ -126,7 +126,7 @@ function setup() {
   canvas.style('margin', '0 auto');
   canvas.style('background-color', '#f0f0f0');
   canvas.style('border', '5px solid #ccc');
-  frameRate(75);
+  frameRate(20);
   mapa = new Mapa(width, height);
   background(220);
   // let composto1 = new Composto(100, 100, "Composto 1", 50);
@@ -135,8 +135,8 @@ function setup() {
   // mapa.insereComposto(composto2);
   // mapa.insereVia(composto1, composto2);
   // mapa.insereVia(composto2, composto1);
-  //carregarExemploPredadorPresa();
-  presaPredador();
+  carregarExemploPredadorPresa();
+  //presaPredador();
   // Cria o menu de botões
   setupMenuButtons();
 }
@@ -888,20 +888,16 @@ function atualizaSimulacao() {
     return;
   }
 
-  // --- MODELO DE ATUALIZAÇÃO IMEDIATA COM CLAMPING IMEDIATO ---
   for (const via of mapa.vias) {
     if (via.npr && via.npr.length > 0) {
       try {
         const delta = avaliarNPR(via.npr, mapa);
-        
         // Aplica e limita o valor da origem imediatamente
         const valorOrigem = via.i.getTransparencia();
         via.i.defineTransparencia(constrain(valorOrigem - delta, 0, 100));
-
         // Aplica e limita o valor do destino imediatamente
         const valorDestino = via.j.getTransparencia();
         via.j.defineTransparencia(constrain(valorDestino + delta, 0, 100));
-
       } catch (e) {
         console.error(`Erro ao avaliar a fórmula para a via entre '${via.i.name}' e '${via.j.name}': ${e.message}`);
         simulando = false;
@@ -913,14 +909,11 @@ function atualizaSimulacao() {
       }
     }
   }
-
-  // O loop de clamping no final já não é necessário, mas podemos mantê-lo por segurança.
-
   // Log para depuração
   frameCounter++;
-  if (frameCounter % 20 === 0) { // O frameRate deve estar a 20 em setup()
+  if (frameCounter % 20 === 0) {
     const logOutput = mapa.compostos.map(c =>
-        `${c.name}: ${c.getTransparencia().toFixed(2)}`
+      `${c.name}: ${c.getTransparencia().toFixed(2)}`
     ).join(' | ');
     console.log(logOutput);
   }
