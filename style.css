@@ -56,15 +56,7 @@ body {
   background-color: #ee5252;
 }
 
-/* Container do Canvas */
-#canvas-container {
-  position: fixed;
-  top: 65px; /* Abaixo do menu principal */
-  left: 0;
-  width: 100%;
-  height: calc(100vh - 65px);
-  border: 1px solid #ccc;
-}
+
 
 /* canvas {
   display: block;
@@ -263,4 +255,32 @@ body {
   padding: 10px;
   border-radius: 5px;
   text-align: center;
+}
+
+#main-content-wrapper {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;           /* Permite que passem para baixo em ecrãs pequenos */
+  justify-content: center; /* Centra os blocos na página */
+  align-items: flex-start;  /* Alinha os blocos pelo topo */
+  gap: 20px;
+  margin-top: 70px;
+}
+
+#canvas-container {
+  margin: 0;
+  flex-shrink: 0;          /* Impede o seu canvas de 800px de encolher */
+  /* Remova 'position: fixed', 'top' e 'left' */
+}
+
+/* Grafico */
+#grafico-container {
+  margin: 0;
+  flex-basis: 600px;       /* Tenta ter 400px de largura */
+  flex-shrink: 0;          /* Impede que seja "esmagado" */
+  min-width: 600px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  background: #f9f9f9;
+  /* Remova 'position: fixed', 'top' e 'right' */
 }
