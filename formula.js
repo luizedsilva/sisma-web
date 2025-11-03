@@ -103,7 +103,7 @@ function avaliarNPR(nprTokens, mapa) {
         } else {
             const composto = mapa.getCompostoPeloNome(token);
             if (composto) {
-                const valor = composto.getTransparencia() / 100.0;
+                const valor = composto.getTransparencia();
                 pilha.push(valor);
             } else {
                 throw new Error(`Variável desconhecida na fórmula: ${token}`);
