@@ -280,8 +280,8 @@ function windowsResized() {
   mapa.resize(width, height - 65);
 }
 
-function restaurarBackup(){
-  if(backupMapa == null){
+function restaurarBackup() {
+  if (backupMapa == null) {
     console.log("Nenhum backup disponível para restaurar.");
     return;
   }
@@ -314,6 +314,105 @@ function restaurarBackup(){
   grafico.update();
   backupMapa = null;
 }
+
+//Prepara o mapa atual para o download em formato JSON
+function baixarMapaJSON() {
+  console.log("Preparando mapa para download em JSON.");
+  const mapaSerializado = {
+    compostos: [],
+    vias: []
+  };
+
+  //Percorre os compostos e guarda os dados
+  mapa.compostos.forEach(c => {
+    mapaSerializado.compostos.push({
+      name: c.name,
+      x: c.x,
+      y: c.y,
+      transparencia: c.getTransparencia(),
+      cor: c.getColor()
+    });
+  });
+
+  //Percorre as vias e guarda os dados
+  mapa.vias.forEach(v => {
+    mapaSerializado.vias.push({
+      from_name: v.i.name,//Guarda o NOME do composto de origem
+      to_name: v.j.name,//Guarda o NOME do composto de destino
+      formula: v.formula
+    });
+  });
+
+  //Converte o objeto para uma string JSON
+  const jsonString = JSON.stringify(mapaSerializado, null, 2);
+
+  //Cria um blob para download
+  const blob = new Blob([jsonString], { type: 'application/json' });
+
+  //Cria um link temporário para download
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mapa_sisma.json';
+
+  //Simula o clique para iniciar o download
+  document.body.appendChild(a);
+  a.click();
+
+  //Remove o link temporário
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+
+  console.log("Download iniciado.");
+}
+
+//Limpa o mapa atual e carrega um novo a partir de um arquivo JSON
+function carregarMapaJSON(jsonString) {
+  try {
+    //Converte a string JSON de volta para um objeto
+    const data = JSON.parse(jsonString);
+    //Validação de estrutura
+    if (!data.compostos || !data.vias) {
+      throw new Error("Estrutura JSON inválida.");
+    }
+    //Para simulação e limpa o mapa atual
+    simulando = false;
+    desactiveButton();
+    tecla = '';
+    mapa.compostos = [];
+    mapa.vias = [];
+    backupMapa = null; //Limpa o backup ao carregar um novo mapa
+
+    //Limpa o gráfico
+    dadosGrafico.labels = [];
+    dadosGrafico.datasets = [];
+    tempoSimulacao = 0;
+    grafico.update();
+
+    //Recria os compostos
+    data.compostos.forEach(cData => {
+      const c = new Composto(cData.x, cData.y, cData.name, cData.transparencia);
+      c.defineCor(cData.cor.levels[0], cData.cor.levels[1], cData.cor.levels[2]);
+      mapa.insereComposto(c);
+    });
+    //Recria as vias
+    data.vias.forEach(vData => {
+      const compA = mapa.getCompostoPeloNome(vData.from_name);
+      const compB = mapa.getCompostoPeloNome(vData.to_name);
+      if (compA && compB) {
+        const v = mapa.insereVia(compA, compB);
+        v.formula = vData.formula;
+        v.npr = infixaParaNPR(v.formula);
+      }
+    });
+    console.log("Mapa carregado com sucesso a partir do JSON.");
+  } catch (e) {
+    console.error("Erro ao carregar mapa JSON:", e);
+    alert("Erro ao carregar mapa JSON: " + e.message);
+  }
+}
+
+
+
 
 function setupMenuButtons() {
   document.getElementById('btn-add').addEventListener('click', () => {
@@ -429,6 +528,34 @@ function setupMenuButtons() {
     frameRate(60);
   });
 
+
+  document.getElementById('btn-download').addEventListener('click', () => {
+    baixarMapaJSON();
+  });
+
+  const fileInput = document.getElementById('file-input-json');
+
+  document.getElementById('btn-upload').addEventListener('click', () => {
+    fileInput.click();//Abre o seletor de arquivos
+  });
+
+  fileInput.addEventListener('change', (event) => {
+    const file = event.target.files[0];
+    if (!file) {
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const fileContent = e.target.result;
+      carregarMapaJSON(fileContent);
+    }
+    reader.onerror = (e) => {
+      alert("Erro ao ler o arquivo: ");
+      console.error("Erro ao ler o arquivo:", e);
+    };
+    reader.readAsText(file);
+    event.target.value = '';//Reseta o input para permitir carregar o mesmo arquivo novamente se necessário
+  });
 }
 
 
