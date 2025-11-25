@@ -2,7 +2,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: Arial, sans-serif;
-  overflow: hidden;
+  overflow: auto;
 }
 
 /* Menu Principal */
@@ -55,12 +55,6 @@ body {
 .menu-buttons button.active {
   background-color: #ee5252;
 }
-
-
-
-/* canvas {
-  display: block;
-} */
 
 /*Menu-Via*/
 #via-menu-container {
@@ -270,17 +264,17 @@ body {
 #canvas-container {
   margin: 0;
   flex-shrink: 0;          /* Impede o seu canvas de 800px de encolher */
-  /* Remova 'position: fixed', 'top' e 'left' */
+  min-width: 800px;
+  padding: 10px;
 }
 
 /* Grafico */
 #grafico-container {
   margin: 0;
-  flex-basis: 600px;       /* Tenta ter 400px de largura */
-  flex-shrink: 0;          /* Impede que seja "esmagado" */
+  flex-basis: 600px;       /* Tenta ter 600px de largura */
+  flex-shrink: 0;          
   min-width: 600px;
   padding: 10px;
   border: 1px solid #ccc;
   background: #f9f9f9;
-  /* Remova 'position: fixed', 'top' e 'right' */
 }
