@@ -20,7 +20,6 @@ function precedence(op) {
 function infixaParaNPR(infixa) {
     const saida = [];
     const operadores = [];
-    // Regex atualizado para incluir parênteses como tokens
     const tokens = infixa.match(/[a-zA-Z_][a-zA-Z0-9_]*|\d+(\.\d+)?|[\+\-\*\/()]/g);
 
     if (!tokens) {

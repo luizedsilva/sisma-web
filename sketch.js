@@ -652,7 +652,7 @@ function conectaComposto() {
       // Primeira seleção - armazena o composto
       compostoSelecionado = composto;
       primeiraSelecao = false;
-      composto.destaque = true; // Adicione esta propriedade à classe Composto para feedback visual
+      composto.destaque = true;
     } else {
       // Segunda seleção - cria a via
       primeiraSelecao = true;
@@ -704,12 +704,14 @@ function mouseDragged() {
         }
       }
     }
-
     // Move o composto se estiver sendo arrastado
     if (compostoArrastado) {
       compostoArrastado.x = mouseX + offsetX;
       compostoArrastado.y = mouseY + offsetY;
     }
+    return false;
+  } else {
+    return true;
   }
 }
 
@@ -781,22 +783,6 @@ function doubleClicked() {
     menuComposto = null;
   }
 }
-
-// function desenhaMenuVia(mx, my, via) {
-//   viaDestacada = true;
-//   viaSelecionada = via;
-//   push();
-//   via.color = color(255, 0, 0);
-//   via.colorText = color(255);
-//   translate(mx, my);
-//   menuComposto = new Menu(mx, my, 120, 110, []);
-//   menuComposto.addItem(new Header(0, 0, 120, 20, "Via", (dx, dy) => { menuComposto.shift(dx, dy); }))
-//   menuComposto.addItem(new Button(105, 2, 15, 15, "X", true, () => { apagaMenuComposto(); }));
-//   menuComposto.addItem(new Button(10, 25, 100, 15, "Inserir formula", true, () => { insereFormula(via); }));
-//   menuComposto.addItem(new Button(10, 45, 100, 15, "Excluir", true, () => { removeVia(via); }));
-//   pop();
-//   return;
-// }
 
 function desenhaMenuVia(x, y, via) {
   // Fecha qualquer menu existente
