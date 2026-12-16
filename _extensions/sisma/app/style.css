@@ -236,6 +236,8 @@ body.embutido #sisma-app {
 
 #canvas-container canvas {
   display: block;
+  /* rolar a página com um dedo continua valendo; a pinça amplia o mapa */
+  touch-action: pan-x pan-y;
   border: 1px solid var(--borda);
   border-radius: 10px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
@@ -282,6 +284,60 @@ body.embutido #sisma-app {
   .grafico-area {
     height: 400px;
   }
+}
+
+/* ===================== Controles de zoom ===================== */
+.controles-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 3px;
+  line-height: normal;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.controles-zoom button {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--texto);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.controles-zoom button .material-icons-round {
+  font-size: 20px;
+}
+
+.controles-zoom button:hover:not(:disabled) {
+  background: #eef2ff;
+}
+
+.controles-zoom button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#zoom-valor {
+  min-width: 48px;
+  font: 600 12px var(--fonte-mono);
+}
+
+body.embutido .controles-zoom button {
+  height: 28px;
+  min-width: 28px;
 }
 
 /* ===================== Painel de texto ===================== */

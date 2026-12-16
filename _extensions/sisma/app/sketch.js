@@ -43,8 +43,13 @@ let velocidade = 1;
 let acumuladorPassos = 0;
 
 // Coordenadas do mouse no sistema lógico do mapa
-function mundoX() { return mouseX / escala; }
-function mundoY() { return mouseY / escala; }
+// (considera o zoom e o deslocamento da vista, ver zoom.js)
+// _mouseEvento: posição lida do próprio evento (ver iniciarArraste)
+let _mouseEvento = null;
+function mouseTelaX() { return _mouseEvento ? _mouseEvento.x : mouseX; }
+function mouseTelaY() { return _mouseEvento ? _mouseEvento.y : mouseY; }
+function mundoX() { return (mouseTelaX() / escala - vista.x) / zoomMapa; }
+function mundoY() { return (mouseTelaY() / escala - vista.y) / zoomMapa; }
 
 const plugin = {
   id: 'customCanvasBackgroundColor',
@@ -263,6 +268,7 @@ function carregarModeloInicial() {
       })
       .then(texto => {
         carregarMapaJSON(texto);
+        aplicarZoomInicial();
         if (SISMA_CONFIG.autoplay) iniciarSimulacao();
       })
       .catch(e => {
@@ -277,6 +283,7 @@ function carregarModeloInicial() {
     const carregar = EXEMPLOS[SISMA_CONFIG.exemplo] || EXEMPLOS['presa-predador'];
     carregar();
   }
+  aplicarZoomInicial();
   if (SISMA_CONFIG.autoplay) iniciarSimulacao();
 }
 
@@ -316,6 +323,7 @@ function setup() {
   canvasP5.mousePressed(iniciarArraste);
   canvasP5.mouseClicked(cliqueNoMapa);
   canvasP5.doubleClicked(duploCliqueNoMapa);
+  setupZoom(canvasP5.elt);
 
   if (window.ResizeObserver) {
     new ResizeObserver(redimensionarCanvas).observe(container);
@@ -542,18 +550,38 @@ function toggleActiveButton(activeId) {
 
 /* ===================== Mouse ===================== */
 
-function iniciarArraste() {
+function iniciarArraste(e) {
   arrastou = false;
+  // O handler do canvas roda antes de o p5 atualizar mouseX/mouseY; sem um
+  // movimento antes do clique (toque, por exemplo) eles estariam desatualizados.
+  if (e && typeof e.clientX === 'number') {
+    const r = canvasP5.elt.getBoundingClientRect();
+    _mouseEvento = { x: (e.clientX - r.left) * width / r.width, y: (e.clientY - r.top) * height / r.height };
+  }
+  try {
+    escolherAlvoDoArraste();
+  } finally {
+    _mouseEvento = null;
+  }
+}
+
+function escolherAlvoDoArraste() {
   const c = mapa.getComposto(mundoX(), mundoY());
   if (c) {
     compostoArrastado = c;
     offsetX = c.x - mundoX();
     offsetY = c.y - mundoY();
+  } else {
+    iniciarPanorama(); // arrastar o fundo desloca o mapa
   }
 }
 
 function mouseDragged() {
-  if (!compostoArrastado) return;
+  if (!compostoArrastado) {
+    if (!moverPanorama()) return;
+    if (panorama.moveu) arrastou = true;
+    return false;
+  }
   arrastou = true;
   compostoArrastado.x = constrain(mundoX() + offsetX, compostoArrastado.w / 2, MUNDO_W - compostoArrastado.w / 2);
   compostoArrastado.y = constrain(mundoY() + offsetY, compostoArrastado.h / 2, MUNDO_H - compostoArrastado.h / 2);
@@ -562,6 +590,7 @@ function mouseDragged() {
 
 function mouseReleased() {
   compostoArrastado = null;
+  terminarPanorama();
 }
 
 function cliqueNoMapa() {
@@ -764,8 +793,9 @@ function posicionarMenu(menu, x, y) {
   const el = menu.elt;
   const largura = el.offsetWidth;
   const altura = el.offsetHeight;
-  let left = x * escala + 8;
-  let top = y * escala + 8;
+  const p = mundoParaTela(x, y);
+  let left = p.x + 8;
+  let top = p.y + 8;
   if (left + largura > width) left = Math.max(0, width - largura - 4);
   if (top + altura > height) top = Math.max(0, height - altura - 4);
   menu.style('left', `${left}px`);
@@ -1139,16 +1169,21 @@ function passoSimulacao() {
 function atualizarCursor() {
   if (mouseX < 0 || mouseY < 0 || mouseX > width || mouseY > height) return;
   const sobre = mapa.getComposto(mundoX(), mundoY());
-  if (compostoArrastado) cursor('grabbing');
+  if (compostoArrastado || (panorama && panorama.moveu)) cursor('grabbing');
   else if (tecla === 'd' && !sobre) cursor(CROSS);
   else if (sobre && ['r', 'n', 'c'].includes(tecla)) cursor(HAND);
   else if (sobre) cursor('grab');
+  else if (zoomMapa > 1 && ['', 'm', 'p'].includes(tecla)) cursor('grab'); // dá para arrastar o fundo
   else cursor(ARROW);
 }
 
+// Área do mapa (branca, pontilhada); fora dela, cinza (visível ao reduzir o zoom)
 function desenharFundo() {
-  background(100);
   push();
+  fill(100);
+  stroke(84, 86, 89);
+  strokeWeight(1 / zoomMapa);
+  rect(0, 0, MUNDO_W, MUNDO_H);
   stroke(85, 88, 92);
   strokeWeight(1.6);
   for (let x = 20; x < MUNDO_W; x += 25) {
@@ -1158,8 +1193,11 @@ function desenharFundo() {
 }
 
 function draw() {
+  background(93, 94, 95);
   push();
   scale(escala);
+  translate(vista.x, vista.y);
+  scale(zoomMapa);
   desenharFundo();
   mapa.show();
   desenharPreviaMovimento();

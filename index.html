@@ -83,7 +83,20 @@
     <input type="file" id="file-input-json" accept=".json,.txt,.sisma" style="display: none;">
 
     <div id="main-content-wrapper">
-      <div id="canvas-container"></div>
+      <div id="canvas-container">
+        <div class="controles-zoom" role="group" aria-label="Zoom do mapa">
+          <button id="zoom-menos" title="Reduzir" aria-label="Reduzir zoom">
+            <span class="material-icons-round">zoom_out</span>
+          </button>
+          <button id="zoom-valor" title="Voltar a 100%" aria-label="Zoom atual; clique para voltar a 100%">100%</button>
+          <button id="zoom-mais" title="Ampliar (Ctrl + roda do mouse, ou pinça)" aria-label="Ampliar zoom">
+            <span class="material-icons-round">zoom_in</span>
+          </button>
+          <button id="zoom-ajustar" title="Enquadrar o modelo" aria-label="Enquadrar o modelo">
+            <span class="material-icons-round">fit_screen</span>
+          </button>
+        </div>
+      </div>
 
       <div id="grafico-container" class="cartao">
         <div class="cartao-titulo">
@@ -139,6 +152,7 @@ Presa -> Predador : (Presa*50)/(Presa+50)     ← via: origem -> destino : fórm
   <script src="formula.js"></script>
   <script src="via.js"></script>
   <script src="texto.js"></script>
+  <script src="zoom.js"></script>
   <script src="embed.js"></script>
 </body>
 

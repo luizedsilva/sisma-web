@@ -23,6 +23,7 @@ ou `python3 -m http.server`). Parâmetros de URL opcionais:
 | `titulo=Texto`   | Título na barra (vazio = sem título)                                   |
 | `autoplay=1`     | Inicia a simulação ao carregar                                         |
 | `velocidade=2`   | Velocidade inicial: `0.25`, `0.5`, `1`, `2`, `5`, `10` ou `20`         |
+| `zoom=ajustar`   | Zoom inicial do mapa: `ajustar` (enquadra o modelo) ou um número (`1.5`) |
 | `embed=1`        | Visual compacto (automático quando dentro de um iframe)                |
 
 Exemplo: `index.html?modelo=modelos/ecossistema.json&modo=leitura`
@@ -41,6 +42,11 @@ Os botões ⏪ / ⏩ ao lado do "Simular" mudam a velocidade (0,25× a 20×);
 clicar no valor volta para 1×. A 1× são 20 passos por segundo.
 
 Duplo clique num composto ou numa via abre o menu de edição.
+
+**Zoom do mapa:** botões no canto do mapa (reduzir, 100%, ampliar, enquadrar
+o modelo), **Ctrl + roda do mouse** (ou pinça no touchpad) e **pinça com dois
+dedos** no celular. Ampliado, arraste o fundo para deslocar o mapa. Fora do
+livro (página sozinha), a roda do mouse amplia sem precisar do Ctrl.
 
 **Mover** (bom para celular): toque no botão, depois no composto e por fim no
 novo lugar. Tocar de novo no mesmo composto cancela. No computador também dá

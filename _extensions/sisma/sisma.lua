@@ -10,6 +10,7 @@
 --   titulo="Texto"            título na barra do simulador ("" para nenhum)
 --   autoplay="true"           inicia a simulação ao carregar
 --   velocidade="2"            velocidade inicial (0.25, 0.5, 1, 2, 5, 10 ou 20)
+--   zoom="ajustar"            zoom inicial: "ajustar" (enquadra o modelo) ou número (1.5)
 --   altura="850"              altura inicial em px (ajustada automaticamente depois)
 --   coluna="page"             largura no layout do Quarto: body, body-outset, page, screen-inset...
 --   legenda="Texto"           legenda abaixo do simulador
@@ -25,7 +26,7 @@
 
 local APP_ARQUIVOS = {
   "index.html", "style.css", "config.js", "dialogo.js", "embed.js",
-  "sketch.js", "menu.js", "mapa.js", "composto.js", "formula.js", "via.js", "texto.js",
+  "sketch.js", "menu.js", "mapa.js", "composto.js", "formula.js", "via.js", "texto.js", "zoom.js",
   "images/favicon.jpg", "versao.txt",
 }
 
@@ -104,7 +105,7 @@ return {
     adicionar_dependencia()
 
     local params = {}
-    for _, nome in ipairs({ "exemplo", "texto", "painel", "modo", "grafico", "autoplay", "velocidade" }) do
+    for _, nome in ipairs({ "exemplo", "texto", "painel", "modo", "grafico", "autoplay", "velocidade", "zoom" }) do
       local v = opcao(nome, nil)
       if v then table.insert(params, nome .. "=" .. urlencode(v)) end
     end

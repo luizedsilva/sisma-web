@@ -10,7 +10,8 @@ class Mapa {
     // Em telas pequenas o mapa é reduzido; a área de toque tem no mínimo
     // ~22 px na tela, para facilitar acertar o composto com o dedo.
     getComposto(x, y) {
-        const minimo = typeof escala === 'number' && escala > 0 ? 22 / escala : 0;
+        const telas = typeof escalaTela === 'function' ? escalaTela() : 0;
+        const minimo = telas > 0 ? 22 / telas : 0;
         let melhor = null;
         let menor = Infinity;
         for (const composto of this.compostos) {
