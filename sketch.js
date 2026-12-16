@@ -409,6 +409,41 @@ function restaurarBackup() {
   mostrarStatus('Modelo restaurado ao estado inicial.');
 }
 
+/* ===================== Novo projeto ===================== */
+
+function projetoVazio() {
+  return mapa.compostos.length === 0 && !backupMapa;
+}
+
+// Limpa o mapa (e o gráfico), oferecendo salvar o projeto atual antes.
+async function novoProjeto() {
+  if (projetoVazio()) {
+    mostrarStatus('O mapa já está vazio.', 2000);
+    return;
+  }
+  const escolha = await perguntarNovoProjeto();
+  if (!escolha) return;
+  if (escolha === 'salvar') baixarMapaJSON();
+  limparProjeto();
+  mostrarStatus(escolha === 'salvar'
+    ? 'Projeto salvo (mapa_sisma.json) e mapa limpo.'
+    : 'Novo projeto: mapa limpo.', 3000);
+}
+
+function limparProjeto() {
+  pararSimulacao();
+  fecharMenus();
+  cancelarConexao();
+  desactiveButton();
+  tecla = '';
+  mapa.compostos = [];
+  mapa.vias = [];
+  backupMapa = null;
+  limparGrafico();
+  restaurarZoom();
+  if (painelTextoAberto()) recarregarTexto();
+}
+
 // Prepara o mapa atual para o download em formato JSON
 function baixarMapaJSON() {
   // Se a simulação já rodou, salva o estado inicial (antes da simulação)
@@ -519,6 +554,7 @@ function setupMenuButtons() {
   });
 
   document.getElementById('btn-download').addEventListener('click', baixarMapaJSON);
+  document.getElementById('btn-novo').addEventListener('click', novoProjeto);
 
   const fileInput = document.getElementById('file-input-json');
   document.getElementById('btn-upload').addEventListener('click', () => fileInput.click());

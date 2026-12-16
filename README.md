@@ -67,6 +67,9 @@ clicar no valor volta para 1×. A 1× são 20 passos por segundo.
 
 Duplo clique num composto ou numa via abre o menu de edição.
 
+**Novo projeto** (ícone de folha com +): limpa o mapa e o gráfico. Se houver
+algo no mapa, pergunta antes se deseja salvar o projeto atual (arquivo JSON).
+
 **Zoom do mapa:** botões no canto do mapa (reduzir, 100%, ampliar, enquadrar
 o modelo), **Ctrl + roda do mouse** (ou pinça no touchpad) e **pinça com dois
 dedos** no celular. Ampliado, arraste o fundo para deslocar o mapa. Fora do

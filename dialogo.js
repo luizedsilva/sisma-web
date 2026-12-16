@@ -2,13 +2,13 @@
 // ficam deslocados quando o SISMA está embutido num iframe).
 // Todos retornam Promises.
 
-function abrirDialogo({ mensagem, comEntrada = false, valorPadrao = '', botoes }) {
+function abrirDialogo({ mensagem, comEntrada = false, valorPadrao = '', botoes, largo = false }) {
   return new Promise(resolve => {
     const fundo = document.createElement('div');
     fundo.className = 'sisma-dialogo-fundo';
 
     const caixa = document.createElement('div');
-    caixa.className = 'sisma-dialogo';
+    caixa.className = 'sisma-dialogo' + (largo ? ' largo' : '');
     caixa.setAttribute('role', 'dialog');
     caixa.setAttribute('aria-modal', 'true');
 
@@ -37,7 +37,7 @@ function abrirDialogo({ mensagem, comEntrada = false, valorPadrao = '', botoes }
     botoes.forEach(b => {
       const btn = document.createElement('button');
       btn.textContent = b.rotulo;
-      btn.className = b.primario ? 'primario' : '';
+      btn.className = b.primario ? 'primario' : (b.classe || '');
       btn.addEventListener('click', () => fechar(b.valor(entrada)));
       linha.appendChild(btn);
     });
@@ -88,6 +88,19 @@ function confirmar(mensagem) {
     botoes: [
       { rotulo: 'Cancelar', cancelar: true, valor: () => false },
       { rotulo: 'Confirmar', primario: true, valor: () => true },
+    ],
+  });
+}
+
+// Novo projeto: retorna 'salvar', 'limpar' ou null (cancelado).
+function perguntarNovoProjeto() {
+  return abrirDialogo({
+    mensagem: 'Começar um novo projeto? O mapa atual será apagado. Deseja salvá-lo antes?',
+    largo: true,
+    botoes: [
+      { rotulo: 'Cancelar', cancelar: true, valor: () => null },
+      { rotulo: 'Limpar sem salvar', classe: 'perigo', valor: () => 'limpar' },
+      { rotulo: 'Salvar e limpar', primario: true, valor: () => 'salvar' },
     ],
   });
 }
