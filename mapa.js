@@ -130,25 +130,30 @@ class Mapa {
 
         //console.log('Angle:', angle);
 
-        //Desloca o ponto inicial para a borda do composto
+        // Desloca as pontas para a borda (retangular) de cada composto,
+        // com uma folga para a ponta da seta não ficar sob a caixa
         const compostoInicial = this.getComposto(x1, y1);
         const compostoFinal = this.getComposto(x2, y2);
+        const recuo = (c) => {
+            const cx = Math.abs(cos(angle)), sy = Math.abs(sin(angle));
+            const tx = cx > 1e-6 ? (c.w / 2) / cx : Infinity;
+            const ty = sy > 1e-6 ? (c.h / 2) / sy : Infinity;
+            return Math.min(tx, ty) + 2;
+        };
 
         if (compostoInicial) {
-            const offsetX1 = (compostoInicial.w / 2) * cos(angle);
-            const offsetY1 = (compostoInicial.h / 2) * sin(angle);
-            x1 += offsetX1;
-            y1 += offsetY1;
+            const d = recuo(compostoInicial);
+            x1 += d * cos(angle);
+            y1 += d * sin(angle);
         }
         if (compostoFinal) {
-            const offsetX2 = (compostoFinal.w / 2) * cos(angle);
-            const offsetY2 = (compostoFinal.h / 2) * sin(angle);
-            x2 -= offsetX2;
-            y2 -= offsetY2;
+            const d = recuo(compostoFinal);
+            x2 -= d * cos(angle);
+            y2 -= d * sin(angle);
         }
 
         // Verifica se tem via reversa
-        const tempVias = this.vias.filter(v => (v.i === this.getComposto(x1, y1) && v.j === this.getComposto(x2, y2)) || (v.j === this.getComposto(x1, y1) && v.i === this.getComposto(x2, y2)));
+        const tempVias = this.vias.filter(v => (v.i === compostoInicial && v.j === compostoFinal) || (v.j === compostoInicial && v.i === compostoFinal));
         totalVias = tempVias.length;
 
         if (totalVias === 2) {
@@ -165,7 +170,7 @@ class Mapa {
             const cy = my + sin(perpendicularAngle) * baseOffset * offsetDirection;
 
             //Atualiza o ponto controle da via
-            const viaAtual = this.vias.find(v => v.i === this.getComposto(x1, y1) && v.j === this.getComposto(x2, y2));
+            const viaAtual = this.vias.find(v => v.i === compostoInicial && v.j === compostoFinal);
             if (viaAtual) {
                 viaAtual.pontoControle = { x: cx, y: cy };
             }
