@@ -201,10 +201,20 @@ class Mapa {
         //Desenha compostos
         for (let composto of this.compostos) {
             push();
-            fill(composto.color);
-            noStroke();
             rectMode(CENTER);
+            if (composto.destaque) {
+                // Composto escolhido como origem de uma nova via
+                noFill();
+                stroke(93, 32, 32);
+                strokeWeight(3);
+                rect(composto.x, composto.y, composto.w + 8, composto.h + 8, 4);
+            }
+            fill(composto.color);
+            // contorno leve: o composto continua visível mesmo com valor 0
+            stroke(0, 0, 0, 25);
+            strokeWeight(1);
             rect(composto.x, composto.y, composto.w, composto.h);
+            noStroke();
             fill(0);
             textSize(12);
             textStyle(BOLD);

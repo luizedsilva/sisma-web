@@ -1,0 +1,101 @@
+{
+  "compostos": [
+    {
+      "name": "Fonte",
+      "x": 80,
+      "y": 100,
+      "transparencia": 100,
+      "cor": {
+        "levels": [
+          230,
+          190,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "name": "Grama",
+      "x": 220,
+      "y": 200,
+      "transparencia": 50,
+      "cor": {
+        "levels": [
+          40,
+          170,
+          40,
+          255
+        ]
+      }
+    },
+    {
+      "name": "Coelhos",
+      "x": 360,
+      "y": 300,
+      "transparencia": 20,
+      "cor": {
+        "levels": [
+          230,
+          120,
+          170,
+          255
+        ]
+      }
+    },
+    {
+      "name": "Raposas",
+      "x": 500,
+      "y": 420,
+      "transparencia": 10,
+      "cor": {
+        "levels": [
+          220,
+          40,
+          40,
+          255
+        ]
+      }
+    },
+    {
+      "name": "Sumidouro",
+      "x": 660,
+      "y": 200,
+      "transparencia": 0,
+      "cor": {
+        "levels": [
+          60,
+          60,
+          60,
+          255
+        ]
+      }
+    }
+  ],
+  "vias": [
+    {
+      "from_name": "Fonte",
+      "to_name": "Grama",
+      "formula": "Fonte * 0.01 * (100 - Grama) / 100"
+    },
+    {
+      "from_name": "Grama",
+      "to_name": "Coelhos",
+      "formula": "Grama * Coelhos * 0.001"
+    },
+    {
+      "from_name": "Coelhos",
+      "to_name": "Sumidouro",
+      "formula": "Coelhos * 0.01"
+    },
+    {
+      "from_name": "Coelhos",
+      "to_name": "Raposas",
+      "formula": "Coelhos * Raposas * 0.002"
+    },
+    {
+      "from_name": "Raposas",
+      "to_name": "Sumidouro",
+      "formula": "Raposas * 0.01"
+    }
+  ]
+}

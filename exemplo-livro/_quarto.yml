@@ -1,0 +1,20 @@
+project:
+  type: book
+  # Modelos JSON carregados pelo simulador precisam ser copiados para o site
+  resources:
+    - modelos/*.json
+
+book:
+  title: "Exemplo: SISMA num livro Quarto"
+  chapters:
+    - index.qmd
+    - modelos.qmd
+
+# Padrões do shortcode {{< sisma >}} para o livro todo (opcionais)
+sisma:
+  titulo: "SISMA"
+  # url-online: https://seu-livro.github.io   # link mostrado no PDF
+
+format:
+  html:
+    theme: cosmo

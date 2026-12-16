@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SISMA WEB</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="images/favicon.jpg">
+  <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+  <div id="sisma-app">
+    <header id="main-menu">
+      <div class="menu-buttons">
+        <div class="grupo grupo-edicao">
+          <button id="btn-add" title="Adicionar composto (clique no mapa)" aria-label="Adicionar composto">
+            <span class="material-icons">add</span>
+          </button>
+          <button id="btn-remove" title="Remover composto" aria-label="Remover composto">
+            <span class="material-icons">remove</span>
+          </button>
+          <button id="btn-move" title="Mover (arraste os compostos)" aria-label="Mover">
+            <span class="material-icons">open_with</span>
+          </button>
+          <button id="btn-edit" title="Renomear composto" aria-label="Renomear composto">
+            <span class="material-icons">edit</span>
+          </button>
+          <button id="btn-connect" title="Conectar dois compostos" aria-label="Conectar compostos">
+            <span class="material-icons">arrow_forward</span>
+          </button>
+        </div>
+        <div class="grupo grupo-simulacao">
+          <button id="btn-play" title="Iniciar / pausar simulação" aria-label="Iniciar ou pausar simulação">
+            <span class="material-icons">play_arrow</span>
+          </button>
+          <button id="btn-stop" title="Pausar" aria-label="Pausar">
+            <span class="material-icons">stop</span>
+          </button>
+          <button id="btn-reset" title="Restaurar estado inicial" aria-label="Restaurar estado inicial">
+            <span class="material-icons">refresh</span>
+          </button>
+        </div>
+        <div class="grupo grupo-arquivo">
+          <button id="btn-download" title="Salvar modelo (JSON)" aria-label="Salvar modelo">
+            <span class="material-icons">download</span>
+          </button>
+          <button id="btn-upload" title="Abrir modelo (JSON)" aria-label="Abrir modelo">
+            <span class="material-icons">folder_open</span>
+          </button>
+          <button id="btn-fullscreen" title="Tela cheia" aria-label="Tela cheia">
+            <span class="material-icons">fullscreen</span>
+          </button>
+        </div>
+      </div>
+      <h1 id="sisma-titulo">SISMA WEB</h1>
+    </header>
+
+    <div id="sisma-status" aria-live="polite"></div>
+
+    <input type="file" id="file-input-json" accept=".json" style="display: none;">
+
+    <div id="main-content-wrapper">
+      <div id="canvas-container"></div>
+      <div id="grafico-container">
+        <canvas id="grafico"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-zoom/2.2.0/chartjs-plugin-zoom.min.js"></script>
+
+  <script src="config.js"></script>
+  <script src="dialogo.js"></script>
+  <script src="sketch.js"></script>
+  <script src="menu.js"></script>
+  <script src="mapa.js"></script>
+  <script src="composto.js"></script>
+  <script src="formula.js"></script>
+  <script src="via.js"></script>
+  <script src="embed.js"></script>
+</body>
+
+</html>

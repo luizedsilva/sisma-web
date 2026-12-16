@@ -1,0 +1,6 @@
+# Modelos em arquivo
+
+Modelos salvos pelo SISMA (botão de download) podem ser colocados junto do
+livro e carregados pelo shortcode. O caminho é relativo a este arquivo `.qmd`.
+
+{{< sisma modelo="modelos/ecossistema.json" coluna="page" legenda="Ecossistema: fonte, grama, coelhos e raposas." >}}

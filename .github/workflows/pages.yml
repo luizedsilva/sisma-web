@@ -1,0 +1,53 @@
+# Publica o livro de exemplo (exemplo-livro/) no GitHub Pages.
+# O simulador autônomo também é publicado em /simulador/.
+name: Publicar exemplo no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Usar a extensão deste repositório no livro de exemplo
+        run: cp -r _extensions exemplo-livro/
+
+      - name: Renderizar o livro
+        run: quarto render exemplo-livro --to html
+
+      - name: Incluir o simulador autônomo
+        run: |
+          mkdir -p exemplo-livro/_book/simulador
+          cp -r _extensions/sisma/app/. exemplo-livro/_book/simulador/
+          cp -r modelos exemplo-livro/_book/simulador/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: exemplo-livro/_book
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

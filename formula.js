@@ -20,7 +20,7 @@ function precedence(op) {
 function infixaParaNPR(infixa) {
     const saida = [];
     const operadores = [];
-    const tokens = infixa.match(/[a-zA-Z_][a-zA-Z0-9_]*|\d+(\.\d+)?|[\+\-\*\/()]/g);
+    const tokens = infixa.match(/[\p{L}_][\p{L}\p{N}_]*|\d+(\.\d+)?|[\+\-\*\/()]/gu);
 
     if (!tokens) {
         console.error("Fórmula resultou em nenhum token: ", infixa);
