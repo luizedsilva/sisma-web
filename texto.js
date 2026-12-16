@@ -83,6 +83,9 @@ function textoParaModelo(texto, anterior = null) {
   const vias = [];
 
   texto.split('\n').forEach((linhaCompleta, i) => {
+    // linha de comentário é ignorada inteira (mesmo que contenha ";")
+    const inicio = linhaCompleta.trim();
+    if (inicio.startsWith('#') || inicio.startsWith('//')) return;
     linhaCompleta.split(';').forEach(parte => {
       const t = parte.trim();
       const n = i + 1;

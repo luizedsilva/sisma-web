@@ -218,6 +218,12 @@ class Mapa {
         const lv = c.color.levels;
         const r = lv[0] / 2.55, g = lv[1] / 2.55, b = lv[2] / 2.55;
         const valor = c.getTransparencia();
+        // a caixa se alarga para nomes longos (60 a 130 de largura)
+        push();
+        textStyle(BOLD);
+        textSize(12);
+        c.w = constrain(Math.ceil(textWidth(c.name)) + 16, 60, 130);
+        pop();
         push();
         rectMode(CENTER);
         if (c.destaque) {

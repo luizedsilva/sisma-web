@@ -1,0 +1,45 @@
+# Respiração celular: um mapa com ciclos
+
+A respiração celular aeróbica tem uma característica que torna o seu mapa
+interessante: ela **não é uma linha reta**. O ciclo de Krebs regenera o
+oxaloacetato a cada volta, e as coenzimas (NAD⁺/NADH) e a moeda energética
+(ADP/ATP) também circulam em ciclos fechados.
+
+{{< sisma modelo="modelos/respiracao-celular.txt" coluna="page" velocidade="2" legenda="Respiração celular aeróbica: glicólise, ciclo de Krebs, cadeia respiratória e consumo de ATP (modelo didático)." >}}
+
+## Como ler o mapa
+
+O modelo é **didático e simplificado**: os valores representam
+quantidades relativas (unidades de carbono para os intermediários), e não
+concentrações reais.
+
+| Etapa | Compostos | O que acontece |
+|---|---|---|
+| Glicólise | Glicose → Piruvato | A glicose é quebrada; a velocidade depende de haver ADP disponível. |
+| Descarboxilação do piruvato | Piruvato → AcetilCoA + CO2 | Um terço do carbono sai como CO2; exige NAD⁺. |
+| Ciclo de Krebs | Oxaloacetato + AcetilCoA → Citrato → αKG → Succinato → Malato → Oxaloacetato | O anel fecha: o oxaloacetato é regenerado e o carbono sai como CO2. |
+| Coenzimas | NAD ⇄ NADH | Cada oxidação reduz NAD a NADH; a cadeia respiratória devolve NAD. |
+| Cadeia respiratória | O2 → H2O, ADP → ATP | O NADH é reoxidado usando O2 e a energia gera ATP. |
+| Consumo de energia | ATP → ADP | A célula gasta ATP, que volta a ser ADP. |
+
+(αKG = α-cetoglutarato.)
+
+Use o botão de texto (ícone **T**) para ver as fórmulas de cada via. Elas usam
+termos de saturação como `NAD/(10+NAD)`, que fazem a reação desacelerar
+quando a coenzima acaba.
+
+## Experimentos sugeridos
+
+1. **Simule como está.** A glicose é consumida, o CO2 aumenta e o ATP sobe
+   enquanto o oxaloacetato oscila e volta ao valor inicial — é o ciclo
+   funcionando.
+2. **Hipóxia.** Mude `O2 = 60` para `O2 = 5` no painel de texto e aplique.
+   O oxigênio acaba, o NADH não é reoxidado, o NAD se esgota e o ciclo de
+   Krebs **para**: o CO2 estaciona e o ATP cai a zero.
+3. **Pouco oxaloacetato.** Comece com `Oxaloacetato = 2`. A AcetilCoA se
+   acumula, porque o ciclo tem poucos "carregadores" para recebê-la.
+4. **Mais gasto de energia.** Troque `0.01 * ATP` por `0.05 * ATP` na via
+   `ATP -> ADP`. Com mais ADP disponível, a glicólise acelera.
+
+O mesmo modelo pode ser aberto no simulador completo com
+`simulador/?modelo=modelos/respiracao-celular.txt`.

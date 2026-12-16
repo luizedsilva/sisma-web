@@ -1,7 +1,7 @@
 // Configuração do SISMA a partir dos parâmetros da URL.
 //
 // Parâmetros aceitos (todos opcionais):
-//   modelo=<url>       Arquivo JSON a carregar. Caminhos relativos são resolvidos
+//   modelo=<url>       Arquivo do modelo (JSON ou formato texto) a carregar. Caminhos relativos são resolvidos
 //                      a partir da página que embute o SISMA (ou do próprio SISMA).
 //   exemplo=<nome>     Exemplo embutido: presa-predador | ecossistema | michaelis | vazio
 //   texto=<modelo>     Modelo no formato texto (linhas separadas por ";"), ver texto.js

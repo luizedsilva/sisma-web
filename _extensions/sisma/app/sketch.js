@@ -267,7 +267,7 @@ function carregarModeloInicial() {
         return r.text();
       })
       .then(texto => {
-        carregarMapaJSON(texto);
+        carregarArquivoModelo(texto); // JSON ou formato texto
         aplicarZoomInicial();
         if (SISMA_CONFIG.autoplay) iniciarSimulacao();
       })

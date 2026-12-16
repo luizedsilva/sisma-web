@@ -39,7 +39,7 @@ ou `python3 -m http.server`). Parâmetros de URL opcionais:
 | Parâmetro        | Efeito                                                                 |
 |------------------|------------------------------------------------------------------------|
 | `exemplo=nome`   | Exemplo embutido: `presa-predador` (padrão), `ecossistema`, `michaelis`, `vazio` |
-| `modelo=url`     | Carrega um modelo JSON (salvo pelo botão de download)                  |
+| `modelo=url`     | Carrega um modelo JSON (salvo pelo botão de download) ou texto (`.txt`) |
 | `texto=...`      | Modelo no formato texto (linhas separadas por `;`, veja abaixo)        |
 | `painel=texto`   | Abre o painel "Modelo em texto" ao carregar                            |
 | `modo=leitura`   | Esconde as ferramentas de edição; só simulação                         |
@@ -51,6 +51,10 @@ ou `python3 -m http.server`). Parâmetros de URL opcionais:
 | `embed=1`        | Visual compacto (automático quando dentro de um iframe)                |
 
 Exemplo: `index.html?modelo=modelos/ecossistema.json&modo=leitura`
+
+Em [`modelos/`](modelos/) há também `respiracao-celular.txt`: respiração celular
+aeróbica com o ciclo de Krebs, NAD⇄NADH e ADP⇄ATP formando ciclos
+(`index.html?modelo=modelos/respiracao-celular.txt`).
 
 ### Atalhos de teclado
 
