@@ -32,7 +32,7 @@
   });
   const atualizarIcone = () => {
     const ativo = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    btn.querySelector('.material-icons').textContent = ativo ? 'fullscreen_exit' : 'fullscreen';
+    btn.querySelector('.material-icons-round').textContent = ativo ? 'fullscreen_exit' : 'fullscreen';
     app.classList.toggle('tela-cheia', ativo);
   };
   document.addEventListener('fullscreenchange', atualizarIcone);

@@ -126,6 +126,7 @@ function limparGrafico() {
   tempoSimulacao = 0;
   frameCounter = 0;
   if (grafico) grafico.update();
+  atualizarTempo();
 }
 
 /* ===================== Exemplos embutidos ===================== */
@@ -263,9 +264,35 @@ function carregarModeloInicial() {
       });
     return;
   }
-  const carregar = EXEMPLOS[SISMA_CONFIG.exemplo] || EXEMPLOS['presa-predador'];
-  carregar();
+  if (SISMA_CONFIG.texto) {
+    carregarModeloTexto(SISMA_CONFIG.texto);
+  } else {
+    const carregar = EXEMPLOS[SISMA_CONFIG.exemplo] || EXEMPLOS['presa-predador'];
+    carregar();
+  }
   if (SISMA_CONFIG.autoplay) iniciarSimulacao();
+}
+
+// Carrega um modelo escrito no formato texto (ver texto.js)
+function carregarModeloTexto(texto) {
+  const r = textoParaModelo(texto, null);
+  if (r.erros) {
+    avisar('Erro no modelo em texto — ' + r.erros.map(e => `linha ${e.linha}: ${e.msg}`).join('; '));
+    return false;
+  }
+  pararSimulacao();
+  fecharMenus();
+  carregarMapaObjeto(r.modelo);
+  backupMapa = null;
+  limparGrafico();
+  return true;
+}
+
+// Arquivo aberto pelo usuário: JSON ou texto
+function carregarArquivoModelo(conteudo) {
+  if (conteudo.trim().startsWith('{')) carregarMapaJSON(conteudo);
+  else carregarModeloTexto(conteudo);
+  if (painelTextoAberto()) recarregarTexto();
 }
 
 function setup() {
@@ -275,7 +302,6 @@ function setup() {
   const container = document.getElementById('canvas-container');
   canvasP5 = createCanvas(MUNDO_W, MUNDO_H);
   canvasP5.parent(container);
-  canvasP5.style('background-color', '#f0f0f0');
   redimensionarCanvas();
 
   // Eventos presos ao canvas: cliques em menus/diálogos por cima dele,
@@ -292,7 +318,9 @@ function setup() {
   mapa = new Mapa(MUNDO_W, MUNDO_H);
   inicializarGrafico();
   setupMenuButtons();
+  setupPainelTexto();
   carregarModeloInicial();
+  if (SISMA_CONFIG.painel === 'texto') abrirPainelTexto(false);
 }
 
 function redimensionarCanvas() {
@@ -429,16 +457,25 @@ function iniciarSimulacao() {
   tecla = 'p';
   simulando = true;
   frameRate(20);
-  toggleActiveButton('btn-play');
-  document.querySelector('#btn-play .material-icons').textContent = 'pause';
+  desactiveButton();
+  atualizarBotaoPlay();
+}
+
+function atualizarBotaoPlay() {
+  const btn = document.getElementById('btn-play');
+  btn.classList.toggle('rodando', simulando);
+  btn.querySelector('.material-icons-round').textContent = simulando ? 'pause' : 'play_arrow';
+  btn.querySelector('.rotulo').textContent = simulando ? 'Pausar' : 'Simular';
 }
 
 function pararSimulacao() {
   simulando = false;
   if (tecla === 'p') tecla = '';
   desactiveButton();
-  const icone = document.querySelector('#btn-play .material-icons');
-  if (icone) icone.textContent = 'play_arrow';
+  // mantém destacado o modo de edição que estiver ativo
+  const modo = Object.values(ATALHOS).find(([letra]) => letra === tecla);
+  if (modo) toggleActiveButton(modo[1]);
+  atualizarBotaoPlay();
   frameRate(60);
 }
 
@@ -470,7 +507,7 @@ function setupMenuButtons() {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (e) => carregarMapaJSON(e.target.result);
+    reader.onload = (e) => carregarArquivoModelo(e.target.result);
     reader.onerror = (e) => {
       console.error("Erro ao ler o arquivo:", e);
       avisar("Erro ao ler o arquivo.");
@@ -533,17 +570,41 @@ function cliqueNoMapa() {
   }
 }
 
+const ATALHOS = {
+  a: ['d', 'btn-add'], r: ['r', 'btn-remove'], m: ['m', 'btn-move'],
+  n: ['n', 'btn-edit'], c: ['c', 'btn-connect'],
+};
+
+function digitandoEmCampo() {
+  const el = document.activeElement;
+  return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+}
+
 function keyPressed() {
-  if (keyCode === ESCAPE) {
-    if (document.querySelector('.sisma-dialogo-fundo')) return;
-    fecharMenus();
-    cancelarConexao();
-    if (!simulando) {
-      desactiveButton();
-      tecla = '';
+  if (keyCode !== ESCAPE) {
+    if (digitandoEmCampo() || document.querySelector('.sisma-dialogo-fundo')) return;
+    if (keyIsDown(CONTROL) || keyIsDown(ALT) || keyIsDown(91) || keyIsDown(93)) return;
+    const k = key.toLowerCase();
+    if (k === ' ') {
+      if (simulando) pararSimulacao(); else iniciarSimulacao();
+      return false;
     }
-    mostrarStatus('');
+    if (k === 't') { alternarPainelTexto(); return false; }
+    if (!SISMA_CONFIG.leitura && ATALHOS[k]) {
+      alternarModo(...ATALHOS[k]);
+      return false;
+    }
+    return;
   }
+  // Esc: fecha menus e sai do modo atual
+  if (document.querySelector('.sisma-dialogo-fundo')) return;
+  fecharMenus();
+  cancelarConexao();
+  if (!simulando) {
+    desactiveButton();
+    tecla = '';
+  }
+  mostrarStatus('');
 }
 
 function fecharMenus() {
@@ -689,13 +750,12 @@ function desenhaMenuVia(x, y, via) {
       avisar('Por favor, selecione ou digite uma fórmula válida.');
       return;
     }
-    const npr = infixaParaNPR(formula);
-    try {
-      avaliarNPR(npr, mapa);
-    } catch (e) {
-      avisar(`Fórmula inválida: ${e.message}`);
+    const erro = validarFormula(formula, new Set(mapa.compostos.map(c => c.name)));
+    if (erro) {
+      avisar(`Fórmula inválida: ${erro}`);
       return;
     }
+    const npr = infixaParaNPR(formula);
     via.formula = formula;
     via.npr = npr;
     fecharMenus();
@@ -840,7 +900,10 @@ async function insereComposto() {
     avisar(erro);
     return;
   }
-  mapa.insereComposto(new Composto(mx, my, name.trim()));
+  const novo = new Composto(mx, my, name.trim());
+  const lv = hexParaLevels(PALETA_SISMA[mapa.compostos.length % PALETA_SISMA.length]);
+  novo.defineCor(lv[0] * 100 / 255, lv[1] * 100 / 255, lv[2] * 100 / 255);
+  mapa.insereComposto(novo);
 }
 
 async function removeComposto(composto) {
@@ -885,8 +948,27 @@ async function renomeiaComposto(composto) {
 
 /* ===================== Simulação ===================== */
 
+function atualizarTempo() {
+  const el = document.getElementById('tempo-sim');
+  if (el) el.textContent = `t = ${Math.max(0, tempoSimulacao - 1)}`;
+}
+
+const NOMES_MODO = { d: 'Adicionar', r: 'Remover', m: 'Mover', n: 'Renomear', c: 'Conectar' };
+let _ultimoModo = null;
+function atualizarChipModo() {
+  const chave = simulando ? 'sim' : tecla;
+  if (chave === _ultimoModo) return;
+  _ultimoModo = chave;
+  const chip = document.getElementById('chip-modo');
+  const nome = simulando ? 'Simulando…' : NOMES_MODO[tecla];
+  chip.hidden = !nome;
+  chip.textContent = nome || '';
+  chip.classList.toggle('simulando', simulando);
+}
+
 function registrarPontoGrafico() {
   tempoSimulacao++;
+  atualizarTempo();
   dadosGrafico.labels.push(tempoSimulacao - 1);
   dadosGrafico.datasets.forEach(dataset => {
     const composto = mapa.getCompostoPeloNome(dataset.label);
@@ -944,13 +1026,26 @@ function atualizarCursor() {
   else cursor(ARROW);
 }
 
-function draw() {
+function desenharFundo() {
   background(100);
   push();
+  stroke(85, 88, 92);
+  strokeWeight(1.6);
+  for (let x = 20; x < MUNDO_W; x += 25) {
+    for (let y = 20; y < MUNDO_H; y += 25) point(x, y);
+  }
+  pop();
+}
+
+function draw() {
+  push();
   scale(escala);
+  desenharFundo();
   mapa.show();
   pop();
   atualizarCursor();
+  atualizarChipModo();
+  if (frameCount % 15 === 0) sincronizarTexto();
 
   if (simulando) {
     atualizaSimulacao();

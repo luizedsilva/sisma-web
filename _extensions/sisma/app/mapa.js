@@ -103,8 +103,9 @@ class Mapa {
 
     desenhaSeta(x1, y1, x2, y2, offsetIndex, totalVias = 1) {
         push();
-        strokeWeight(2);
-        fill(0);
+        strokeWeight(1.6);
+        stroke(20, 25, 33);
+        fill(20, 25, 33);
         angleMode(DEGREES);
 
         // Calcula o ângulo original
@@ -175,7 +176,7 @@ class Mapa {
             push();
             translate(x2, y2);
             rotate(arrowAngle);
-            fill(0);
+            fill(20, 25, 33);
             triangle(-10, -5, -10, 5, 0, 0);
             pop();
 
@@ -185,7 +186,7 @@ class Mapa {
 
             translate(x2, y2);
             rotate(angle);
-            fill(0);
+            fill(20, 25, 33);
             triangle(-10, -5, -10, 5, 0, 0);
         }
 
@@ -200,29 +201,62 @@ class Mapa {
         }
         //Desenha compostos
         for (let composto of this.compostos) {
-            push();
-            rectMode(CENTER);
-            if (composto.destaque) {
-                // Composto escolhido como origem de uma nova via
-                noFill();
-                stroke(93, 32, 32);
-                strokeWeight(3);
-                rect(composto.x, composto.y, composto.w + 8, composto.h + 8, 4);
-            }
-            fill(composto.color);
-            // contorno leve: o composto continua visível mesmo com valor 0
-            stroke(0, 0, 0, 25);
-            strokeWeight(1);
-            rect(composto.x, composto.y, composto.w, composto.h);
-            noStroke();
-            fill(0);
-            textSize(12);
-            textStyle(BOLD);
-            fill(composto.colorText);
-            textAlign(CENTER, CENTER);
-            text(composto.name, composto.x, composto.y, composto.w, composto.h);
-            pop();
+            this.desenhaComposto(composto);
         }
-
     }
+
+    // Cartão do composto: o preenchimento (opacidade) e a barra inferior
+    // indicam o valor (0 a 100); o nome e o valor aparecem no centro.
+    desenhaComposto(c) {
+        const lv = c.color.levels;
+        const r = lv[0] / 2.55, g = lv[1] / 2.55, b = lv[2] / 2.55;
+        const valor = c.getTransparencia();
+        push();
+        rectMode(CENTER);
+        if (c.destaque) {
+            // Composto escolhido como origem de uma nova via
+            noFill();
+            stroke(31, 41, 90);
+            strokeWeight(3);
+            drawingContext.setLineDash([5, 4]);
+            rect(c.x, c.y, c.w + 10, c.h + 10, 9);
+            drawingContext.setLineDash([]);
+        }
+        // sombra e base branca
+        noStroke();
+        fill(0, 0, 0, 7);
+        rect(c.x + 1, c.y + 2, c.w, c.h, 7);
+        fill(100);
+        stroke(r, g, b);
+        strokeWeight(1.5);
+        rect(c.x, c.y, c.w, c.h, 7);
+        // preenchimento proporcional ao valor
+        noStroke();
+        fill(r, g, b, valor * 0.85);
+        rect(c.x, c.y, c.w - 1, c.h - 1, 6);
+        // barra do valor
+        rectMode(CORNER);
+        fill(r, g, b);
+        const larguraBarra = (c.w - 10) * constrain(valor, 0, 100) / 100;
+        rect(c.x - c.w / 2 + 5, c.y + c.h / 2 - 6, larguraBarra, 3, 2);
+
+        // texto com contraste adequado ao fundo
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 100;
+        const fundo = 1 - (valor * 0.85 / 100) * (1 - lum);
+        fill(fundo < 0.55 ? 100 : 12);
+        textAlign(CENTER, CENTER);
+        textStyle(BOLD);
+        let tam = 12;
+        textSize(tam);
+        while (textWidth(c.name) > c.w - 6 && tam > 7) textSize(--tam);
+        text(c.name, c.x, c.y - 6);
+        textStyle(NORMAL);
+        textSize(10);
+        text(formatarValor(valor), c.x, c.y + 7);
+        pop();
+    }
+}
+
+function formatarValor(v) {
+    return v >= 10 ? v.toFixed(1) : v.toFixed(2);
 }

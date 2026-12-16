@@ -1,0 +1,13 @@
+# Modelos em texto
+
+O modelo também pode ser escrito como texto, direto no `.qmd`. Cada linha
+(ou trecho separado por `;`) declara um composto ou uma via:
+
+```
+Substrato = 100   cor #e15759
+Enzima    = 20    cor #4e79a7
+Produto   = 0     cor #59a14f
+Substrato -> Produto : (Enzima*Substrato)/(30+Substrato) * 0.2
+```
+
+{{< sisma texto="Substrato = 100 cor #e15759 pos 120, 200; Enzima = 20 cor #4e79a7 pos 400, 80; Produto = 0 cor #59a14f pos 640, 200; Substrato -> Produto : (Enzima*Substrato)/(30+Substrato) * 0.2" painel="texto" legenda="Modelo definido em texto; o painel permite editar e aplicar (Ctrl+Enter)." >}}

@@ -3,6 +3,8 @@
 -- Parâmetros (todos opcionais):
 --   modelo="modelos/x.json"   arquivo do modelo, relativo ao .qmd
 --   exemplo="ecossistema"     exemplo embutido (presa-predador, ecossistema, michaelis, vazio)
+--   texto="A = 100; B = 0; A -> B : A*0.1"   modelo escrito no formato texto
+--   painel="texto"            abre o painel "Modelo em texto"
 --   modo="leitura"            esconde as ferramentas de edição
 --   grafico="false"           esconde o gráfico
 --   titulo="Texto"            título na barra do simulador ("" para nenhum)
@@ -22,7 +24,7 @@
 
 local APP_ARQUIVOS = {
   "index.html", "style.css", "config.js", "dialogo.js", "embed.js",
-  "sketch.js", "menu.js", "mapa.js", "composto.js", "formula.js", "via.js",
+  "sketch.js", "menu.js", "mapa.js", "composto.js", "formula.js", "via.js", "texto.js",
   "images/favicon.jpg",
 }
 
@@ -88,7 +90,7 @@ return {
     adicionar_dependencia()
 
     local params = {}
-    for _, nome in ipairs({ "exemplo", "modo", "grafico", "autoplay" }) do
+    for _, nome in ipairs({ "exemplo", "texto", "painel", "modo", "grafico", "autoplay" }) do
       local v = opcao(nome, nil)
       if v then table.insert(params, nome .. "=" .. urlencode(v)) end
     end

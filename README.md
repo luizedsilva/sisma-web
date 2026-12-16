@@ -16,6 +16,8 @@ ou `python3 -m http.server`). Parâmetros de URL opcionais:
 |------------------|------------------------------------------------------------------------|
 | `exemplo=nome`   | Exemplo embutido: `presa-predador` (padrão), `ecossistema`, `michaelis`, `vazio` |
 | `modelo=url`     | Carrega um modelo JSON (salvo pelo botão de download)                  |
+| `texto=...`      | Modelo no formato texto (linhas separadas por `;`, veja abaixo)        |
+| `painel=texto`   | Abre o painel "Modelo em texto" ao carregar                            |
 | `modo=leitura`   | Esconde as ferramentas de edição; só simulação                         |
 | `grafico=0`      | Esconde o gráfico                                                      |
 | `titulo=Texto`   | Título na barra (vazio = sem título)                                   |
@@ -23,6 +25,39 @@ ou `python3 -m http.server`). Parâmetros de URL opcionais:
 | `embed=1`        | Visual compacto (automático quando dentro de um iframe)                |
 
 Exemplo: `index.html?modelo=modelos/ecossistema.json&modo=leitura`
+
+### Atalhos de teclado
+
+| Tecla    | Ação                         | Tecla | Ação                          |
+|----------|------------------------------|-------|-------------------------------|
+| `A`      | Adicionar composto           | `C`   | Conectar compostos            |
+| `R`      | Remover composto             | `Espaço` | Simular / pausar           |
+| `M`      | Mover                        | `T`   | Painel "Modelo em texto"      |
+| `N`      | Renomear                     | `Esc` | Fechar menus / sair do modo   |
+
+Duplo clique num composto ou numa via abre o menu de edição.
+
+## Modelo em texto
+
+O botão **Modelo em texto** (ou a tecla `T`) mostra o modelo num formato
+legível, que pode ser editado e aplicado ao diagrama (**Aplicar** ou
+`Ctrl+Enter`). Erros aparecem com o número da linha; clique no erro para
+selecioná-la.
+
+```
+# comentário
+Presa    = 100   cor #e15759   pos 80, 120     ← composto: Nome = valor (0 a 100)
+Predador = 0                                   ← cor e pos são opcionais
+Presa -> Predador : (Presa*50)/(Presa+50)      ← via: Origem -> Destino : fórmula
+```
+
+- Sem `cor`/`pos`, o composto mantém a cor e a posição atuais (ou recebe uma
+  cor da paleta e um lugar livre no mapa).
+- Nomes: letras (com acento), números e `_`, sem espaços.
+- Fórmulas: números, nomes de compostos, `+ - * /` e parênteses.
+- `;` também separa linhas, o que permite escrever o modelo numa linha só
+  (parâmetro `texto=` e shortcode).
+- O botão de abrir arquivo aceita tanto JSON quanto texto (`.txt`).
 
 ## Uso num livro Quarto
 
@@ -40,6 +75,8 @@ O repositório é também uma extensão Quarto que fornece o shortcode `{{< sism
    {{< sisma exemplo="ecossistema" >}}
 
    {{< sisma modelo="modelos/ecossistema.json" modo="leitura" legenda="Ecossistema." >}}
+
+   {{< sisma texto="S = 100; P = 0; S -> P : (S*10)/(S+50)" painel="texto" >}}
    ```
 
 3. Se usar modelos em arquivo, liste-os como recursos no `_quarto.yml`
@@ -95,6 +132,7 @@ Arquivos principais:
 - `mapa.js`, `composto.js`, `via.js` — modelo e desenho
 - `formula.js` — conversão e avaliação das fórmulas (notação polonesa reversa)
 - `config.js` — parâmetros de URL e tamanho lógico do mapa (800 × 535)
+- `texto.js` — formato texto do modelo e painel de edição
 - `dialogo.js` — diálogos (substituem `prompt`/`alert`/`confirm`)
 - `embed.js` — informa a altura à página hospedeira; tela cheia
 - `_extensions/sisma/` — shortcode Lua e script da página hospedeira

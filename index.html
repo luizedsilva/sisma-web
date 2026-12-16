@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SISMA WEB</title>
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
   <link rel="icon" type="image/x-icon" href="images/favicon.jpg">
   <link rel="stylesheet" type="text/css" href="style.css">
 </head>
@@ -13,59 +13,106 @@
 <body>
   <div id="sisma-app">
     <header id="main-menu">
-      <div class="menu-buttons">
+      <div class="marca">
+        <span class="material-icons-round" aria-hidden="true">hub</span>
+        <h1 id="sisma-titulo">SISMA WEB</h1>
+      </div>
+
+      <div class="menu-buttons" role="toolbar" aria-label="Ferramentas do SISMA">
         <div class="grupo grupo-edicao">
-          <button id="btn-add" title="Adicionar composto (clique no mapa)" aria-label="Adicionar composto">
-            <span class="material-icons">add</span>
+          <button id="btn-add" class="cor-verde" title="Adicionar composto (A)" aria-label="Adicionar composto">
+            <span class="material-icons-round">add_box</span>
           </button>
-          <button id="btn-remove" title="Remover composto" aria-label="Remover composto">
-            <span class="material-icons">remove</span>
+          <button id="btn-remove" class="cor-vermelho" title="Remover composto (R)" aria-label="Remover composto">
+            <span class="material-icons-round">delete</span>
           </button>
-          <button id="btn-move" title="Mover (arraste os compostos)" aria-label="Mover">
-            <span class="material-icons">open_with</span>
+          <button id="btn-move" class="cor-indigo" title="Mover compostos (M)" aria-label="Mover">
+            <span class="material-icons-round">open_with</span>
           </button>
-          <button id="btn-edit" title="Renomear composto" aria-label="Renomear composto">
-            <span class="material-icons">edit</span>
+          <button id="btn-edit" class="cor-ambar" title="Renomear composto (N)" aria-label="Renomear composto">
+            <span class="material-icons-round">edit</span>
           </button>
-          <button id="btn-connect" title="Conectar dois compostos" aria-label="Conectar compostos">
-            <span class="material-icons">arrow_forward</span>
+          <button id="btn-connect" class="cor-ciano" title="Conectar compostos (C)" aria-label="Conectar compostos">
+            <span class="material-icons-round">trending_flat</span>
           </button>
         </div>
         <div class="grupo grupo-simulacao">
-          <button id="btn-play" title="Iniciar / pausar simulação" aria-label="Iniciar ou pausar simulação">
-            <span class="material-icons">play_arrow</span>
+          <button id="btn-play" class="cor-verde largo" title="Simular / pausar (Espaço)" aria-label="Iniciar ou pausar simulação">
+            <span class="material-icons-round">play_arrow</span><span class="rotulo">Simular</span>
           </button>
-          <button id="btn-stop" title="Pausar" aria-label="Pausar">
-            <span class="material-icons">stop</span>
+          <button id="btn-stop" class="cor-vermelho" title="Pausar" aria-label="Pausar">
+            <span class="material-icons-round">stop</span>
           </button>
-          <button id="btn-reset" title="Restaurar estado inicial" aria-label="Restaurar estado inicial">
-            <span class="material-icons">refresh</span>
+          <button id="btn-reset" class="cor-cinza" title="Voltar ao estado inicial" aria-label="Restaurar estado inicial">
+            <span class="material-icons-round">replay</span>
           </button>
         </div>
         <div class="grupo grupo-arquivo">
-          <button id="btn-download" title="Salvar modelo (JSON)" aria-label="Salvar modelo">
-            <span class="material-icons">download</span>
+          <button id="btn-texto" class="cor-roxo" title="Editar modelo como texto (T)" aria-label="Modelo em texto">
+            <span class="material-icons-round">notes</span>
           </button>
-          <button id="btn-upload" title="Abrir modelo (JSON)" aria-label="Abrir modelo">
-            <span class="material-icons">folder_open</span>
+          <button id="btn-download" class="cor-ardosia" title="Salvar modelo (JSON)" aria-label="Salvar modelo">
+            <span class="material-icons-round">download</span>
           </button>
-          <button id="btn-fullscreen" title="Tela cheia" aria-label="Tela cheia">
-            <span class="material-icons">fullscreen</span>
+          <button id="btn-upload" class="cor-ardosia" title="Abrir modelo (JSON ou texto)" aria-label="Abrir modelo">
+            <span class="material-icons-round">folder_open</span>
+          </button>
+          <button id="btn-fullscreen" class="cor-ardosia" title="Tela cheia" aria-label="Tela cheia">
+            <span class="material-icons-round">fullscreen</span>
           </button>
         </div>
       </div>
-      <h1 id="sisma-titulo">SISMA WEB</h1>
+
+      <div class="sisma-info">
+        <span id="chip-modo" class="chip" hidden></span>
+        <span id="tempo-sim" class="chip chip-tempo" title="Passos de tempo registrados no gráfico">t = 0</span>
+      </div>
     </header>
 
     <div id="sisma-status" aria-live="polite"></div>
 
-    <input type="file" id="file-input-json" accept=".json" style="display: none;">
+    <input type="file" id="file-input-json" accept=".json,.txt,.sisma" style="display: none;">
 
     <div id="main-content-wrapper">
       <div id="canvas-container"></div>
-      <div id="grafico-container">
-        <canvas id="grafico"></canvas>
+
+      <div id="grafico-container" class="cartao">
+        <div class="cartao-titulo">
+          <span class="material-icons-round" aria-hidden="true">show_chart</span> Evolução dos valores
+        </div>
+        <div class="grafico-area">
+          <canvas id="grafico"></canvas>
+        </div>
       </div>
+
+      <section id="painel-texto" class="cartao" hidden>
+        <div class="cartao-titulo">
+          <span class="material-icons-round" aria-hidden="true">notes</span> Modelo em texto
+          <span id="texto-estado" class="texto-estado"></span>
+          <span class="espaco"></span>
+          <button id="texto-recarregar" class="botao-texto" title="Descartar alterações e recarregar do diagrama">
+            <span class="material-icons-round">sync</span> Recarregar
+          </button>
+          <button id="texto-aplicar" class="botao-texto primario" title="Aplicar ao diagrama (Ctrl+Enter)">
+            <span class="material-icons-round">check</span> Aplicar
+          </button>
+          <button id="texto-fechar" class="botao-icone" title="Fechar" aria-label="Fechar painel de texto">
+            <span class="material-icons-round">close</span>
+          </button>
+        </div>
+        <textarea id="texto-modelo" spellcheck="false" autocomplete="off" aria-label="Modelo em texto"></textarea>
+        <div id="texto-erros" hidden></div>
+        <details class="texto-ajuda">
+          <summary>Sintaxe</summary>
+          <pre># comentário
+Presa    = 100   cor #e15759   pos 80, 120    ← composto: nome = valor (0 a 100)
+Predador = 0                                  ← cor e pos são opcionais
+Presa -> Predador : (Presa*50)/(Presa+50)     ← via: origem -> destino : fórmula</pre>
+          <p>Nomes: letras (com acento), números e <code>_</code>, sem espaços.
+            Fórmulas: números, nomes de compostos, <code>+ - * /</code> e parênteses.
+            <code>;</code> também separa linhas.</p>
+        </details>
+      </section>
     </div>
   </div>
 
@@ -82,6 +129,7 @@
   <script src="composto.js"></script>
   <script src="formula.js"></script>
   <script src="via.js"></script>
+  <script src="texto.js"></script>
   <script src="embed.js"></script>
 </body>
 

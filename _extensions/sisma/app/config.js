@@ -4,6 +4,8 @@
 //   modelo=<url>       Arquivo JSON a carregar. Caminhos relativos são resolvidos
 //                      a partir da página que embute o SISMA (ou do próprio SISMA).
 //   exemplo=<nome>     Exemplo embutido: presa-predador | ecossistema | michaelis | vazio
+//   texto=<modelo>     Modelo no formato texto (linhas separadas por ";"), ver texto.js
+//   painel=texto       Abre o painel "Modelo em texto" ao carregar
 //   modo=leitura       Esconde as ferramentas de edição (só simulação).
 //   grafico=0          Esconde o gráfico.
 //   titulo=<texto>     Título exibido na barra (vazio = sem título).
@@ -24,7 +26,9 @@ const SISMA_CONFIG = (() => {
 
   return {
     modelo: p.get('modelo'),
-    exemplo: p.get('exemplo') || (p.get('modelo') ? null : 'presa-predador'),
+    texto: p.get('texto'),
+    exemplo: p.get('exemplo') || (p.get('modelo') || p.get('texto') ? null : 'presa-predador'),
+    painel: (p.get('painel') || '').toLowerCase(),
     leitura: (p.get('modo') || '').toLowerCase() === 'leitura',
     grafico: bool('grafico', true),
     titulo: p.has('titulo') ? p.get('titulo') : 'SISMA WEB',
