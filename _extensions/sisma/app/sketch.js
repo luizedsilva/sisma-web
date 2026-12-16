@@ -26,6 +26,10 @@ let menuCompostoContainer = null;
 // Variáveis para restaurar o mapa
 let backupMapa = null;
 
+// Título do projeto: vem do modelo ("titulo" no JSON, "titulo: ..." no texto),
+// do nome do arquivo carregado ou do parâmetro titulo=. Dá nome ao arquivo salvo.
+let tituloProjeto = '';
+
 // Gráfico
 let grafico;
 let dadosGrafico = {
@@ -84,6 +88,15 @@ function inicializarGrafico() {
         }
       },
       plugins: {
+        legend: {
+          // Clicar na legenda mostra/oculta o composto (lembrado entre simulações)
+          onClick: (e, item) => {
+            const nome = item.text;
+            if (ocultosGrafico.has(nome)) ocultosGrafico.delete(nome);
+            else ocultosGrafico.add(nome);
+            aplicarVisibilidadeGrafico();
+          }
+        },
         zoom: {
           zoom: {
             // Ctrl + roda do mouse: não sequestra a rolagem da página
@@ -108,6 +121,25 @@ function inicializarGrafico() {
   canvasGrafico.title = 'Ctrl + roda do mouse: zoom · arraste: mover · duplo clique: desfazer zoom';
 }
 
+/* Compostos ocultos no gráfico (por nome) */
+const ocultosGrafico = new Set();
+
+function aplicarVisibilidadeGrafico() {
+  if (!grafico) return;
+  dadosGrafico.datasets.forEach((d, i) => {
+    d.hidden = ocultosGrafico.has(d.label);
+    grafico.setDatasetVisibility(i, !d.hidden);
+  });
+  grafico.update();
+}
+
+// mostrar=true: exibe todos os compostos no gráfico; false: oculta todos
+function mostrarTodosNoGrafico(mostrar) {
+  if (mostrar) ocultosGrafico.clear();
+  else mapa.compostos.forEach(c => ocultosGrafico.add(c.name));
+  aplicarVisibilidadeGrafico();
+}
+
 function corCSS(cor) {
   const [r, g, b] = cor.levels;
   return `rgba(${r}, ${g}, ${b}, 1)`;
@@ -127,7 +159,8 @@ function preparardadosGrafico() {
       fill: false,
       tension: 0.2,
       backgroundColor: css,
-      pointRadius: 1
+      pointRadius: 1,
+      hidden: ocultosGrafico.has(composto.name)
     });
   });
 }
@@ -267,7 +300,7 @@ function carregarModeloInicial() {
         return r.text();
       })
       .then(texto => {
-        carregarArquivoModelo(texto); // JSON ou formato texto
+        carregarArquivoModelo(texto, SISMA_CONFIG.modelo); // JSON ou formato texto
         aplicarZoomInicial();
         if (SISMA_CONFIG.autoplay) iniciarSimulacao();
       })
@@ -280,8 +313,9 @@ function carregarModeloInicial() {
   if (SISMA_CONFIG.texto) {
     carregarModeloTexto(SISMA_CONFIG.texto);
   } else {
-    const carregar = EXEMPLOS[SISMA_CONFIG.exemplo] || EXEMPLOS['presa-predador'];
-    carregar();
+    const nome = EXEMPLOS[SISMA_CONFIG.exemplo] ? SISMA_CONFIG.exemplo : 'presa-predador';
+    EXEMPLOS[nome]();
+    tituloProjeto = nome === 'vazio' ? '' : nome;
   }
   aplicarZoomInicial();
   if (SISMA_CONFIG.autoplay) iniciarSimulacao();
@@ -302,10 +336,15 @@ function carregarModeloTexto(texto) {
   return true;
 }
 
+// Nome do arquivo (ou URL) sem pasta nem extensão
+function nomeDoArquivo(caminho) {
+  return String(caminho || '').split(/[?#]/)[0].split('/').pop().replace(/\.[^.]*$/, '');
+}
+
 // Arquivo aberto pelo usuário: JSON ou texto
-function carregarArquivoModelo(conteudo) {
-  if (conteudo.trim().startsWith('{')) carregarMapaJSON(conteudo);
-  else carregarModeloTexto(conteudo);
+function carregarArquivoModelo(conteudo, arquivo = '') {
+  const ok = conteudo.trim().startsWith('{') ? carregarMapaJSON(conteudo) : carregarModeloTexto(conteudo);
+  if (ok && !tituloProjeto) tituloProjeto = nomeDoArquivo(arquivo);
   if (painelTextoAberto()) recarregarTexto();
 }
 
@@ -355,6 +394,7 @@ function windowResized() {
 
 function serializarMapa() {
   return {
+    ...(tituloProjeto ? { titulo: tituloProjeto } : {}),
     compostos: mapa.compostos.map(c => ({
       name: c.name,
       x: Math.round(c.x),
@@ -377,6 +417,7 @@ function carregarMapaObjeto(data) {
   }
   mapa.compostos = [];
   mapa.vias = [];
+  tituloProjeto = typeof data.titulo === 'string' ? data.titulo.trim() : '';
   data.compostos.forEach(cData => {
     const c = new Composto(cData.x, cData.y, cData.name, cData.transparencia);
     const lv = cData.cor && cData.cor.levels;
@@ -403,7 +444,9 @@ function restaurarBackup() {
     return;
   }
   pararSimulacao();
+  const titulo = tituloProjeto; // o título pode ter mudado ao salvar
   carregarMapaObjeto(backupMapa);
+  tituloProjeto = titulo;
   limparGrafico();
   backupMapa = null;
   mostrarStatus('Modelo restaurado ao estado inicial.');
@@ -423,10 +466,14 @@ async function novoProjeto() {
   }
   const escolha = await perguntarNovoProjeto();
   if (!escolha) return;
-  if (escolha === 'salvar') baixarMapaJSON();
+  let arquivo = null;
+  if (escolha === 'salvar') {
+    arquivo = await baixarMapaJSON();
+    if (!arquivo) return; // cancelou o nome: não limpa
+  }
   limparProjeto();
-  mostrarStatus(escolha === 'salvar'
-    ? 'Projeto salvo (mapa_sisma.json) e mapa limpo.'
+  mostrarStatus(arquivo
+    ? `Projeto salvo (${arquivo}) e mapa limpo.`
     : 'Novo projeto: mapa limpo.', 3000);
 }
 
@@ -439,24 +486,50 @@ function limparProjeto() {
   mapa.compostos = [];
   mapa.vias = [];
   backupMapa = null;
+  tituloProjeto = '';
+  ocultosGrafico.clear();
   limparGrafico();
   restaurarZoom();
   if (painelTextoAberto()) recarregarTexto();
 }
 
-// Prepara o mapa atual para o download em formato JSON
-function baixarMapaJSON() {
+// Título padrão: o do projeto ou, se houver, o título da página (titulo=)
+function tituloSugerido() {
+  if (tituloProjeto) return tituloProjeto;
+  const t = (SISMA_CONFIG.titulo || '').trim();
+  return /^sisma( web)?$/i.test(t) ? '' : t;
+}
+
+// "Respiração Celular" -> "respiracao-celular"
+function nomeArquivoProjeto(titulo) {
+  const base = String(titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  return (base || 'mapa_sisma') + '.json';
+}
+
+// Salva o mapa em JSON, com o título do projeto no nome do arquivo.
+// Retorna o nome do arquivo, ou null se o usuário cancelar.
+async function baixarMapaJSON() {
+  const titulo = await pedirTexto('Nome do projeto (usado no nome do arquivo):', tituloSugerido());
+  if (titulo === null) return null;
+  tituloProjeto = titulo.trim();
   // Se a simulação já rodou, salva o estado inicial (antes da simulação)
-  const dados = backupMapa || serializarMapa();
-  const jsonString = JSON.stringify(dados, null, 2);
+  const dados = { ...(backupMapa || serializarMapa()) };
+  delete dados.titulo;
+  const salvar = tituloProjeto ? { titulo: tituloProjeto, ...dados } : dados;
+  const arquivo = nomeArquivoProjeto(tituloProjeto);
+  const jsonString = JSON.stringify(salvar, null, 2);
   const blob = new Blob([jsonString], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'mapa_sisma.json';
+  a.download = arquivo;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(a.href);
+  mostrarStatus(`Projeto salvo como ${arquivo}.`, 2500);
+  if (painelTextoAberto() && !textoEditado) recarregarTexto();
+  return arquivo;
 }
 
 // Limpa o mapa atual e carrega um novo a partir de um arquivo JSON
@@ -468,9 +541,11 @@ function carregarMapaJSON(jsonString) {
     carregarMapaObjeto(data);
     backupMapa = null;
     limparGrafico();
+    return true;
   } catch (e) {
     console.error("Erro ao carregar mapa JSON:", e);
     avisar("Erro ao carregar mapa JSON: " + e.message);
+    return false;
   }
 }
 
@@ -555,6 +630,8 @@ function setupMenuButtons() {
 
   document.getElementById('btn-download').addEventListener('click', baixarMapaJSON);
   document.getElementById('btn-novo').addEventListener('click', novoProjeto);
+  document.getElementById('grafico-mostrar-todos').addEventListener('click', () => mostrarTodosNoGrafico(true));
+  document.getElementById('grafico-ocultar-todos').addEventListener('click', () => mostrarTodosNoGrafico(false));
 
   const fileInput = document.getElementById('file-input-json');
   document.getElementById('btn-upload').addEventListener('click', () => fileInput.click());
@@ -563,7 +640,7 @@ function setupMenuButtons() {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (e) => carregarArquivoModelo(e.target.result);
+    reader.onload = (e) => carregarArquivoModelo(e.target.result, file.name);
     reader.onerror = (e) => {
       console.error("Erro ao ler o arquivo:", e);
       avisar("Erro ao ler o arquivo.");

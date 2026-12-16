@@ -31,7 +31,9 @@ function formatarNumero(v) {
 
 function modeloParaTexto(dados) {
   const largura = Math.max(4, ...dados.compostos.map(c => c.name.length));
-  const linhas = ['# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y'];
+  const linhas = [];
+  if (dados.titulo) linhas.push(`titulo: ${dados.titulo}`, '');
+  linhas.push('# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y');
   dados.compostos.forEach(c => {
     const valor = formatarNumero(c.transparencia).padEnd(5);
     const cor = c.cor && c.cor.levels ? `   cor ${levelsParaHex(c.cor.levels)}` : '';
@@ -81,11 +83,15 @@ function textoParaModelo(texto, anterior = null) {
   const erros = [];
   const compostos = [];
   const vias = [];
+  let titulo = '';
 
   texto.split('\n').forEach((linhaCompleta, i) => {
     // linha de comentário é ignorada inteira (mesmo que contenha ";")
     const inicio = linhaCompleta.trim();
     if (inicio.startsWith('#') || inicio.startsWith('//')) return;
+    // título do projeto: "titulo: Respiração celular" (a linha toda)
+    const mt = inicio.match(/^(?:titulo|título|title)\s*:\s*(.*)$/i);
+    if (mt) { titulo = mt[1].trim(); return; }
     linhaCompleta.split(';').forEach(parte => {
       const t = parte.trim();
       const n = i + 1;
@@ -170,6 +176,7 @@ function textoParaModelo(texto, anterior = null) {
 
   return {
     modelo: {
+      ...(titulo ? { titulo } : {}),
       compostos: compostos.map(({ n, ...c }) => c),
       vias: vias.map(({ n, ...v }) => v),
     }

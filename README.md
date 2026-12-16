@@ -74,6 +74,15 @@ Duplo clique num composto ou numa via abre o menu de edição.
 **Novo projeto** (ícone de folha com +): limpa o mapa e o gráfico. Se houver
 algo no mapa, pergunta antes se deseja salvar o projeto atual (arquivo JSON).
 
+**Salvar** (ícone de download): pede o nome do projeto e salva o arquivo com
+esse nome — "Respiração celular" vira `respiracao-celular.json`. O nome sugerido
+é o título do modelo (`titulo` no JSON ou `titulo:` no texto), o nome do arquivo
+carregado ou o parâmetro `titulo=`.
+
+**Gráfico:** clique num composto da legenda para mostrá-lo ou ocultá-lo; os
+botões **Todos** e **Nenhum** mostram ou ocultam todos de uma vez (por exemplo,
+oculte todos e depois clique só nos que quer comparar).
+
 **Zoom do mapa:** botões no canto do mapa (reduzir, 100%, ampliar, enquadrar
 o modelo), **Ctrl + roda do mouse** (ou pinça no touchpad) e **pinça com dois
 dedos** no celular. Ampliado, arraste o fundo para deslocar o mapa. Fora do
@@ -91,6 +100,7 @@ legível, que pode ser editado e aplicado ao diagrama (**Aplicar** ou
 selecioná-la.
 
 ```
+titulo: Presa e predador                       ← título do projeto (opcional)
 # comentário
 Presa    = 100   cor #e15759   pos 80, 120     ← composto: Nome = valor (0 a 100)
 Predador = 0                                   ← cor e pos são opcionais

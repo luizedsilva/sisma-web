@@ -5,7 +5,7 @@ interessante: ela **não é uma linha reta**. O ciclo de Krebs regenera o
 oxaloacetato a cada volta, e as coenzimas (NAD⁺/NADH) e a moeda energética
 (ADP/ATP) também circulam em ciclos fechados.
 
-{{< sisma modelo="modelos/respiracao-celular.txt" coluna="page" velocidade="2" legenda="Respiração celular aeróbica: glicólise, ciclo de Krebs, cadeia respiratória e consumo de ATP (modelo didático)." >}}
+{{< sisma modelo="modelos/respiracao-celular.txt" titulo="Respiração Celular" coluna="page" velocidade="2" legenda="Respiração celular aeróbica: glicólise, ciclo de Krebs, cadeia respiratória e consumo de ATP (modelo didático)." >}}
 
 ## Como ler o mapa
 

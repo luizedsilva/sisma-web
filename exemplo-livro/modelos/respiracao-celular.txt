@@ -6,6 +6,7 @@
 #   Citrato (6 C) -> αKG (5 C) + CO2;  αKG (5 C) -> Succinato (4 C) + CO2
 # Assim o anel do ciclo se conserva e todo o carbono da glicose termina como CO2.
 # αKG = α-cetoglutarato. Succinato -> Malato resume succinato -> fumarato -> malato.
+titulo: Respiração celular
 
 # --- Glicólise e entrada no ciclo
 Glicose      = 100   cor #e9a23b   pos 110, 60

@@ -107,6 +107,13 @@
       <div id="grafico-container" class="cartao">
         <div class="cartao-titulo">
           <span class="material-icons-round" aria-hidden="true">show_chart</span> Evolução dos valores
+          <span class="espaco"></span>
+          <button id="grafico-mostrar-todos" class="botao-texto" title="Mostrar todos os compostos no gráfico">
+            <span class="material-icons-round">visibility</span> Todos
+          </button>
+          <button id="grafico-ocultar-todos" class="botao-texto" title="Ocultar todos os compostos (clique na legenda para escolher alguns)">
+            <span class="material-icons-round">visibility_off</span> Nenhum
+          </button>
         </div>
         <div class="grafico-area">
           <canvas id="grafico"></canvas>
@@ -132,7 +139,8 @@
         <div id="texto-erros" hidden></div>
         <details class="texto-ajuda">
           <summary>Sintaxe</summary>
-          <pre># comentário
+          <pre>titulo: Presa e predador                      ← título do projeto (opcional)
+# comentário
 Presa    = 100   cor #e15759   pos 80, 120    ← composto: nome = valor (0 a 100)
 Predador = 0                                  ← cor e pos são opcionais
 Presa -> Predador : (Presa*50)/(Presa+50)     ← via: origem -> destino : fórmula</pre>
