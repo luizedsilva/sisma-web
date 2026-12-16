@@ -7,6 +7,30 @@ ou embutido em páginas e livros [Quarto](https://quarto.org).
 - Livro de exemplo: <https://luizedsilva.github.io/sisma-web/>
 - Simulador: <https://luizedsilva.github.io/sisma-web/simulador/>
 
+## Autores
+
+**Idealização**
+
+- José Maurício Schneedorf Ferreira da Silva
+
+**Versão SISMA** (Registro / PI: 08869-3 — registro concedido em 19/05/2008)
+
+- José Alexandre Macedo
+- José Maurício Schneedorf Ferreira da Silva
+- Luiz Eduardo da Silva
+- Melise Maria Veiga de Paula
+- Neubio Matos Ferreira
+
+**Atualização no Trabalho de Conclusão de Curso (2022)**
+
+- Nicolas Marcelli Bontempo Vespuccio
+
+**Versão Web desenvolvida no Trabalho de Conclusão de Curso (2025)**
+
+- Leonardo Pessoa Oliveira Alves
+
+Os créditos também aparecem no botão **Sobre** (ⓘ) do simulador.
+
 ## Uso autônomo
 
 Abra `index.html` por um servidor local (por exemplo, o Live Server do VS Code

@@ -9,7 +9,7 @@
 set -euo pipefail
 raiz="$(cd "$(dirname "$0")/.." && pwd)"
 destino="$raiz/_extensions/sisma/app"
-arquivos=(index.html style.css config.js dialogo.js embed.js sketch.js menu.js mapa.js composto.js formula.js via.js texto.js zoom.js)
+arquivos=(index.html style.css config.js dialogo.js embed.js sketch.js menu.js mapa.js composto.js formula.js via.js texto.js zoom.js sobre.js)
 
 rm -rf "$destino"
 mkdir -p "$destino/images"

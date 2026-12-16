@@ -334,6 +334,7 @@ function setup() {
   inicializarGrafico();
   setupMenuButtons();
   setupPainelTexto();
+  setupSobre();
   carregarModeloInicial();
   if (SISMA_CONFIG.painel === 'texto') abrirPainelTexto(false);
 }

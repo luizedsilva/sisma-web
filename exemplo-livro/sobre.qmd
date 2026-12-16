@@ -1,0 +1,30 @@
+# Sobre o SISMA {.unnumbered}
+
+O SISMA WEB é um simulador de mapas de compostos e vias. Os créditos também
+aparecem no botão **Sobre** (ⓘ) do próprio simulador.
+
+## Autores
+
+**Idealização**
+
+- José Maurício Schneedorf Ferreira da Silva
+
+**Versão SISMA** (Registro / PI: 08869-3 — registro concedido em 19/05/2008)
+
+- José Alexandre Macedo
+- José Maurício Schneedorf Ferreira da Silva
+- Luiz Eduardo da Silva
+- Melise Maria Veiga de Paula
+- Neubio Matos Ferreira
+
+**Atualização no Trabalho de Conclusão de Curso (2022)**
+
+- Nicolas Marcelli Bontempo Vespuccio
+
+**Versão Web desenvolvida no Trabalho de Conclusão de Curso (2025)**
+
+- Leonardo Pessoa Oliveira Alves
+
+## Código-fonte
+
+<https://github.com/luizedsilva/sisma-web>

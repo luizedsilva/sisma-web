@@ -10,3 +10,5 @@ Também é possível mostrar só os controles de simulação (modo leitura),
 sem o gráfico:
 
 {{< sisma exemplo="michaelis" modo="leitura" grafico="false" titulo="Michaelis–Menten" >}}
+
+Veja os autores do SISMA em [Sobre o SISMA](sobre.qmd).

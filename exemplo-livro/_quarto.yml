@@ -10,6 +10,7 @@ book:
     - index.qmd
     - modelos.qmd
     - texto.qmd
+    - sobre.qmd
 
 # Padrões do shortcode {{< sisma >}} para o livro todo (opcionais)
 sisma:

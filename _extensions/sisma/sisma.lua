@@ -26,7 +26,7 @@
 
 local APP_ARQUIVOS = {
   "index.html", "style.css", "config.js", "dialogo.js", "embed.js",
-  "sketch.js", "menu.js", "mapa.js", "composto.js", "formula.js", "via.js", "texto.js", "zoom.js",
+  "sketch.js", "menu.js", "mapa.js", "composto.js", "formula.js", "via.js", "texto.js", "zoom.js", "sobre.js",
   "images/favicon.jpg", "versao.txt",
 }
 
