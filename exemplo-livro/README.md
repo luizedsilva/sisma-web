@@ -8,7 +8,7 @@ Para renderizar localmente a partir do repositório:
 
 ```bash
 cd exemplo-livro
-cp -r ../_extensions .      # ou: quarto add luizedsilva/SISMA
+cp -r ../_extensions .      # ou: quarto add luizedsilva/sisma-web
 quarto preview
 ```
 

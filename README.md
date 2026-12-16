@@ -4,6 +4,9 @@ Simulador de mapas de compostos e vias, feito com [p5.js](https://p5js.org) e
 [Chart.js](https://www.chartjs.org). Funciona como página autônoma (`index.html`)
 ou embutido em páginas e livros [Quarto](https://quarto.org).
 
+- Livro de exemplo: <https://luizedsilva.github.io/sisma-web/>
+- Simulador: <https://luizedsilva.github.io/sisma-web/simulador/>
+
 ## Uso autônomo
 
 Abra `index.html` por um servidor local (por exemplo, o Live Server do VS Code
@@ -28,7 +31,7 @@ O repositório é também uma extensão Quarto que fornece o shortcode `{{< sism
 1. Instale a extensão na pasta do livro:
 
    ```bash
-   quarto add luizedsilva/SISMA
+   quarto add luizedsilva/sisma-web
    ```
 
 2. Use o shortcode em qualquer capítulo:
