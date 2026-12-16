@@ -31,6 +31,20 @@ ou embutido em páginas e livros [Quarto](https://quarto.org).
 
 Os créditos também aparecem no botão **Sobre** (ⓘ) do simulador.
 
+## Licença
+
+[![CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br)
+
+Este trabalho está licenciado sob a Licença Creative Commons
+[Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br).
+É permitido copiar, distribuir e adaptar o material, desde que seja atribuído o
+devido crédito ao autor, que o uso não tenha fins comerciais e que as obras
+derivadas sejam distribuídas sob a mesma licença. A venda deste livro por
+terceiros, impressa ou digital, não é permitida sem autorização do autor.
+
+Veja o arquivo [LICENSE](LICENSE). As bibliotecas de terceiros (p5.js,
+Chart.js etc.) continuam sob as suas próprias licenças.
+
 ## Uso autônomo
 
 Abra `index.html` por um servidor local (por exemplo, o Live Server do VS Code

@@ -7,6 +7,10 @@ project:
 
 book:
   title: "Exemplo: SISMA num livro Quarto"
+  page-footer:
+    center: |
+      [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br) ·
+      Venda por terceiros não permitida sem autorização do autor.
   chapters:
     - index.qmd
     - modelos.qmd

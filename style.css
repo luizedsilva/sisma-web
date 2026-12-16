@@ -862,6 +862,28 @@ body.sem-grafico #grafico-container {
   line-height: 1.6;
 }
 
+.sisma-sobre-licenca {
+  margin: 0 20px;
+  padding: 8px 0 2px;
+  border-top: 1px solid var(--borda);
+}
+
+.sisma-sobre-licenca h3 {
+  margin: 6px 0 4px;
+  font-size: 15px;
+}
+
+.sisma-dialogo .sisma-sobre-licenca p {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.sisma-sobre-licenca a {
+  color: var(--indigo);
+}
+
 .sisma-sobre-rodape {
   align-items: center;
   justify-content: space-between !important;

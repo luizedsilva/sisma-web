@@ -28,6 +28,8 @@ const SISMA_AUTORES = [
 
 const SISMA_REPOSITORIO = 'https://github.com/luizedsilva/sisma-web';
 
+const SISMA_LICENCA_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br';
+
 function abrirSobre() {
   if (document.querySelector('.sisma-sobre')) return;
 
@@ -76,6 +78,19 @@ function abrirSobre() {
     lista.appendChild(secao);
   });
   caixa.appendChild(lista);
+
+  const licenca = document.createElement('div');
+  licenca.className = 'sisma-sobre-licenca';
+  licenca.innerHTML = `
+    <h3>Licença</h3>
+    <p>Este trabalho está licenciado sob a Licença Creative Commons
+      <a href="${SISMA_LICENCA_URL}" target="_blank" rel="noopener">Atribuição-NãoComercial-CompartilhaIgual
+      4.0 Internacional (CC BY-NC-SA 4.0)</a>.</p>
+    <p>É permitido copiar, distribuir e adaptar o material, desde que seja atribuído o
+      devido crédito ao autor, que o uso não tenha fins comerciais e que as obras
+      derivadas sejam distribuídas sob a mesma licença. A venda deste livro por
+      terceiros, impressa ou digital, não é permitida sem autorização do autor.</p>`;
+  caixa.appendChild(licenca);
 
   const rodape = document.createElement('div');
   rodape.className = 'sisma-dialogo-botoes sisma-sobre-rodape';

@@ -9,15 +9,18 @@ oxaloacetato a cada volta, e as coenzimas (NAD⁺/NADH) e a moeda energética
 
 ## Como ler o mapa
 
-O modelo é **didático e simplificado**: os valores representam
-quantidades relativas (unidades de carbono para os intermediários), e não
-concentrações reais.
+O modelo é **didático e simplificado**: os valores representam quantidades
+relativas, e não concentrações reais. Na via linear (Glicose, Piruvato,
+AcetilCoA, CO2) eles contam **carbonos**, e todo o carbono da glicose termina
+como CO2. No ciclo de Krebs eles contam **moléculas**: o anel é fechado e a soma
+dos seus compostos fica sempre igual a 20.
 
 | Etapa | Compostos | O que acontece |
 |---|---|---|
 | Glicólise | Glicose → Piruvato | A glicose é quebrada; a velocidade depende de haver ADP disponível. |
 | Descarboxilação do piruvato | Piruvato → AcetilCoA + CO2 | Um terço do carbono sai como CO2; exige NAD⁺. |
-| Ciclo de Krebs | Oxaloacetato + AcetilCoA → Citrato → αKG → Succinato → Malato → Oxaloacetato | O anel fecha: o oxaloacetato é regenerado e o carbono sai como CO2. |
+| Ciclo de Krebs | Oxaloacetato → Citrato → αKG → Succinato → Malato → Oxaloacetato | O anel só gira quando há AcetilCoA; o oxaloacetato é regenerado a cada volta. |
+| Saída do carbono no ciclo | AcetilCoA → CO2 | Os 2 carbonos da AcetilCoA saem como CO2 a cada volta. |
 | Coenzimas | NAD ⇄ NADH | Cada oxidação reduz NAD a NADH; a cadeia respiratória devolve NAD. |
 | Cadeia respiratória | O2 → H2O, ADP → ATP | O NADH é reoxidado usando O2 e a energia gera ATP. |
 | Consumo de energia | ATP → ADP | A célula gasta ATP, que volta a ser ADP. |
@@ -30,16 +33,20 @@ quando a coenzima acaba.
 
 ## Experimentos sugeridos
 
-1. **Simule como está.** A glicose é consumida, o CO2 aumenta e o ATP sobe
-   enquanto o oxaloacetato oscila e volta ao valor inicial — é o ciclo
-   funcionando.
+1. **Simule como está.** A glicose é consumida, o CO2 chega a 100 e o ATP
+   sobe. O oxaloacetato cai enquanto o anel está girando (parte dele está em
+   forma de citrato, αKG etc.) e, quando a glicose acaba, volta exatamente a
+   20: o ciclo regenera o oxaloacetato, que não é consumido.
 2. **Hipóxia.** Mude `O2 = 60` para `O2 = 5` no painel de texto e aplique.
    O oxigênio acaba, o NADH não é reoxidado, o NAD se esgota e o ciclo de
-   Krebs **para**: o CO2 estaciona e o ATP cai a zero.
+   Krebs **para**: o CO2 estaciona antes de 100, o oxaloacetato fica preso no
+   meio do anel e o ATP cai a zero.
 3. **Pouco oxaloacetato.** Comece com `Oxaloacetato = 2`. A AcetilCoA se
-   acumula, porque o ciclo tem poucos "carregadores" para recebê-la.
+   acumula (passa de 50), porque o ciclo tem poucos "carregadores" para
+   recebê-la, e o CO2 sobe bem mais devagar.
 4. **Mais gasto de energia.** Troque `0.01 * ATP` por `0.05 * ATP` na via
-   `ATP -> ADP`. Com mais ADP disponível, a glicólise acelera.
+   `ATP -> ADP`. O ATP fica mais baixo e, com mais ADP disponível, a glicólise
+   acelera e a glicose acaba antes.
 
 O mesmo modelo pode ser aberto no simulador completo com
 `simulador/?modelo=modelos/respiracao-celular.txt`.

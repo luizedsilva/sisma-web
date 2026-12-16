@@ -1,25 +1,27 @@
 # Respiração celular aeróbica com o ciclo de Krebs (modelo didático simplificado)
 #
-# Os valores dos compostos de carbono estão em "unidades de carbono":
+# Via linear, em "unidades de carbono" (todo o carbono da glicose vira CO2):
 #   Glicose (6 C) -> 2 Piruvato (3 C) -> AcetilCoA (2 C) + CO2 (1 C)
-#   AcetilCoA (2 C) + Oxaloacetato (4 C) -> Citrato (6 C)
-#   Citrato (6 C) -> αKG (5 C) + CO2;  αKG (5 C) -> Succinato (4 C) + CO2
-# Assim o anel do ciclo se conserva e todo o carbono da glicose termina como CO2.
+#   A cada volta do ciclo os 2 C da AcetilCoA saem como 2 CO2 (via AcetilCoA -> CO2).
+# Ciclo de Krebs, em "moléculas": um anel fechado
+#   Oxaloacetato -> Citrato -> αKG -> Succinato -> Malato -> Oxaloacetato
+# O anel só gira enquanto há AcetilCoA, e a soma dos seus compostos é sempre a
+# mesma (20): quando a glicose acaba, o oxaloacetato volta exatamente a 20.
 # αKG = α-cetoglutarato. Succinato -> Malato resume succinato -> fumarato -> malato.
 titulo: Respiração celular
 
 # --- Glicólise e entrada no ciclo
 Glicose      = 100   cor #e9a23b   pos 110, 60
 Piruvato     = 0     cor #e07b39   pos 110, 170
-AcetilCoA    = 0     cor #c9572e   pos 270, 150
-CO2          = 0     cor #7b7b7b   pos 470, 40
+AcetilCoA    = 0     cor #c9572e   pos 280, 170
+CO2          = 0     cor #7b7b7b   pos 280, 50
 
 # --- Ciclo de Krebs (anel)
-Citrato      = 0     cor #2a9d8f   pos 470, 150
-αKG          = 0     cor #3aa57a   pos 610, 250
-Succinato    = 0     cor #52b05f   pos 560, 400
-Malato       = 0     cor #7cb342   pos 380, 400
-Oxaloacetato = 20    cor #1f7a6d   pos 330, 260
+Citrato      = 0     cor #2a9d8f   pos 480, 170
+αKG          = 0     cor #3aa57a   pos 610, 270
+Succinato    = 0     cor #52b05f   pos 560, 410
+Malato       = 0     cor #7cb342   pos 400, 410
+Oxaloacetato = 20    cor #1f7a6d   pos 350, 290
 
 # --- Transportadores de elétrons e cadeia respiratória
 NAD          = 40    cor #7fb3d5   pos 80, 330
@@ -38,13 +40,12 @@ Glicose -> Piruvato : 0.004 * Glicose * ADP/(20+ADP)
 Piruvato -> AcetilCoA : 2/3 * 0.02 * Piruvato * NAD/(10+NAD)
 Piruvato -> CO2 : 1/3 * 0.02 * Piruvato * NAD/(10+NAD)
 
-# Ciclo de Krebs
-AcetilCoA -> Citrato : 2 * 0.0015 * AcetilCoA * Oxaloacetato
-Oxaloacetato -> Citrato : 4 * 0.0015 * AcetilCoA * Oxaloacetato
-Citrato -> αKG : 5/6 * 0.03 * Citrato * NAD/(10+NAD)
-Citrato -> CO2 : 1/6 * 0.03 * Citrato * NAD/(10+NAD)
-αKG -> Succinato : 4/5 * 0.03 * αKG * NAD/(10+NAD)
-αKG -> CO2 : 1/5 * 0.03 * αKG * NAD/(10+NAD)
+# Ciclo de Krebs: a AcetilCoA se junta ao oxaloacetato (formando citrato) e os
+# seus 2 carbonos saem como CO2 ao longo da volta
+AcetilCoA -> CO2 : 0.003 * AcetilCoA * Oxaloacetato
+Oxaloacetato -> Citrato : 0.003 * AcetilCoA * Oxaloacetato
+Citrato -> αKG : 0.03 * Citrato * NAD/(10+NAD)
+αKG -> Succinato : 0.03 * αKG * NAD/(10+NAD)
 Succinato -> Malato : 0.03 * Succinato * NAD/(10+NAD)
 Malato -> Oxaloacetato : 0.03 * Malato * NAD/(10+NAD)
 

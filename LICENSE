@@ -1,0 +1,15 @@
+SISMA WEB — Simulador de mapas de compostos e vias
+
+Este trabalho está licenciado sob a Licença Creative Commons
+Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0).
+
+É permitido copiar, distribuir e adaptar o material, desde que seja atribuído
+o devido crédito ao autor, que o uso não tenha fins comerciais e que as obras
+derivadas sejam distribuídas sob a mesma licença. A venda deste livro por
+terceiros, impressa ou digital, não é permitida sem autorização do autor.
+
+Resumo da licença: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
+Texto legal:       https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.pt
+
+Bibliotecas de terceiros usadas pelo simulador (p5.js, Chart.js, Hammer.js,
+chartjs-plugin-zoom, Material Icons) continuam sob as suas próprias licenças.
