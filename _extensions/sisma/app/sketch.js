@@ -894,6 +894,10 @@ function desenhaMenuVia(x, y, via) {
   input.addClass('formula-input');
   input.parent(menuViaContainer);
 
+  const dica = createDiv('Operadores <code>+ - * / ^</code> · funções <code>ln log exp sen cos tan raiz abs</code> (radianos)');
+  dica.addClass('formula-dica');
+  dica.parent(menuViaContainer);
+
   dropdown.changed(() => {
     if (dropdown.value()) input.value(dropdown.value());
   });

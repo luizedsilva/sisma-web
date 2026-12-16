@@ -48,25 +48,25 @@ function modeloParaTexto(dados) {
 
 // Valida uma fórmula contra um conjunto de nomes. Retorna mensagem de erro ou null.
 function validarFormula(formula, nomes) {
-  const tokens = formula.match(/[\p{L}_][\p{L}\p{N}_]*|\d+(?:[.]\d+)?|[+\-*/()]|\S/gu) || [];
-  if (tokens.length === 0) return 'fórmula vazia';
-  let nivel = 0;
-  for (const t of tokens) {
-    if (t === '(') nivel++;
-    else if (t === ')') { nivel--; if (nivel < 0) return 'parêntese ")" sem "(" correspondente'; }
-    else if (/^[\p{L}_]/u.test(t)) { if (!nomes.has(t)) return `"${t}" não é um composto do modelo`; }
-    else if (!/^\d/.test(t) && !'+-*/'.includes(t)) return `caractere inválido "${t}"`;
+  let npr;
+  try {
+    npr = analisarFormula(formula);
+  } catch (e) {
+    return e.message;
   }
-  if (nivel !== 0) return 'parênteses desbalanceados';
+  for (const nome of variaveisDaNPR(npr)) {
+    if (!nomes.has(nome)) return `"${nome}" não é um composto do modelo`;
+  }
   // Avalia com valores de teste para detectar expressões mal formadas
   const valores = {};
   let k = 0;
   nomes.forEach(nm => { valores[nm] = 1.3 + 0.7 * (k++); });
   const falso = { getCompostoPeloNome: nm => (nm in valores ? { getTransparencia: () => valores[nm] } : undefined) };
   try {
-    avaliarNPR(infixaParaNPR(formula), falso);
+    avaliarNPR(npr, falso);
   } catch (e) {
-    if (!/zero/i.test(e.message)) return 'fórmula mal formada (' + e.message + ')';
+    // divisão por zero e ln/raiz de negativos dependem dos valores: não são erro de escrita
+    if (!/zero|inválido/i.test(e.message)) return 'fórmula mal formada (' + e.message + ')';
   }
   return null;
 }

@@ -96,7 +96,15 @@ Presa -> Predador : (Presa*50)/(Presa+50)      ← via: Origem -> Destino : fór
 - Sem `cor`/`pos`, o composto mantém a cor e a posição atuais (ou recebe uma
   cor da paleta e um lugar livre no mapa).
 - Nomes: letras (com acento), números e `_`, sem espaços.
-- Fórmulas: números, nomes de compostos, `+ - * /` e parênteses.
+- Fórmulas: números, nomes de compostos, `+ - * /`, potência `^` (ou `**`),
+  sinal negativo e parênteses.
+- Funções: `ln(x)`, `log(x)` (base 10), `exp(x)`, `sen(x)` / `sin(x)`, `cos(x)`,
+  `tan(x)` / `tg(x)`, `raiz(x)` / `sqrt(x)`, `abs(x)`. Ângulos em radianos.
+  Exemplos: `exp(-0.1*Presa)`, `Presa^2/(Km^2+Presa^2)`, `10*ln(1+Fonte)`.
+- Precedência: funções, depois `^` (associa à direita), sinal negativo, `* /`,
+  `+ -`. Assim `-2^2 = -4`.
+- Se uma fórmula der resultado inválido durante a simulação (como `ln(0)` ou
+  `raiz` de negativo), a simulação para e mostra o erro.
 - `;` também separa linhas, o que permite escrever o modelo numa linha só
   (parâmetro `texto=` e shortcode).
 - O botão de abrir arquivo aceita tanto JSON quanto texto (`.txt`).

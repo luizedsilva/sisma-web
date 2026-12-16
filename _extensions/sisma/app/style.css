@@ -639,6 +639,20 @@ body.sem-grafico #grafico-container {
   cursor: pointer;
 }
 
+.formula-dica {
+  margin: -4px 0 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.formula-dica code {
+  font-family: var(--fonte-mono);
+  background: var(--fundo);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
 .formula-input {
   font-family: var(--fonte-mono);
 }
