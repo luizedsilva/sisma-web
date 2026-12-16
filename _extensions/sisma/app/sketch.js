@@ -35,6 +35,13 @@ let dadosGrafico = {
 let tempoSimulacao = 0;
 Chart.register(ChartZoom);
 
+// Velocidade da simulação: passos por segundo = PASSOS_POR_SEGUNDO * velocidade.
+// A tela continua a 60 fps; um acumulador decide quantos passos dar por quadro.
+const PASSOS_POR_SEGUNDO = 20;
+const VELOCIDADES = [0.25, 0.5, 1, 2, 5, 10, 20];
+let velocidade = 1;
+let acumuladorPassos = 0;
+
 // Coordenadas do mouse no sistema lógico do mapa
 function mundoX() { return mouseX / escala; }
 function mundoY() { return mouseY / escala; }
@@ -456,7 +463,7 @@ function iniciarSimulacao() {
   cancelarConexao();
   tecla = 'p';
   simulando = true;
-  frameRate(20);
+  acumuladorPassos = 1; // primeiro passo imediato
   desactiveButton();
   atualizarBotaoPlay();
 }
@@ -476,7 +483,6 @@ function pararSimulacao() {
   const modo = Object.values(ATALHOS).find(([letra]) => letra === tecla);
   if (modo) toggleActiveButton(modo[1]);
   atualizarBotaoPlay();
-  frameRate(60);
 }
 
 function setupMenuButtons() {
@@ -492,6 +498,11 @@ function setupMenuButtons() {
   });
 
   document.getElementById('btn-stop').addEventListener('click', pararSimulacao);
+
+  document.getElementById('btn-mais-lento').addEventListener('click', () => mudarVelocidade(-1));
+  document.getElementById('btn-mais-rapido').addEventListener('click', () => mudarVelocidade(+1));
+  document.getElementById('btn-velocidade').addEventListener('click', () => definirVelocidade(1));
+  definirVelocidade(SISMA_CONFIG.velocidade, false);
 
   document.getElementById('btn-reset').addEventListener('click', () => {
     pararSimulacao();
@@ -590,6 +601,8 @@ function keyPressed() {
       return false;
     }
     if (k === 't') { alternarPainelTexto(); return false; }
+    if (k === '+' || k === '=') { mudarVelocidade(+1); return false; }
+    if (k === '-' || k === '_') { mudarVelocidade(-1); return false; }
     if (!SISMA_CONFIG.leitura && ATALHOS[k]) {
       alternarModo(...ATALHOS[k]);
       return false;
@@ -978,6 +991,39 @@ function registrarPontoGrafico() {
 }
 
 function atualizaSimulacao() {
+  acumuladorPassos += velocidade * PASSOS_POR_SEGUNDO / 60;
+  let passos = Math.floor(acumuladorPassos);
+  acumuladorPassos -= passos;
+  passos = Math.min(passos, 40); // evita travar se o navegador ficar lento
+  for (let k = 0; k < passos && simulando; k++) passoSimulacao();
+}
+
+/* ===================== Velocidade ===================== */
+
+function formatarVelocidade(v) {
+  return (v < 1 ? String(v).replace('0.', ',').replace(/^,/, '0,') : String(v)) + '×';
+}
+
+function definirVelocidade(v, avisarMudanca = true) {
+  // usa o valor da lista mais próximo
+  velocidade = VELOCIDADES.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
+  const rotulo = formatarVelocidade(velocidade);
+  const btn = document.getElementById('btn-velocidade');
+  btn.textContent = rotulo;
+  btn.setAttribute('aria-label', `Velocidade ${rotulo}`);
+  btn.classList.toggle('alterada', velocidade !== 1);
+  document.getElementById('btn-mais-lento').disabled = velocidade === VELOCIDADES[0];
+  document.getElementById('btn-mais-rapido').disabled = velocidade === VELOCIDADES[VELOCIDADES.length - 1];
+  if (avisarMudanca) mostrarStatus(`Velocidade da simulação: ${rotulo}`, 1500);
+}
+
+function mudarVelocidade(direcao) {
+  const i = VELOCIDADES.indexOf(velocidade);
+  const j = Math.min(Math.max(i + direcao, 0), VELOCIDADES.length - 1);
+  definirVelocidade(VELOCIDADES[j]);
+}
+
+function passoSimulacao() {
   if (!simulando || !mapa.compostos || mapa.compostos.length === 0) {
     pararSimulacao();
     return;

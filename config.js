@@ -10,6 +10,7 @@
 //   grafico=0          Esconde o gráfico.
 //   titulo=<texto>     Título exibido na barra (vazio = sem título).
 //   autoplay=1         Inicia a simulação ao carregar.
+//   velocidade=2       Velocidade inicial da simulação (0.25, 0.5, 1, 2, 5, 10 ou 20).
 //   embed=1|0          Força (ou desliga) o modo embutido. Por padrão é detectado
 //                      automaticamente quando o SISMA está dentro de um iframe.
 
@@ -33,6 +34,7 @@ const SISMA_CONFIG = (() => {
     grafico: bool('grafico', true),
     titulo: p.has('titulo') ? p.get('titulo') : 'SISMA WEB',
     autoplay: bool('autoplay', false),
+    velocidade: parseFloat((p.get('velocidade') || '1').replace(',', '.').replace(/x$/i, '')) || 1,
     embutido: bool('embed', dentroDeIframe),
   };
 })();

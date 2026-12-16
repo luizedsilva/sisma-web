@@ -22,6 +22,7 @@ ou `python3 -m http.server`). Parâmetros de URL opcionais:
 | `grafico=0`      | Esconde o gráfico                                                      |
 | `titulo=Texto`   | Título na barra (vazio = sem título)                                   |
 | `autoplay=1`     | Inicia a simulação ao carregar                                         |
+| `velocidade=2`   | Velocidade inicial: `0.25`, `0.5`, `1`, `2`, `5`, `10` ou `20`         |
 | `embed=1`        | Visual compacto (automático quando dentro de um iframe)                |
 
 Exemplo: `index.html?modelo=modelos/ecossistema.json&modo=leitura`
@@ -34,6 +35,10 @@ Exemplo: `index.html?modelo=modelos/ecossistema.json&modo=leitura`
 | `R`      | Remover composto             | `Espaço` | Simular / pausar           |
 | `M`      | Mover                        | `T`   | Painel "Modelo em texto"      |
 | `N`      | Renomear                     | `Esc` | Fechar menus / sair do modo   |
+| `+`      | Acelerar a simulação         | `−`   | Desacelerar a simulação       |
+
+Os botões ⏪ / ⏩ ao lado do "Simular" mudam a velocidade (0,25× a 20×);
+clicar no valor volta para 1×. A 1× são 20 passos por segundo.
 
 Duplo clique num composto ou numa via abre o menu de edição.
 

@@ -9,6 +9,7 @@
 --   grafico="false"           esconde o gráfico
 --   titulo="Texto"            título na barra do simulador ("" para nenhum)
 --   autoplay="true"           inicia a simulação ao carregar
+--   velocidade="2"            velocidade inicial (0.25, 0.5, 1, 2, 5, 10 ou 20)
 --   altura="850"              altura inicial em px (ajustada automaticamente depois)
 --   coluna="page"             largura no layout do Quarto: body, body-outset, page, screen-inset...
 --   legenda="Texto"           legenda abaixo do simulador
@@ -90,7 +91,7 @@ return {
     adicionar_dependencia()
 
     local params = {}
-    for _, nome in ipairs({ "exemplo", "texto", "painel", "modo", "grafico", "autoplay" }) do
+    for _, nome in ipairs({ "exemplo", "texto", "painel", "modo", "grafico", "autoplay", "velocidade" }) do
       local v = opcao(nome, nil)
       if v then table.insert(params, nome .. "=" .. urlencode(v)) end
     end

@@ -155,6 +155,25 @@ body.embutido #sisma-app {
 .cor-cinza { --c: var(--cinza) !important; }
 .cor-ardosia { --c: var(--ardosia) !important; }
 
+/* Controle de velocidade: [⏪ 1× ⏩] */
+.menu-buttons button.velocidade-valor {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  min-width: 50px;
+  font: 600 13px var(--fonte-mono);
+  color: #e2e8f0;
+}
+
+.menu-buttons button.velocidade-valor.alterada {
+  color: #fbbf24;
+}
+
+.menu-buttons button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  filter: none;
+}
+
 /* Botão de simular vira "pausar" (âmbar) enquanto roda */
 #btn-play.rodando {
   --c: var(--ambar) !important;
