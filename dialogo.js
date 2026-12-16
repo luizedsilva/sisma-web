@@ -104,6 +104,9 @@ let _statusTimer = null;
 function mostrarStatus(texto, ms = 2500) {
   const el = document.getElementById('sisma-status');
   if (!el) return;
+  // aparece sobre o topo do mapa, sem cobrir a barra de botões
+  const mapaEl = document.getElementById('canvas-container');
+  if (mapaEl) el.style.top = (mapaEl.offsetTop + 10) + 'px';
   el.textContent = texto;
   el.classList.toggle('visivel', !!texto);
   clearTimeout(_statusTimer);

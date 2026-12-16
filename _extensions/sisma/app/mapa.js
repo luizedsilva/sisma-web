@@ -7,14 +7,20 @@ class Mapa {
     }
 
     //Retorna o composto que está na posição x, y
+    // Em telas pequenas o mapa é reduzido; a área de toque tem no mínimo
+    // ~22 px na tela, para facilitar acertar o composto com o dedo.
     getComposto(x, y) {
-        for (let i = 0; i < this.compostos.length; i++) {
-            let composto = this.compostos[i];
-            if (dist(x, y, composto.x, composto.y) < composto.w / 2) {
-                return composto;
+        const minimo = typeof escala === 'number' && escala > 0 ? 22 / escala : 0;
+        let melhor = null;
+        let menor = Infinity;
+        for (const composto of this.compostos) {
+            const d = dist(x, y, composto.x, composto.y);
+            if (d < Math.max(composto.w / 2, minimo) && d < menor) {
+                melhor = composto;
+                menor = d;
             }
         }
-        return null;
+        return melhor;
     }
 
     //Retorna o composto que tenha o nome solicitado

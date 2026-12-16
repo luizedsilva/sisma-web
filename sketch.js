@@ -435,7 +435,7 @@ function carregarMapaJSON(jsonString) {
 const DICAS_MODO = {
   d: 'Clique numa área vazia do mapa para adicionar um composto.',
   r: 'Clique num composto para removê-lo.',
-  m: 'Arraste os compostos para reposicioná-los.',
+  m: 'Toque num composto e depois no novo lugar (ou arraste-o).',
   n: 'Clique num composto para renomeá-lo.',
   c: 'Clique no composto de origem e depois no de destino.',
 };
@@ -578,6 +578,8 @@ function cliqueNoMapa() {
     renomeiaComposto();
   } else if (tecla == 'c') {
     conectaComposto();
+  } else if (tecla == 'm') {
+    moverComposto();
   }
 }
 
@@ -632,6 +634,76 @@ function cancelarConexao() {
   if (compostoSelecionado) compostoSelecionado.destaque = false;
   compostoSelecionado = null;
   primeiraSelecao = true;
+  cancelarMovimento();
+}
+
+/* ===================== Mover por toques ===================== */
+// Modo "Mover": 1º toque escolhe o composto, 2º toque define o novo lugar.
+// Funciona no celular sem precisar arrastar; no computador arrastar continua valendo.
+let compostoMovendo = null;
+
+function cancelarMovimento() {
+  if (compostoMovendo) compostoMovendo.destaque = false;
+  compostoMovendo = null;
+}
+
+function moverComposto() {
+  const mx = mundoX();
+  const my = mundoY();
+  // o composto pode ter sido removido ou o modelo recarregado
+  if (compostoMovendo && !mapa.compostos.includes(compostoMovendo)) cancelarMovimento();
+  const alvo = mapa.getComposto(mx, my);
+
+  if (!compostoMovendo) {
+    if (!alvo) {
+      mostrarStatus(DICAS_MODO.m, 3000);
+      return;
+    }
+    compostoMovendo = alvo;
+    alvo.destaque = true;
+    mostrarStatus(`${alvo.name} selecionado. Toque no novo lugar.`, 0);
+    return;
+  }
+
+  if (alvo === compostoMovendo) {
+    // tocar de novo no mesmo composto cancela
+    cancelarMovimento();
+    mostrarStatus('Movimento cancelado.', 1500);
+    return;
+  }
+  if (alvo) {
+    // tocou em outro composto: troca a seleção
+    compostoMovendo.destaque = false;
+    compostoMovendo = alvo;
+    alvo.destaque = true;
+    mostrarStatus(`${alvo.name} selecionado. Toque no novo lugar.`, 0);
+    return;
+  }
+  const c = compostoMovendo;
+  c.x = constrain(mx, c.w / 2, MUNDO_W - c.w / 2);
+  c.y = constrain(my, c.h / 2, MUNDO_H - c.h / 2);
+  cancelarMovimento();
+  mostrarStatus(`${c.name} movido.`, 1500);
+}
+
+// Prévia (no computador): contorno tracejado onde o composto vai ficar
+function desenharPreviaMovimento() {
+  const c = compostoMovendo;
+  if (!c || tecla !== 'm' || !mapa.compostos.includes(c)) return;
+  if (mouseX < 0 || mouseY < 0 || mouseX > width || mouseY > height) return;
+  const mx = mundoX();
+  const my = mundoY();
+  if (dist(mx, my, c.x, c.y) < c.w / 2 || mapa.getComposto(mx, my)) return;
+  push();
+  noFill();
+  stroke(31, 41, 90, 70);
+  strokeWeight(1.5);
+  drawingContext.setLineDash([5, 4]);
+  line(c.x, c.y, mx, my);
+  rectMode(CENTER);
+  rect(constrain(mx, c.w / 2, MUNDO_W - c.w / 2), constrain(my, c.h / 2, MUNDO_H - c.h / 2), c.w, c.h, 7);
+  drawingContext.setLineDash([]);
+  pop();
 }
 
 function conectaComposto() {
@@ -659,6 +731,8 @@ function conectaComposto() {
 
 function duploCliqueNoMapa() {
   if (SISMA_CONFIG.leitura) return;
+  // no modo Mover, dois toques seguidos são seleção/cancelamento, não menu
+  if (tecla === 'm') return;
 
   const mx = mundoX();
   const my = mundoY();
@@ -1088,6 +1162,7 @@ function draw() {
   scale(escala);
   desenharFundo();
   mapa.show();
+  desenharPreviaMovimento();
   pop();
   atualizarCursor();
   atualizarChipModo();

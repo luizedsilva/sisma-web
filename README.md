@@ -42,6 +42,10 @@ clicar no valor volta para 1×. A 1× são 20 passos por segundo.
 
 Duplo clique num composto ou numa via abre o menu de edição.
 
+**Mover** (bom para celular): toque no botão, depois no composto e por fim no
+novo lugar. Tocar de novo no mesmo composto cancela. No computador também dá
+para arrastar.
+
 ## Modelo em texto
 
 O botão **Modelo em texto** (ou a tecla `T`) mostra o modelo num formato
