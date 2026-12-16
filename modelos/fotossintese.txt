@@ -1,0 +1,47 @@
+# Fotossíntese: etapa fotoquímica e ciclo de Calvin (modelo didático simplificado)
+#
+# Etapa fotoquímica (depende da Luz): a água é quebrada e libera O2, o NADP+
+# é reduzido a NADPH e o ADP vira ATP.
+# Ciclo de Calvin, em "moléculas": um anel fechado
+#   RuBP -> PGA -> G3P -> RuBP
+# A soma dos compostos do anel é sempre a mesma (20). A Rubisco fixa o CO2 na
+# RuBP; na etapa de redução (PGA -> G3P) o carbono fixado vira açúcar, contado em
+# "unidades de carbono" na Glicose (via CO2 -> Glicose).
+# A redução gasta ATP e NADPH: sem luz o anel para.
+# Luz não tem vias: é um parâmetro (mude o valor para ver o efeito).
+# RuBP = ribulose-1,5-bisfosfato; PGA = 3-fosfoglicerato; G3P = gliceraldeído-3-fosfato.
+titulo: Fotossíntese
+
+# --- Etapa fotoquímica (membrana do tilacoide)
+Luz          = 50    cor #f4d03f   pos 90, 60
+H2O          = 100   cor #48c9b0   pos 90, 200
+O2           = 0     cor #5dade2   pos 90, 340
+
+# --- Coenzimas e energia (ligam as duas etapas)
+NADP         = 40    cor #a9cce3   pos 270, 110
+NADPH        = 0     cor #2e6fa7   pos 270, 230
+ADP          = 60    cor #b39ddb   pos 270, 340
+ATP          = 10    cor #7b1fa2   pos 270, 460
+
+# --- Ciclo de Calvin (estroma)
+CO2          = 60    cor #7b7b7b   pos 720, 60
+RuBP         = 20    cor #27ae60   pos 470, 200
+PGA          = 0     cor #82c46c   pos 640, 200
+G3P          = 0     cor #1e8449   pos 555, 350
+Glicose      = 0     cor #e9a23b   pos 720, 470
+
+# Etapa fotoquímica: a luz move elétrons da água até o NADP+
+NADP -> NADPH : 0.002 * Luz * NADP/(10+NADP) * H2O/(20+H2O)
+H2O -> O2 : 0.001 * Luz * NADP/(10+NADP) * H2O/(20+H2O)
+ADP -> ATP : 0.003 * Luz * ADP/(10+ADP)
+
+# Ciclo de Calvin
+# Fixação do carbono (Rubisco): a RuBP captura CO2 e vira PGA
+RuBP -> PGA : 0.002 * CO2 * RuBP
+# Redução: PGA vira G3P gastando ATP e NADPH; o carbono fixado vira açúcar
+PGA -> G3P : 0.03 * PGA * ATP/(10+ATP) * NADPH/(10+NADPH)
+CO2 -> Glicose : 0.03 * PGA * ATP/(10+ATP) * NADPH/(10+NADPH)
+NADPH -> NADP : 0.03 * PGA * ATP/(10+ATP) * NADPH/(10+NADPH)
+# Regeneração da RuBP (gasta mais ATP)
+G3P -> RuBP : 0.02 * G3P * ATP/(10+ATP)
+ATP -> ADP : 0.03 * PGA * ATP/(10+ATP) * NADPH/(10+NADPH) + 0.02 * G3P * ATP/(10+ATP)

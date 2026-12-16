@@ -16,6 +16,7 @@ book:
     - modelos.qmd
     - texto.qmd
     - respiracao.qmd
+    - fotossintese.qmd
     - sobre.qmd
 
 # Padrões do shortcode {{< sisma >}} para o livro todo (opcionais)

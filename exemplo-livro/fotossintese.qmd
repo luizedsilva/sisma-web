@@ -1,0 +1,53 @@
+# Fotossíntese: luz e ciclo de Calvin
+
+A fotossíntese tem duas etapas ligadas por "moedas" que circulam entre elas.
+Na **etapa fotoquímica** a luz quebra a água, libera O2 e produz ATP e NADPH.
+No **ciclo de Calvin** esse ATP e esse NADPH são gastos para transformar CO2 em
+açúcar, e voltam como ADP e NADP⁺ para serem recarregados pela luz.
+
+{{< sisma modelo="modelos/fotossintese.txt" titulo="Fotossíntese" coluna="page" velocidade="2" legenda="Fotossíntese: etapa fotoquímica (luz, água, O2, NADPH, ATP) e ciclo de Calvin (RuBP, PGA, G3P) (modelo didático)." >}}
+
+## Como ler o mapa
+
+O modelo é **didático e simplificado**: os valores representam quantidades
+relativas, e não concentrações reais.
+
+| Etapa | Compostos | O que acontece |
+|---|---|---|
+| Luz | Luz | Não tem vias: é um parâmetro que controla a etapa fotoquímica. |
+| Fotólise da água | H2O → O2 | A luz retira elétrons da água e libera O2. |
+| Transporte de elétrons | NADP → NADPH | Os elétrons da água reduzem o NADP⁺ a NADPH. |
+| Fotofosforilação | ADP → ATP | A luz também gera ATP. |
+| Fixação do carbono | RuBP → PGA | A Rubisco prende o CO2 na RuBP, formando PGA. |
+| Redução | PGA → G3P, CO2 → Glicose | Gasta ATP e NADPH; o carbono fixado vira açúcar. |
+| Regeneração | G3P → RuBP | Gasta ATP e fecha o anel: a RuBP é refeita. |
+
+(RuBP = ribulose-1,5-bisfosfato; PGA = 3-fosfoglicerato; G3P =
+gliceraldeído-3-fosfato.)
+
+O **ciclo de Calvin** é um anel fechado (RuBP → PGA → G3P → RuBP): os seus
+compostos são contados em moléculas e a soma deles é sempre 20. A Glicose e o
+CO2 são contados em carbonos, e todo o CO2 fixado termina como glicose.
+
+## Experimentos sugeridos
+
+1. **Simule como está.** O CO2 vira glicose (até 60), o O2 aumenta e a RuBP cai
+   enquanto o ciclo gira, voltando exatamente a 20 quando o CO2 acaba. Sem CO2,
+   o NADPH e o ATP deixam de ser gastos, o NADP⁺ acaba e a liberação de O2
+   **também para**: as duas etapas dependem uma da outra.
+2. **Escuro.** Mude `Luz = 50` para `Luz = 0`. A Rubisco ainda transforma toda
+   a RuBP em PGA, mas sem ATP e NADPH o PGA não é reduzido: o ciclo trava, não
+   se forma glicose nem O2.
+3. **Pouca luz.** Use `Luz = 10`. O ciclo funciona, mas muito mais devagar: a
+   luz é o fator limitante (o PGA se acumula esperando ATP e NADPH).
+4. **Pouco CO2.** Use `CO2 = 10`. A glicose para em 10 e logo o ATP e o NADPH
+   se acumulam — o CO2 é que limita.
+5. **Pouca RuBP.** Use `RuBP = 3`. Com poucos "carregadores" o CO2 é fixado
+   mais devagar, mas no fim todo ele vira glicose.
+
+Compare com o capítulo de **respiração celular**: lá a glicose é quebrada e o
+carbono sai como CO2, gerando ATP; aqui a luz gera ATP e o CO2 é transformado
+de volta em glicose.
+
+O mesmo modelo pode ser aberto no simulador completo com
+`simulador/?modelo=modelos/fotossintese.txt`.

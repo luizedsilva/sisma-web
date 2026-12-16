@@ -68,7 +68,8 @@ Exemplo: `index.html?modelo=modelos/ecossistema.json&modo=leitura`
 
 Em [`modelos/`](modelos/) há também `respiracao-celular.txt`: respiração celular
 aeróbica com o ciclo de Krebs, NAD⇄NADH e ADP⇄ATP formando ciclos
-(`index.html?modelo=modelos/respiracao-celular.txt`).
+(`index.html?modelo=modelos/respiracao-celular.txt`), e `fotossintese.txt`:
+etapa fotoquímica e ciclo de Calvin (`index.html?modelo=modelos/fotossintese.txt`).
 
 ### Atalhos de teclado
 
