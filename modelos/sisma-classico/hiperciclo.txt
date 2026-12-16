@@ -1,0 +1,45 @@
+# Mapa convertido do SISMA antigo (hiperciclo.sis)
+titulo: Hiperciclo
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+A    = 100   cor #e15759   pos 186, 40
+B    = 15    cor #e15759   pos 70, 143
+C    = 10    cor #e15759   pos 184, 235
+D    = 15    cor #e15759   pos 292, 147
+E    = 15    cor #4e79a7   pos 492, 146
+F    = 15    cor #4e79a7   pos 597, 40
+G    = 15    cor #4e79a7   pos 703, 152
+H    = 15    cor #4e79a7   pos 601, 269
+I    = 15    cor #59a14f   pos 730, 381
+J    = 10    cor #59a14f   pos 589, 495
+K    = 15    cor #59a14f   pos 456, 378
+
+# Vias: Origem -> Destino : fórmula
+# ((A*km)/(A+km))   com km = 50
+A -> B : ((A*50)/(A+50))
+# ((B*km)/(B+km))   com km = 50
+B -> C : ((B*50)/(B+50))
+# ((C*km)/(C+km))   com km = 50
+C -> D : ((C*50)/(C+50))
+# ((D*km)/(D+km))   com km = 50
+D -> A : ((D*50)/(D+50))
+# ((D*km)/(D+km))   com km = 50
+D -> E : ((D*50)/(D+50))
+# ((E*km)/(E+km))   com km = 50
+E -> F : ((E*50)/(E+50))
+# ((F*km)/(F+km))   com km = 50
+F -> G : ((F*50)/(F+50))
+# ((G*km)/(G+km))   com km = 50
+G -> H : ((G*50)/(G+50))
+# ((H*km)/(H+km))   com km = 50
+H -> E : ((H*50)/(H+50))
+# ((H*km)/(H+km))   com km = 50
+H -> I : ((H*50)/(H+50))
+# ((I*km)/(I+km))   com km = 50
+I -> J : ((I*50)/(I+50))
+# ((J*km)/(J+km))   com km = 50
+J -> K : ((J*50)/(J+50))
+# ((K*km)/(K+km))   com km = 50
+K -> H : ((K*50)/(K+50))
+# ((K*km)/(K+km))   com km = 50
+K -> C : ((K*50)/(K+50))

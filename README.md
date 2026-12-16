@@ -71,6 +71,18 @@ aeróbica com o ciclo de Krebs, NAD⇄NADH e ADP⇄ATP formando ciclos
 (`index.html?modelo=modelos/respiracao-celular.txt`), e `fotossintese.txt`:
 etapa fotoquímica e ciclo de Calvin (`index.html?modelo=modelos/fotossintese.txt`).
 
+Em [`modelos/sisma-classico/`](modelos/sisma-classico/) estão 27 mapas da
+versão original do SISMA (Java), da
+[página do SISMA no Bioquanti](https://bioquanti.netlify.app/pt/nivel/superior/sisma/index_sisma)
+e do `Sisma.zip` publicado lá: exercícios de enzimologia (Michaelis-Menten,
+Briggs-Haldane, cooperatividade, MWC, KNF, efetores, coenzima…), metabolismo
+(glicólise, ciclo de Krebs, metabolismo intermediário) e mapas de outras áreas.
+Outros mapas `.sis` podem ser convertidos com
+`python3 scripts/sis-para-txt.py mapa.sis saida.txt` (as constantes das
+equações são trocadas pelos seus valores; os textos do mapa viram comentários).
+Os `.sis` mais antigos, em formato binário do Java, precisam do pacote
+`javaobj-py3` (`pip install javaobj-py3`).
+
 ### Atalhos de teclado
 
 | Tecla    | Ação                         | Tecla | Ação                          |
@@ -121,6 +133,9 @@ Presa    = 100   cor #e15759   pos 80, 120     ← composto: Nome = valor (0 a 1
 Predador = 0                                   ← cor e pos são opcionais
 Presa -> Predador : (Presa*50)/(Presa+50)      ← via: Origem -> Destino : fórmula
 ```
+
+- `oculto` no fim da linha de um composto faz ele começar escondido no gráfico
+  (`Ef = 100  oculto`). Ao salvar, os compostos ocultos na legenda ficam assim.
 
 - Sem `cor`/`pos`, o composto mantém a cor e a posição atuais (ou recebe uma
   cor da paleta e um lugar livre no mapa).

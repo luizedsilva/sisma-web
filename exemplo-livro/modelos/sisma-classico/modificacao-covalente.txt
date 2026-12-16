@@ -1,0 +1,18 @@
+# Mapa convertido do SISMA antigo (modif_covalent_exerc.sis)
+#
+# 1. A fosforilação da piruvato desidrogenase por  ATP inibe sua atividade.
+titulo: Modificação covalente
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+PyrDH  = 0     cor #e15759   pos 213, 337
+PyrDHP = 0     cor #4e79a7   pos 587, 340
+ATP    = 100   cor #59a14f   pos 279, 195
+ADP    = 0     cor #edc948   pos 550, 196
+
+# Vias: Origem -> Destino : fórmula
+# ((PyrDH*Vm)/(PyrDH+Km))   com Vm = 50, Km = 50
+PyrDH -> PyrDHP : ((PyrDH*50)/(PyrDH+50))
+# ((ATP*Vm)/(ATP+Km))   com Vm = 50, Km = 50
+ATP -> PyrDH : ((ATP*50)/(ATP+50))
+# ((PyrDHP*Vm)/(PyrDHP+Km))   com Vm = 50, Km = 50
+PyrDHP -> ADP : ((PyrDHP*50)/(PyrDHP+50))

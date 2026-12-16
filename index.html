@@ -142,7 +142,7 @@
           <pre>titulo: Presa e predador                      ← título do projeto (opcional)
 # comentário
 Presa    = 100   cor #e15759   pos 80, 120    ← composto: nome = valor (0 a 100)
-Predador = 0                                  ← cor e pos são opcionais
+Predador = 0                                  ← cor, pos e oculto são opcionais
 Presa -> Predador : (Presa*50)/(Presa+50)     ← via: origem -> destino : fórmula</pre>
           <p>Nomes: letras (com acento), números e <code>_</code>, sem espaços.
             Fórmulas: números, nomes de compostos, <code>+ - * /</code>, potência <code>^</code>,
@@ -150,6 +150,7 @@ Presa -> Predador : (Presa*50)/(Presa+50)     ← via: origem -> destino : fórm
             <code>exp</code>, <code>sen</code>, <code>cos</code>, <code>tan</code>, <code>raiz</code>,
             <code>abs</code> — por exemplo <code>exp(-0.1*Presa)</code>, <code>Presa^2</code>,
             <code>sen(Tempo/10)</code> (ângulos em radianos).
+            <code>oculto</code> no fim de um composto o esconde no gráfico.
             <code>;</code> também separa linhas.</p>
         </details>
       </section>

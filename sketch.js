@@ -400,6 +400,7 @@ function serializarMapa() {
       x: Math.round(c.x),
       y: Math.round(c.y),
       transparencia: c.getTransparencia(),
+      ...(ocultosGrafico.has(c.name) ? { grafico: false } : {}),
       // levels: RGBA em 0-255 (mesmo formato usado pelas versões anteriores)
       cor: { levels: [...c.getColor().levels] }
     })),
@@ -418,6 +419,9 @@ function carregarMapaObjeto(data) {
   mapa.compostos = [];
   mapa.vias = [];
   tituloProjeto = typeof data.titulo === 'string' ? data.titulo.trim() : '';
+  // compostos que começam ocultos no gráfico ("grafico": false)
+  ocultosGrafico.clear();
+  data.compostos.forEach(cData => { if (cData.grafico === false) ocultosGrafico.add(cData.name); });
   data.compostos.forEach(cData => {
     const c = new Composto(cData.x, cData.y, cData.name, cData.transparencia);
     const lv = cData.cor && cData.cor.levels;
@@ -438,15 +442,34 @@ function carregarMapaObjeto(data) {
   });
 }
 
+// Estado inicial do modelo (antes da simulação), com o título e a visibilidade
+// no gráfico atuais (que podem ter mudado depois que a simulação começou)
+function estadoDoModelo() {
+  const base = backupMapa || serializarMapa();
+  const { titulo, ...resto } = base;
+  return {
+    ...(tituloProjeto ? { titulo: tituloProjeto } : {}),
+    ...resto,
+    compostos: resto.compostos.map(c => {
+      const { grafico, ...outros } = c;
+      return ocultosGrafico.has(c.name) ? { ...outros, grafico: false } : outros;
+    }),
+  };
+}
+
 function restaurarBackup() {
   if (backupMapa == null) {
     mostrarStatus('Nada para restaurar: o modelo já está no estado inicial.');
     return;
   }
   pararSimulacao();
-  const titulo = tituloProjeto; // o título pode ter mudado ao salvar
+  // o título e a visibilidade no gráfico podem ter mudado depois do início
+  const titulo = tituloProjeto;
+  const ocultos = new Set(ocultosGrafico);
   carregarMapaObjeto(backupMapa);
   tituloProjeto = titulo;
+  ocultosGrafico.clear();
+  ocultos.forEach(n => ocultosGrafico.add(n));
   limparGrafico();
   backupMapa = null;
   mostrarStatus('Modelo restaurado ao estado inicial.');
@@ -514,9 +537,7 @@ async function baixarMapaJSON() {
   if (titulo === null) return null;
   tituloProjeto = titulo.trim();
   // Se a simulação já rodou, salva o estado inicial (antes da simulação)
-  const dados = { ...(backupMapa || serializarMapa()) };
-  delete dados.titulo;
-  const salvar = tituloProjeto ? { titulo: tituloProjeto, ...dados } : dados;
+  const salvar = estadoDoModelo();
   const arquivo = nomeArquivoProjeto(tituloProjeto);
   const jsonString = JSON.stringify(salvar, null, 2);
   const blob = new Blob([jsonString], { type: 'application/json' });

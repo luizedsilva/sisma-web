@@ -1,0 +1,22 @@
+# Mapa convertido do SISMA antigo (cicloapr.sis)
+# (o mapa original tinha imagens, que não foram convertidas)
+# Nomes ajustados (sem espaços nem símbolos): Estr.Cognit. → Estr_Cognit
+titulo: Estrutura cognitiva
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+Assimilação  = 85    cor #4e79a7   pos 226, 195
+Acomodação   = 50    cor #555555   pos 603, 195
+Equilibração = 50    cor #555555   pos 172, 340
+Estr_Cognit  = 50    cor #59a14f   pos 628, 340
+
+# Vias: Origem -> Destino : fórmula
+# ((Assimilação*km)/(Assimilação+km))   com km = 50
+Assimilação -> Acomodação : ((Assimilação*50)/(Assimilação+50))
+# ((Assimilação*km)/(Assimilação+km))   com km = 50
+Assimilação -> Equilibração : ((Assimilação*50)/(Assimilação+50))
+# ((Equilibração*km)/(Equilibração+km))   com km = 50
+Equilibração -> Assimilação : ((Equilibração*50)/(Equilibração+50))
+# ((Equilibração*km)/(Equilibração+km))   com km = 50
+Equilibração -> Estr_Cognit : ((Equilibração*50)/(Equilibração+50))
+# ((Equilibração*km)/(Equilibração+km))   com km = 50
+Equilibração -> Acomodação : ((Equilibração*50)/(Equilibração+50))

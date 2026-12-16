@@ -1,0 +1,46 @@
+# Mapa convertido do SISMA antigo (fluxo uab.sis)
+# Nomes ajustados (sem espaços nem símbolos): Tutor Presen → Tutor_Presen, Coord. Polo → Coord_Polo, Coord.Curso → Coord_Curso, Coord.Tutoria → Coord_Tutoria, Tutor Dist. → Tutor_Dist, Coord. UAB → Coord_UAB, Infra Polo → Infra_Polo
+titulo: Organograma de curso EAD (UAB)
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+Tutor_Presen  = 50    cor #4e79a7   pos 478, 360
+Aluno         = 45    cor #59a14f   pos 338, 495
+Professor     = 50    cor #4e79a7   pos 70, 261
+Coord_Polo    = 55    cor #b07aa1   pos 649, 148
+Coord_Curso   = 50    cor #e15759   pos 111, 151
+Coord_Tutoria = 50    cor #e15759   pos 341, 266
+Tutor_Dist    = 40    cor #4e79a7   pos 205, 360
+Coord_UAB     = 40    cor #e15759   pos 328, 40
+Infra_Polo    = 45    cor #b07aa1   pos 730, 269
+
+# Vias: Origem -> Destino : fórmula
+# ((Tutor Dist.*km)/(Tutor Dist.+km))   com Tutor = 50, Dist. = 0, km = 0
+Tutor_Dist -> Aluno : ((Tutor_Dist*0)/(Tutor_Dist+0))
+# ((Tutor Presen*km)/(Tutor Presen+km))   com Tutor = 50, Presen = 0, km = 0
+Tutor_Presen -> Aluno : ((Tutor_Presen*0)/(Tutor_Presen+0))
+# ((Coord. UAB*km)/(Coord. UAB+km))   com Coord. = 50, UAB = 0, km = 0
+Coord_UAB -> Coord_Curso : ((Coord_UAB*0)/(Coord_UAB+0))
+# ((Coord. UAB*km)/(Coord. UAB+km))   com Coord. = 50, UAB = 0, km = 0
+Coord_UAB -> Coord_Polo : ((Coord_UAB*0)/(Coord_UAB+0))
+# ((Coord. Polo*km)/(Coord. Polo+km))   com Coord. = 50, Polo = 0, km = 0
+Coord_Polo -> Infra_Polo : ((Coord_Polo*0)/(Coord_Polo+0))
+# ((Coord.Curso*km)/(Coord.Curso+km))   com km = 50
+Coord_Curso -> Coord_Tutoria : ((Coord_Curso*50)/(Coord_Curso+50))
+# ((Coord.Tutoria*km)/(Coord.Tutoria+km))   com km = 50
+Coord_Tutoria -> Tutor_Dist : ((Coord_Tutoria*50)/(Coord_Tutoria+50))
+# ((Coord.Tutoria*km)/(Coord.Tutoria+km))   com km = 50
+Coord_Tutoria -> Tutor_Presen : ((Coord_Tutoria*50)/(Coord_Tutoria+50))
+# ((Coord. Polo*km)/(Coord. Polo+km))   com Coord. = 50, Polo = 0, km = 0
+Coord_Polo -> Coord_Tutoria : ((Coord_Polo*0)/(Coord_Polo+0))
+# ((Aluno*km)/(Aluno+km))   com km = 50
+Aluno -> Professor : ((Aluno*50)/(Aluno+50))
+# ((Aluno*km)/(Aluno+km))   com km = 50
+Aluno -> Coord_Polo : ((Aluno*50)/(Aluno+50))
+# ((Aluno*km)/(Aluno+km))   com km = 50
+Aluno -> Tutor_Dist : ((Aluno*50)/(Aluno+50))
+# ((Aluno*km)/(Aluno+km))   com km = 50
+Aluno -> Tutor_Presen : ((Aluno*50)/(Aluno+50))
+# ((Coord.Curso*km)/(Coord.Curso+km))   com km = 50
+Coord_Curso -> Professor : ((Coord_Curso*50)/(Coord_Curso+50))
+# ((Professor*km)/(Professor+km))   com km = 50
+Professor -> Tutor_Dist : ((Professor*50)/(Professor+50))

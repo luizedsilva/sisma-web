@@ -1,0 +1,21 @@
+# Mapa convertido do SISMA antigo (inib_substr_exerc.sis)
+#
+# 1. Abra janela gráfica e redimensione-a pra melhor visualização.
+# 2. Aperte a tecla "play" e observe no gráfico de progresso a formação do
+# produto P.
+# 3. Rebobine no ícone "rewind" para uma nova simulação.
+# 4. Altere o valor de Ki (constante de inibição - dissociação - do substrato)
+# e teste a simulação. Para isso, edite a equação clicando em "Edit Function",
+# e digite um valor distinto para
+# Ki (ex: 5).
+# 5. "Rode" novamente a simulação e observe o efeito dessa variação no gráfico
+# de progresso.
+titulo: Inibição pelo substrato
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y   [oculto = fora do gráfico]
+S    = 100   cor #e15759   pos 290, 268   oculto
+P    = 0     cor #4e79a7   pos 510, 268
+
+# Vias: Origem -> Destino : fórmula
+# Vm/(1+Km/S+S/Ki)   com Vm = 10, 1 = 1, Km = 50, Ki = 10000000
+S -> P : 10/(1+50/S+S/10000000)

@@ -1,0 +1,40 @@
+# Mapa convertido do SISMA antigo (glicolysis.sis)
+# Nomes ajustados (sem espaços nem símbolos): Glc-6-P → Glc_6_P, Fru-6-P → Fru_6_P, Fru-1,6-biP → Fru_1_6_biP, DHA-P → DHA_P, 1,3-BPG → _1_3_BPG, 3PG → _3PG, 2PG → _2PG
+titulo: Glicólise (todas as etapas)
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+Glc         = 100   cor #59a14f   pos 404, 40
+Glc_6_P     = 5     cor #59a14f   pos 404, 93
+Fru_6_P     = 5     cor #59a14f   pos 406, 146
+Fru_1_6_biP = 5     cor #59a14f   pos 406, 198
+G3P         = 5     cor #59a14f   pos 276, 234
+DHA_P       = 5     cor #59a14f   pos 524, 234
+_1_3_BPG    = 5     cor #59a14f   pos 276, 287
+_3PG        = 5     cor #59a14f   pos 276, 342
+_2PG        = 5     cor #59a14f   pos 276, 394
+PEP         = 5     cor #59a14f   pos 276, 446
+Piruvato    = 5     cor #59a14f   pos 276, 495
+
+# Vias: Origem -> Destino : fórmula
+# ((E*A)/(C+A))   com A = Glc, B = Glc_6_P, E = 100, C = 50
+Glc -> Glc_6_P : ((100*Glc)/(50+Glc))
+# ((E*A)/(C+A))   com A = Glc_6_P, B = Fru_6_P, E = 100, C = 50
+Glc_6_P -> Fru_6_P : ((100*Glc_6_P)/(50+Glc_6_P))
+# ((E*A)/(C+A))   com A = Fru_6_P, B = Fru_1_6_biP, E = 100, C = 50
+Fru_6_P -> Fru_1_6_biP : ((100*Fru_6_P)/(50+Fru_6_P))
+# ((E*A)/(C+A))   com A = Fru_1_6_biP, B = DHA_P, E = 100, C = 50
+Fru_1_6_biP -> DHA_P : ((100*Fru_1_6_biP)/(50+Fru_1_6_biP))
+# ((E*A)/(C+A))   com A = Fru_1_6_biP, B = G3P, E = 100, C = 50
+Fru_1_6_biP -> G3P : ((100*Fru_1_6_biP)/(50+Fru_1_6_biP))
+# ((E*A)/(C+A))   com A = G3P, B = _1_3_BPG, E = 100, C = 50
+G3P -> _1_3_BPG : ((100*G3P)/(50+G3P))
+# ((E*A)/(C+A))   com A = _1_3_BPG, B = _3PG, E = 100, C = 50
+_1_3_BPG -> _3PG : ((100*_1_3_BPG)/(50+_1_3_BPG))
+# ((E*A)/(C+A))   com A = _3PG, B = _2PG, E = 100, C = 50
+_3PG -> _2PG : ((100*_3PG)/(50+_3PG))
+# ((E*A)/(C+A))   com A = _2PG, B = PEP, E = 100, C = 50
+_2PG -> PEP : ((100*_2PG)/(50+_2PG))
+# ((E*A)/(C+A))   com A = PEP, B = Piruvato, E = 100, C = 50
+PEP -> Piruvato : ((100*PEP)/(50+PEP))
+# ((E*A)/(C+A))   com A = DHA_P, B = G3P, E = 100, C = 50
+DHA_P -> G3P : ((100*DHA_P)/(50+DHA_P))

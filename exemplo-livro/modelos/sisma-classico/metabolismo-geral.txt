@@ -1,0 +1,106 @@
+# Mapa convertido do SISMA antigo (gen.sis)
+# Nomes ajustados (sem espaços nem símbolos): acetil CoA → acetil_CoA, malonil CoA → malonil_CoA, butiril CoA → butiril_CoA, ácido graxo → ácido_graxo, Fru-6-P → Fru_6_P, carbamoil-P → carbamoil_P
+titulo: Metabolismo intermediário
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+Glc           = 100   cor #59a14f   pos 503, 49
+PEP           = 5     cor #59a14f   pos 503, 175
+piruvato      = 10    cor #59a14f   pos 503, 234
+acetil_CoA    = 15    cor #555555   pos 503, 295
+citrato       = 15    cor #555555   pos 603, 345
+cetoglutarato = 10    cor #555555   pos 571, 426
+fumarato      = 10    cor #555555   pos 388, 426
+OAA           = 10    cor #555555   pos 361, 345
+Asp           = 10    cor #e15759   pos 159, 313
+Argsucc       = 10    cor #e15759   pos 274, 385
+Arg           = 10    cor #e15759   pos 238, 445
+citrulina     = 10    cor #e15759   pos 106, 385
+uréia         = 10    cor #e15759   pos 119, 495
+malonil_CoA   = 15    cor #4e79a7   pos 652, 208
+butiril_CoA   = 10    cor #4e79a7   pos 699, 120
+ácido_graxo   = 10    cor #4e79a7   pos 730, 50
+gliconato     = 10    cor #f28e2b   pos 126, 51
+ribose        = 10    cor #f28e2b   pos 126, 116
+G3P           = 10    cor #f28e2b   pos 312, 123
+Fru_6_P       = 10    cor #59a14f   pos 503, 114
+gliconolact   = 10    cor #f28e2b   pos 318, 40
+ornitina      = 10    cor #e15759   pos 70, 445
+carbamoil_P   = 10    cor #555555   pos 106, 219
+NH3           = 10    cor #555555   pos 264, 245
+aminoácido    = 10    cor #e15759   pos 264, 173
+
+# Vias: Origem -> Destino : fórmula
+# ((E*A)/(C+A))   com A = Glc, B = Fru_6_P, E = 100, C = 50
+Glc -> Fru_6_P : ((100*Glc)/(50+Glc))
+# ((E*A)/(C+A))   com A = Fru_6_P, B = PEP, E = 100, C = 50
+Fru_6_P -> PEP : ((100*Fru_6_P)/(50+Fru_6_P))
+# ((E*A)/(C+A))   com A = PEP, B = piruvato, E = 100, C = 50
+PEP -> piruvato : ((100*PEP)/(50+PEP))
+# ((E*A)/(C+A))   com A = piruvato, B = acetil_CoA, E = 100, C = 50
+piruvato -> acetil_CoA : ((100*piruvato)/(50+piruvato))
+# ((E*A)/(C+A))   com A = acetil_CoA, B = malonil_CoA, E = 100, C = 50
+acetil_CoA -> malonil_CoA : ((100*acetil_CoA)/(50+acetil_CoA))
+# ((E*A)/(C+A))   com A = OAA, B = citrato, E = 100, C = 50
+OAA -> citrato : ((100*OAA)/(50+OAA))
+# ((E*A)/(C+A))   com A = malonil_CoA, B = acetil_CoA, E = 100, C = 50
+malonil_CoA -> acetil_CoA : ((100*malonil_CoA)/(50+malonil_CoA))
+# ((E*A)/(C+A))   com A = malonil_CoA, B = butiril_CoA, E = 100, C = 50
+malonil_CoA -> butiril_CoA : ((100*malonil_CoA)/(50+malonil_CoA))
+# ((E*A)/(C+A))   com A = butiril_CoA, B = malonil_CoA, E = 100, C = 50
+butiril_CoA -> malonil_CoA : ((100*butiril_CoA)/(50+butiril_CoA))
+# ((E*A)/(C+A))   com A = citrato, B = cetoglutarato, E = 100, C = 50
+citrato -> cetoglutarato : ((100*citrato)/(50+citrato))
+# ((E*A)/(C+A))   com A = cetoglutarato, B = fumarato, E = 100, C = 50
+cetoglutarato -> fumarato : ((100*cetoglutarato)/(50+cetoglutarato))
+# ((E*A)/(C+A))   com A = fumarato, B = OAA, E = 100, C = 50
+fumarato -> OAA : ((100*fumarato)/(50+fumarato))
+# ((E*A)/(C+A))   com A = piruvato, B = OAA, E = 100, C = 50
+piruvato -> OAA : ((100*piruvato)/(50+piruvato))
+# ((E*A)/(C+A))   com A = OAA, B = PEP, E = 100, C = 50
+OAA -> PEP : ((100*OAA)/(50+OAA))
+# ((E*A)/(C+A))   com A = PEP, B = Fru_6_P, E = 100, C = 50
+PEP -> Fru_6_P : ((100*PEP)/(50+PEP))
+# ((E*A)/(C+A))   com A = Fru_6_P, B = Glc, E = 100, C = 50
+Fru_6_P -> Glc : ((100*Fru_6_P)/(50+Fru_6_P))
+# ((E*A)/(C+A))   com A = butiril_CoA, B = ácido_graxo, E = 100, C = 50
+butiril_CoA -> ácido_graxo : ((100*butiril_CoA)/(50+butiril_CoA))
+# ((E*A)/(C+A))   com A = ácido_graxo, B = butiril_CoA, E = 100, C = 50
+ácido_graxo -> butiril_CoA : ((100*ácido_graxo)/(50+ácido_graxo))
+# ((E*A)/(C+A))   com A = acetil_CoA, B = citrato, E = 100, C = 50
+acetil_CoA -> citrato : ((100*acetil_CoA)/(50+acetil_CoA))
+# ((E*A)/(C+A))   com A = Glc, B = gliconolact, E = 100, C = 50
+Glc -> gliconolact : ((100*Glc)/(50+Glc))
+# ((E*A)/(C+A))   com A = gliconolact, B = gliconato, E = 100, C = 50
+gliconolact -> gliconato : ((100*gliconolact)/(50+gliconolact))
+# ((E*A)/(C+A))   com A = gliconato, B = ribose, E = 100, C = 50
+gliconato -> ribose : ((100*gliconato)/(50+gliconato))
+# ((E*A)/(C+A))   com A = ribose, B = G3P, E = 100, C = 50
+ribose -> G3P : ((100*ribose)/(50+ribose))
+# ((E*A)/(C+A))   com A = G3P, B = Fru_6_P, E = 100, C = 50
+G3P -> Fru_6_P : ((100*G3P)/(50+G3P))
+# ((E*A)/(C+A))   com A = OAA, B = Asp, E = 100, C = 50
+OAA -> Asp : ((100*OAA)/(50+OAA))
+# ((E*A)/(C+A))   com A = citrulina, B = Argsucc, E = 100, C = 50
+citrulina -> Argsucc : ((100*citrulina)/(50+citrulina))
+# ((E*A)/(C+A))   com A = Asp, B = Argsucc, E = 100, C = 50
+Asp -> Argsucc : ((100*Asp)/(50+Asp))
+# ((E*A)/(C+A))   com A = Argsucc, B = Arg, E = 100, C = 50
+Argsucc -> Arg : ((100*Argsucc)/(50+Argsucc))
+# ((E*A)/(C+A))   com A = Arg, B = ornitina, E = 100, C = 50
+Arg -> ornitina : ((100*Arg)/(50+Arg))
+# ((E*A)/(C+A))   com A = ornitina, B = citrulina, E = 100, C = 50
+ornitina -> citrulina : ((100*ornitina)/(50+ornitina))
+# ((E*A)/(C+A))   com A = Arg, B = uréia, E = 100, C = 50
+Arg -> uréia : ((100*Arg)/(50+Arg))
+# ((E*A)/(C+A))   com A = carbamoil_P, B = citrulina, E = 100, C = 50
+carbamoil_P -> citrulina : ((100*carbamoil_P)/(50+carbamoil_P))
+# ((E*A)/(C+A))   com A = NH3, B = carbamoil_P, E = 100, C = 50
+NH3 -> carbamoil_P : ((100*NH3)/(50+NH3))
+# ((E*A)/(C+A))   com A = aminoácido, B = NH3, E = 100, C = 50
+aminoácido -> NH3 : ((100*aminoácido)/(50+aminoácido))
+# ((E*A)/(C+A))   com A = NH3, B = aminoácido, E = 100, C = 50
+NH3 -> aminoácido : ((100*NH3)/(50+NH3))
+# ((E*A)/(C+A))   com A = Argsucc, B = fumarato, E = 100, C = 50
+Argsucc -> fumarato : ((100*Argsucc)/(50+Argsucc))
+# ((E*A)/(C+A))   com A = G3P, B = aminoácido, E = 100, C = 50
+G3P -> aminoácido : ((100*G3P)/(50+G3P))

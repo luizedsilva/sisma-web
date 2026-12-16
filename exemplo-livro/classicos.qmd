@@ -1,0 +1,90 @@
+# Mapas do SISMA clássico
+
+Estes mapas vêm da versão original do SISMA (Java): os da
+[página do SISMA no Bioquanti](https://bioquanti.netlify.app/pt/nivel/superior/sisma/index_sisma)
+e os que acompanham o programa no arquivo `Sisma.zip` publicado lá (exercícios
+de enzimologia e mapas de outras áreas). Eles foram convertidos para o formato texto do SISMA WEB pelo script
+`scripts/sis-para-txt.py` e ficam na pasta `modelos/sisma-classico/`.
+
+{{< sisma modelo="modelos/sisma-classico/briggs-haldane.txt" coluna="page" velocidade="0.5" legenda="Estado estacionário de Briggs-Haldane (mapa do SISMA clássico)." >}}
+
+## Os mapas
+
+Clique no nome para abrir o mapa no simulador completo (a 0,25×).
+
+### Enzimologia (exercícios do SISMA)
+
+| Mapa | Arquivo |
+|---|---|
+| [Km e Vm (Michaelis-Menten)](simulador/index.html?modelo=modelos/sisma-classico/vm-km.txt&velocidade=0.25) | `vm-km.txt` |
+| [Estado estacionário de Briggs-Haldane](simulador/index.html?modelo=modelos/sisma-classico/briggs-haldane.txt&velocidade=0.25) | `briggs-haldane.txt` |
+| [Efeito da concentração de enzima](simulador/index.html?modelo=modelos/sisma-classico/concentracao-enzima.txt&velocidade=0.25) | `concentracao-enzima.txt` |
+| [Inibição pelo substrato](simulador/index.html?modelo=modelos/sisma-classico/inibicao-substrato.txt&velocidade=0.25) | `inibicao-substrato.txt` |
+| [Cooperatividade](simulador/index.html?modelo=modelos/sisma-classico/cooperatividade.txt&velocidade=0.25) | `cooperatividade.txt` |
+| [Ajuste induzido (hexoquinase)](simulador/index.html?modelo=modelos/sisma-classico/ajuste-induzido.txt&velocidade=0.25) | `ajuste-induzido.txt` |
+| [Equilíbrio T-R (modelo MWC, concertado)](simulador/index.html?modelo=modelos/sisma-classico/equilibrio-tr.txt&velocidade=0.25) | `equilibrio-tr.txt` |
+| [Modelo sequencial (KNF)](simulador/index.html?modelo=modelos/sisma-classico/knf.txt&velocidade=0.25) | `knf.txt` |
+| [Efetor alostérico positivo](simulador/index.html?modelo=modelos/sisma-classico/efetor-positivo.txt&velocidade=0.25) | `efetor-positivo.txt` |
+| [Efetor alostérico negativo](simulador/index.html?modelo=modelos/sisma-classico/efetor-negativo.txt&velocidade=0.25) | `efetor-negativo.txt` |
+| [Modificação covalente](simulador/index.html?modelo=modelos/sisma-classico/modificacao-covalente.txt&velocidade=0.25) | `modificacao-covalente.txt` |
+| [Coenzima](simulador/index.html?modelo=modelos/sisma-classico/coenzima.txt&velocidade=0.25) | `coenzima.txt` |
+| [Vitamina](simulador/index.html?modelo=modelos/sisma-classico/vitamina.txt&velocidade=0.25) | `vitamina.txt` |
+
+### Metabolismo
+
+| Mapa | Arquivo |
+|---|---|
+| [Glicólise (resumida)](simulador/index.html?modelo=modelos/sisma-classico/glicolise.txt&velocidade=0.25) | `glicolise.txt` |
+| [Glicólise (todas as etapas)](simulador/index.html?modelo=modelos/sisma-classico/glicolise-completa.txt&velocidade=0.25) | `glicolise-completa.txt` |
+| [Glicólise e ciclo de Krebs](simulador/index.html?modelo=modelos/sisma-classico/glicolise-krebs.txt&velocidade=0.25) | `glicolise-krebs.txt` |
+| [Metabolismo de carboidratos](simulador/index.html?modelo=modelos/sisma-classico/metabolismo-carboidratos.txt&velocidade=0.25) | `metabolismo-carboidratos.txt` |
+| [Metabolismo intermediário](simulador/index.html?modelo=modelos/sisma-classico/metabolismo-geral.txt&velocidade=0.25) | `metabolismo-geral.txt` |
+| [Mapa metabólico integrado](simulador/index.html?modelo=modelos/sisma-classico/mapa-metabolico.txt&velocidade=0.25) | `mapa-metabolico.txt` |
+
+### Outros sistemas
+
+| Mapa | Arquivo |
+|---|---|
+| [Presa e predador](simulador/index.html?modelo=modelos/sisma-classico/presa-predador.txt&velocidade=0.25) | `presa-predador.txt` |
+| [Competição em pescaria](simulador/index.html?modelo=modelos/sisma-classico/competicao-pescaria.txt&velocidade=0.25) | `competicao-pescaria.txt` |
+| [Hiperciclo](simulador/index.html?modelo=modelos/sisma-classico/hiperciclo.txt&velocidade=0.25) | `hiperciclo.txt` |
+| [Ciclo de aprendizagem](simulador/index.html?modelo=modelos/sisma-classico/ciclo-aprendizagem.txt&velocidade=0.25) | `ciclo-aprendizagem.txt` |
+| [Estrutura cognitiva](simulador/index.html?modelo=modelos/sisma-classico/estrutura-cognitiva.txt&velocidade=0.25) | `estrutura-cognitiva.txt` |
+| [Fases de organização de atividades](simulador/index.html?modelo=modelos/sisma-classico/fases-organizacao.txt&velocidade=0.25) | `fases-organizacao.txt` |
+| [Organograma de curso EAD (UAB)](simulador/index.html?modelo=modelos/sisma-classico/organograma-ead.txt&velocidade=0.25) | `organograma-ead.txt` |
+| [Cadências musicais](simulador/index.html?modelo=modelos/sisma-classico/cadencias-musicais.txt&velocidade=0.25) | `cadencias-musicais.txt` |
+
+## O que muda na conversão
+
+- **Constantes:** no SISMA clássico, as equações tinham constantes com nome
+  (`Vm`, `Km`, `k1`…), editadas à parte. No SISMA WEB as fórmulas usam
+  números, então cada constante foi trocada pelo seu valor. A equação original
+  e os valores aparecem num comentário acima de cada via, por exemplo
+  `# ((S*Vm)/(S+Km))   com Vm = 10, Km = 50`.
+- **Compostos fora do gráfico:** o que no SISMA clássico não era plotado
+  aparece com a palavra `oculto` e começa escondido no gráfico (clique na
+  legenda para mostrá-lo).
+- **Instruções:** os textos que acompanhavam o mapa viraram comentários no
+  início do arquivo (veja no painel de texto, ícone **T**).
+- **Posições:** os mapas antigos eram mais largos; as posições foram
+  reescaladas para caber no mapa do SISMA WEB.
+- **Nomes:** espaços e símbolos viram `_` (`acetil CoA` → `acetil_CoA`,
+  `H+` → `H_mais`), nomes que começam com número ganham `_` na frente
+  (`3PG` → `_3PG`) e nomes repetidos ganham um número (`S` e `S_2`).
+- **Formato binário:** os mapas mais antigos (glicólise completa, glicólise e
+  Krebs, metabolismo intermediário) não eram XML, e sim objetos Java gravados
+  em disco. Neles a equação usa letras: `A` é a origem, `B` o destino e as
+  outras letras são constantes.
+- Imagens e a curvatura das setas não foram convertidas.
+
+As equações foram mantidas como no original. Como no SISMA clássico, cada
+passo transfere o valor inteiro da fórmula, então mapas com `Vm = 50` mudam
+muito depressa: use a velocidade **0,25×** (botão ⏪) para acompanhar.
+No SISMA clássico, uma equação só lia a origem e o destino da via; qualquer
+outro nome era uma constante, e um nome sem valor salvo valia 50. Por isso, em
+alguns mapas, vias que citam um composto que não existe no mapa (como `Glc6P`
+na via Fru16P → G3P, ou `IVm7` nas cadências musicais) têm taxa constante, e
+assim foram mantidas.
+
+Ficaram de fora os arquivos do `Sisma.zip` que eram testes, cópias de outros
+mapas ou estavam corrompidos.

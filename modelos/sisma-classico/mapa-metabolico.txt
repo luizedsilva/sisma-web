@@ -1,0 +1,124 @@
+# Mapa convertido do SISMA antigo (mapa.sis)
+#
+# Rótulos do mapa original: C. CETÔNICOS, METAB. LIPÍDIOS, VIA DAS PENTOSES, METAB. GLICOGÊNIO, GLICÓLISE, GLICONEOGÊNESE, CICLO DE KREBS, CICLO DA UREIA, NUCLEOT, MET. AMINOAC
+titulo: Mapa metabólico integrado
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+Glc        = 100   cor #59a14f   pos 70, 115
+Fru16P     = 50    cor #59a14f   pos 156, 117
+G3P        = 50    cor #59a14f   pos 238, 117
+PEP        = 50    cor #59a14f   pos 329, 120
+Piruvato   = 50    cor #59a14f   pos 412, 118
+acetCoA    = 50    cor #f28e2b   pos 502, 120
+Oxalac     = 50    cor #f28e2b   pos 560, 240
+Citrat     = 50    cor #f28e2b   pos 596, 52
+Cetoglut   = 50    cor #f28e2b   pos 719, 238
+Ribose5P   = 50    cor #59a14f   pos 149, 239
+Glicogênio = 50    cor #59a14f   pos 158, 40
+Isocitr    = 50    cor #f28e2b   pos 730, 81
+Colest     = 50    cor #4e79a7   pos 383, 51
+OHbutir    = 50    cor #4e79a7   pos 474, 50
+glicerol   = 50    cor #4e79a7   pos 299, 310
+acGraxo    = 50    cor #4e79a7   pos 414, 312
+triglicer  = 100   cor #4e79a7   pos 355, 391
+Fumar      = 50    cor #f28e2b   pos 651, 291
+Citrul     = 50    cor #e15759   pos 603, 386
+ArgSucc    = 50    cor #e15759   pos 567, 495
+Arg        = 50    cor #e15759   pos 519, 385
+Asp        = 50    cor #e15759   pos 457, 459
+Ureia      = 50    cor #e15759   pos 492, 333
+AA         = 50    cor #b07aa1   pos 533, 184
+ATGCU      = 50    cor #b07aa1   pos 338, 460
+NH4        = 50    cor #e15759   pos 571, 313
+
+# Vias: Origem -> Destino : fórmula
+# ((Glc*Vm)/(Glc+Km))   com Vm = 50, Km = 50
+Glc -> Fru16P : ((Glc*50)/(Glc+50))
+# ((Glc6P*Vm)/(Glc6P+Km))   com Glc6P = 50, Vm = 50, Km = 50
+Fru16P -> G3P : ((50*50)/(50+50))
+# ((Fosfoenolpiruvato*Vm)/(Fosfoenolpiruvato+Km))   com Fosfoenolpiruvato = 50, Vm = 50, Km = 50
+PEP -> Piruvato : ((50*50)/(50+50))
+# ((Fru6P*Vm)/(Fru6P+Km))   com Fru6P = 50, Vm = 50, Km = 50
+G3P -> Fru16P : ((50*50)/(50+50))
+# ((Glc6P*Vm)/(Glc6P+Km))   com Glc6P = 50, Vm = 50, Km = 50
+Fru16P -> Glc : ((50*50)/(50+50))
+# ((Glicogênio*Vm)/(Glicogênio+Km))   com Vm = 50, Km = 50
+Glicogênio -> Glc : ((Glicogênio*50)/(Glicogênio+50))
+# ((Glc*Vm)/(Glc+Km))   com Vm = 50, Km = 50
+Glc -> Glicogênio : ((Glc*50)/(Glc+50))
+# ((Glc*Vm)/(Glc+Km))   com Vm = 50, Km = 50
+Glc -> Ribose5P : ((Glc*50)/(Glc+50))
+# ((Piruvato*Vm)/(Piruvato+Km))   com Vm = 50, Km = 50
+Piruvato -> acetCoA : ((Piruvato*50)/(Piruvato+50))
+# ((Oxalac*Vm)/(Oxalac+Km))   com Vm = 50, Km = 50
+Oxalac -> Citrat : ((Oxalac*50)/(Oxalac+50))
+# ((Citrat*Vm)/(Citrat+Km))   com Vm = 50, Km = 50
+Citrat -> Isocitr : ((Citrat*50)/(Citrat+50))
+# ((Isocitr*Vm)/(Isocitr+Km))   com Vm = 50, Km = 50
+Isocitr -> Cetoglut : ((Isocitr*50)/(Isocitr+50))
+# ((Oxalac*Vm)/(Oxalac+Km))   com Vm = 50, Km = 50
+Oxalac -> PEP : ((Oxalac*50)/(Oxalac+50))
+# ((PEP*Vm)/(PEP+Km))   com Vm = 50, Km = 50
+PEP -> G3P : ((PEP*50)/(PEP+50))
+# ((Fru6P*Vm)/(Fru6P+Km))   com Fru6P = 50, Vm = 50, Km = 50
+G3P -> PEP : ((50*50)/(50+50))
+# ((acetCoA*Vm)/(acetCoA+Km))   com Vm = 50, Km = 50
+acetCoA -> Colest : ((acetCoA*50)/(acetCoA+50))
+# ((acetCoA*Vm)/(acetCoA+Km))   com Vm = 50, Km = 50
+acetCoA -> OHbutir : ((acetCoA*50)/(acetCoA+50))
+# ((OHbutir*Vm)/(OHbutir+Km))   com Vm = 50, Km = 50
+OHbutir -> acetCoA : ((OHbutir*50)/(OHbutir+50))
+# ((acetCoA*Vm)/(acetCoA+Km))   com Vm = 50, Km = 50
+acetCoA -> Citrat : ((acetCoA*50)/(acetCoA+50))
+# ((acetCoA*Vm)/(acetCoA+Km))   com Vm = 50, Km = 50
+acetCoA -> acGraxo : ((acetCoA*50)/(acetCoA+50))
+# ((acGraxo*Vm)/(acGraxo+Km))   com Vm = 50, Km = 50
+acGraxo -> acetCoA : ((acGraxo*50)/(acGraxo+50))
+# ((acGraxo*Vm)/(acGraxo+Km))   com Vm = 50, Km = 50
+acGraxo -> triglicer : ((acGraxo*50)/(acGraxo+50))
+# ((triglicer*Vm)/(triglicer+Km))   com Vm = 50, Km = 50
+triglicer -> acGraxo : ((triglicer*50)/(triglicer+50))
+# ((triglicer*Vm)/(triglicer+Km))   com Vm = 50, Km = 50
+triglicer -> glicerol : ((triglicer*50)/(triglicer+50))
+# ((Ribose5P*Vm)/(Ribose5P+Km))   com Vm = 50, Km = 50
+Ribose5P -> G3P : ((Ribose5P*50)/(Ribose5P+50))
+# ((glicerol*Vm)/(glicerol+Km))   com Vm = 50, Km = 50
+glicerol -> G3P : ((glicerol*50)/(glicerol+50))
+# ((G3P*Vm)/(G3P+Km))   com Vm = 50, Km = 50
+G3P -> glicerol : ((G3P*50)/(G3P+50))
+# ((glicerol*Vm)/(glicerol+Km))   com Vm = 50, Km = 50
+glicerol -> triglicer : ((glicerol*50)/(glicerol+50))
+# ((Cetoglut*Vm)/(Cetoglut+Km))   com Vm = 50, Km = 50
+Cetoglut -> Fumar : ((Cetoglut*50)/(Cetoglut+50))
+# ((Fumar*Vm)/(Fumar+Km))   com Vm = 50, Km = 50
+Fumar -> Oxalac : ((Fumar*50)/(Fumar+50))
+# ((Citrul*Vm)/(Citrul+Km))   com Vm = 50, Km = 50
+Citrul -> Fumar : ((Citrul*50)/(Citrul+50))
+# ((Citrul*Vm)/(Citrul+Km))   com Vm = 50, Km = 50
+Citrul -> ArgSucc : ((Citrul*50)/(Citrul+50))
+# ((ArgSucc*Vm)/(ArgSucc+Km))   com Vm = 50, Km = 50
+ArgSucc -> Arg : ((ArgSucc*50)/(ArgSucc+50))
+# ((Arg*Vm)/(Arg+Km))   com Vm = 50, Km = 50
+Arg -> Citrul : ((Arg*50)/(Arg+50))
+# ((ArgSucc*Vm)/(ArgSucc+Km))   com Vm = 50, Km = 50
+ArgSucc -> Asp : ((ArgSucc*50)/(ArgSucc+50))
+# ((Arg*Vm)/(Arg+Km))   com Vm = 50, Km = 50
+Arg -> Ureia : ((Arg*50)/(Arg+50))
+# ((Asp*Vm)/(Asp+Km))   com Vm = 50, Km = 50
+Asp -> Oxalac : ((Asp*50)/(Asp+50))
+# ((Asp*Vm)/(Asp+Km))   com Vm = 50, Km = 50
+Asp -> ATGCU : ((Asp*50)/(Asp+50))
+# ((Pirimid*Vm)/(Pirimid+Km))   com Pirimid = 50, Vm = 50, Km = 50
+ATGCU -> Asp : ((50*50)/(50+50))
+# ((acetCoA*Vm)/(acetCoA+Km))   com Vm = 50, Km = 50
+acetCoA -> AA : ((acetCoA*50)/(acetCoA+50))
+# ((AA*Vm)/(AA+Km))   com Vm = 50, Km = 50
+AA -> acetCoA : ((AA*50)/(AA+50))
+# ((AA*Vm)/(AA+Km))   com Vm = 50, Km = 50
+AA -> Oxalac : ((AA*50)/(AA+50))
+# ((Oxalac*Vm)/(Oxalac+Km))   com Vm = 50, Km = 50
+Oxalac -> AA : ((Oxalac*50)/(Oxalac+50))
+# ((NH4*Vm)/(NH4+Km))   com Vm = 50, Km = 50
+NH4 -> Citrul : ((NH4*50)/(NH4+50))
+# ((AA*Vm)/(AA+Km))   com Vm = 50, Km = 50
+AA -> NH4 : ((AA*50)/(AA+50))

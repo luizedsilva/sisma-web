@@ -1,0 +1,23 @@
+# Mapa convertido do SISMA antigo (equilibrio_TR_exerc.sis)
+#
+# 1. Rode o programa e observe a ativação para a forma R da enzima
+# (subunidades).
+# 2. Observe que o equilíbrio TR permite formação adicional do produto.
+# Obs: R->T, Vm=1; demais, Vm=10 e Km=50.
+titulo: Equilíbrio T-R (MWC, concerto)
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+T    = 0     cor #e15759   pos 260, 185
+R    = 0     cor #4e79a7   pos 566, 183
+S    = 100   cor #59a14f   pos 170, 352
+P    = 0     cor #edc948   pos 630, 352
+
+# Vias: Origem -> Destino : fórmula
+# ((R*Vm)/(R+Km))   com Vm = 1, Km = 50
+R -> T : ((R*1)/(R+50))
+# ((T*Vm)/(T+Km))   com Vm = 10, Km = 50
+T -> R : ((T*10)/(T+50))
+# ((S*Vm)/(S+Km))   com Vm = 10, Km = 50
+S -> T : ((S*10)/(S+50))
+# ((R*Vm)/(R+Km))   com Vm = 10, Km = 50
+R -> P : ((R*10)/(R+50))

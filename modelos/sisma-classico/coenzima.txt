@@ -1,0 +1,22 @@
+# Mapa convertido do SISMA antigo (coenzima_exerc.sis)
+#
+# 1. Rode a simulação com o gráfico de progresso aberto.
+# 2. Varie o teor da coenzima.
+titulo: Coenzima
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y   [oculto = fora do gráfico]
+S    = 100   cor #555555   pos 70, 150   oculto
+ES   = 0     cor #555555   pos 288, 154   oculto
+ESco = 0     cor #555555   pos 506, 154   oculto
+Co   = 100   cor #4e79a7   pos 506, 384   oculto
+P    = 0     cor #e15759   pos 730, 155
+
+# Vias: Origem -> Destino : fórmula
+# k1*S   com k1 = 50
+S -> ES : 50*S
+# k2*ES   com k2 = 1e-05
+ES -> ESco : 1e-05*ES
+# Vm*ESco/(Km+ESco)   com Vm = 10, Km = 50
+ESco -> P : 10*ESco/(50+ESco)
+# k3*Co   com k3 = 5
+Co -> ESco : 5*Co

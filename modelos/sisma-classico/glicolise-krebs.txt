@@ -1,0 +1,47 @@
+# Mapa convertido do SISMA antigo (intermed.sis)
+# Nomes ajustados (sem espaços nem símbolos): acetil CoA → acetil_CoA, succinil CoA → succinil_CoA
+titulo: Glicólise e ciclo de Krebs
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+Glc           = 100   cor #59a14f   pos 409, 40
+PEP           = 10    cor #59a14f   pos 409, 123
+piruvato      = 5     cor #59a14f   pos 409, 200
+acetil_CoA    = 10    cor #555555   pos 409, 271
+citrato       = 15    cor #555555   pos 534, 310
+isocitrato    = 10    cor #555555   pos 605, 372
+cetoglutarato = 15    cor #555555   pos 580, 443
+succinil_CoA  = 10    cor #555555   pos 486, 495
+succinato     = 10    cor #555555   pos 292, 495
+fumarato      = 10    cor #555555   pos 210, 442
+malato        = 5     cor #555555   pos 195, 378
+oxalacetato   = 10    cor #555555   pos 243, 310
+
+# Vias: Origem -> Destino : fórmula
+# ((E*A)/(C+A))   com A = Glc, B = PEP, E = 100, C = 50
+Glc -> PEP : ((100*Glc)/(50+Glc))
+# ((E*A)/(C+A))   com A = PEP, B = piruvato, E = 100, C = 50
+PEP -> piruvato : ((100*PEP)/(50+PEP))
+# ((E*A)/(C+A))   com A = piruvato, B = acetil_CoA, E = 100, C = 50
+piruvato -> acetil_CoA : ((100*piruvato)/(50+piruvato))
+# ((E*A)/(C+A))   com A = acetil_CoA, B = citrato, E = 100, C = 50
+acetil_CoA -> citrato : ((100*acetil_CoA)/(50+acetil_CoA))
+# ((E*A)/(C+A))   com A = oxalacetato, B = citrato, E = 100, C = 50
+oxalacetato -> citrato : ((100*oxalacetato)/(50+oxalacetato))
+# ((E*A)/(C+A))   com A = citrato, B = isocitrato, E = 100, C = 50
+citrato -> isocitrato : ((100*citrato)/(50+citrato))
+# ((E*A)/(C+A))   com A = isocitrato, B = cetoglutarato, E = 100, C = 50
+isocitrato -> cetoglutarato : ((100*isocitrato)/(50+isocitrato))
+# ((E*A)/(C+A))   com A = cetoglutarato, B = succinil_CoA, E = 100, C = 50
+cetoglutarato -> succinil_CoA : ((100*cetoglutarato)/(50+cetoglutarato))
+# ((E*A)/(C+A))   com A = succinil_CoA, B = succinato, E = 100, C = 50
+succinil_CoA -> succinato : ((100*succinil_CoA)/(50+succinil_CoA))
+# ((E*A)/(C+A))   com A = succinato, B = fumarato, E = 100, C = 50
+succinato -> fumarato : ((100*succinato)/(50+succinato))
+# ((E*A)/(C+A))   com A = fumarato, B = malato, E = 100, C = 50
+fumarato -> malato : ((100*fumarato)/(50+fumarato))
+# ((E*A)/(C+A))   com A = malato, B = oxalacetato, E = 100, C = 50
+malato -> oxalacetato : ((100*malato)/(50+malato))
+# ((E*A)/(C+A))   com A = piruvato, B = oxalacetato, E = 100, C = 50
+piruvato -> oxalacetato : ((100*piruvato)/(50+piruvato))
+# ((E*A)/(C+A))   com A = oxalacetato, B = PEP, E = 100, C = 50
+oxalacetato -> PEP : ((100*oxalacetato)/(50+oxalacetato))

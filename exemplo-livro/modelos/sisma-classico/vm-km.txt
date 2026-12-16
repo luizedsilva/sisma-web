@@ -1,0 +1,19 @@
+# Mapa convertido do SISMA antigo (Vm_Km.sis)
+#
+# 1. Abra janela gráfica.
+# 2. Redimensione-a e posicione-a se achar melhor.
+# 3. Aperte a tecla "play".
+# 4. Para repetir, aperte a tecla
+# "rewind" (rebobinar).
+# 5. Para variar os parâmetros Vm e Km, clique na seta e edite os valores
+# (Edit function).
+# 6. Teste a proficiência catalítica fazendo Vm=1e10.
+titulo: Km e Vm (Michaelis-Menten)
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+S    = 100   cor #e15759   pos 290, 268
+P    = 0     cor #4e79a7   pos 510, 268
+
+# Vias: Origem -> Destino : fórmula
+# ((S*Vm)/(S+Km))   com Vm = 10, Km = 50
+S -> P : ((S*10)/(S+50))

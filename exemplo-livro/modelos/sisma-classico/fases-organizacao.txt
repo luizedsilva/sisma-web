@@ -1,0 +1,29 @@
+# Mapa convertido do SISMA antigo (faseorg.sis)
+#
+# 2. Fase de Introdução de
+# Novos Pontos de Vista
+#
+# 4. Fase de Aplicação
+# e Avaliação
+#
+# 3. Fase de Estruturação e
+# de Formalização
+#
+# Rótulos do mapa original: 1. Fase de Exploração
+titulo: Fases de Organização de Atividades
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+Exploração   = 100   cor #edc948   pos 404, 144
+Estruturação = 55    cor #e15759   pos 407, 391
+Aplicação    = 55    cor #4e79a7   pos 201, 240
+Introdução   = 55    cor #59a14f   pos 599, 240
+
+# Vias: Origem -> Destino : fórmula
+# ((Aplicação*km)/(Aplicação+km))   com km = 50
+Aplicação -> Exploração : ((Aplicação*50)/(Aplicação+50))
+# ((Exploração*km)/(Exploração+km))   com km = 50
+Exploração -> Introdução : ((Exploração*50)/(Exploração+50))
+# ((Introdução*km)/(Introdução+km))   com km = 50
+Introdução -> Estruturação : ((Introdução*50)/(Introdução+50))
+# ((Estruturação*km)/(Estruturação+km))   com km = 50
+Estruturação -> Aplicação : ((Estruturação*50)/(Estruturação+50))

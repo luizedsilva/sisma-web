@@ -4,6 +4,7 @@ project:
   resources:
     - modelos/*.json
     - modelos/*.txt
+    - modelos/sisma-classico/*.txt
 
 book:
   title: "Exemplo: SISMA num livro Quarto"
@@ -17,6 +18,7 @@ book:
     - texto.qmd
     - respiracao.qmd
     - fotossintese.qmd
+    - classicos.qmd
     - sobre.qmd
 
 # Padrões do shortcode {{< sisma >}} para o livro todo (opcionais)

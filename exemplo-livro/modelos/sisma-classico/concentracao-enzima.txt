@@ -1,0 +1,20 @@
+# Mapa convertido do SISMA antigo (conc_enz_exerc.sis)
+#
+# 1. Abra janela gráfica e redimensione-a pra melhor visualização.
+# 2. Aperte a tecla "play" e observe no gráfico de progresso a formação do
+# produto P.
+# 3. Rebobine no ícone "rewind" para uma nova simulação.
+# 4. Altere a concentração da enzima e teste a simulação. Para isso, edite a
+# equação clicando em "Edit Function", e digite um valor distinto para Eo (ex:
+# 10).
+# 5. "Rode" novamente a simulação e observe o efeito dessa variação no gráfico
+# de progresso.
+titulo: Efeito da concentração de enzima
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y   [oculto = fora do gráfico]
+S    = 100   cor #e15759   pos 290, 268   oculto
+P    = 0     cor #4e79a7   pos 510, 268
+
+# Vias: Origem -> Destino : fórmula
+# Eo*((S*kcat)/(S+Km))   com Eo = 2, kcat = 5, Km = 50
+S -> P : 2*((S*5)/(S+50))

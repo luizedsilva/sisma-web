@@ -1,0 +1,12 @@
+# Mapa convertido do SISMA antigo (bin.sis)
+titulo: Presa e predador
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+Presa    = 100   cor #59a14f   pos 321, 192
+Predador = 60    cor #e15759   pos 479, 343
+
+# Vias: Origem -> Destino : fórmula
+# t1+t2   com t1 = 20, t2 = 30
+Presa -> Predador : 20+30
+# t3*t4   com t3 = 5, t4 = 5
+Predador -> Presa : 5*5

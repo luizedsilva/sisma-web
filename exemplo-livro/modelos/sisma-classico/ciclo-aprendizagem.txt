@@ -1,0 +1,26 @@
+# Mapa convertido do SISMA antigo (cicloApren2.sis)
+titulo: Ciclo de Aprendizagem
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+Orientação = 85    cor #f28e2b   pos 218, 189
+Execução   = 85    cor #e15759   pos 520, 193
+Ajuste     = 45    cor #555555   pos 273, 344
+Regulação  = 70    cor #b07aa1   pos 582, 346
+
+# Vias: Origem -> Destino : fórmula
+# ((Orientação*km)/(Orientação+km))   com km = 50
+Orientação -> Ajuste : ((Orientação*50)/(Orientação+50))
+# ((Execução*km)/(Execução+km))   com km = 50
+Execução -> Regulação : ((Execução*50)/(Execução+50))
+# ((Ajuste*km)/(Ajuste+km))   com km = 50
+Ajuste -> Orientação : ((Ajuste*50)/(Ajuste+50))
+# ((Regulação*km)/(Regulação+km))   com km = 50
+Regulação -> Execução : ((Regulação*50)/(Regulação+50))
+# ((Orientação*km)/(Orientação+km))   com km = 50
+Orientação -> Execução : ((Orientação*50)/(Orientação+50))
+# ((Regulação*km)/(Regulação+km))   com km = 50
+Regulação -> Ajuste : ((Regulação*50)/(Regulação+50))
+# ((Ajuste*km)/(Ajuste+km))   com km = 50
+Ajuste -> Regulação : ((Ajuste*50)/(Ajuste+50))
+# ((Execução*km)/(Execução+km))   com km = 50
+Execução -> Orientação : ((Execução*50)/(Execução+50))

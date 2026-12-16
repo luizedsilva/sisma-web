@@ -1,0 +1,25 @@
+# Mapa convertido do SISMA antigo (KNF_exerc.sis)
+#
+# 1. Rode a simulação com a janela gráfica aberta.
+# 2. Perceba que o dímero (TR ou RT) possui ao menos uma subunidade inativa
+# que se torna ativa na ligação com o substrato.
+# Nomes ajustados (sem espaços nem símbolos): RR (repetido) → RR_2, S (repetido) → S_2
+titulo: Modelo sequencial (KNF)
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y   [oculto = fora do gráfico]
+TR   = 0     cor #e15759   pos 312, 266
+RT   = 0     cor #4e79a7   pos 491, 270
+RR   = 0     cor #59a14f   pos 292, 386
+RR_2 = 0     cor #edc948   pos 475, 390
+S    = 100   cor #555555   pos 333, 144   oculto
+S_2  = 100   cor #555555   pos 508, 148   oculto
+
+# Vias: Origem -> Destino : fórmula
+# ((T*Vm)/(T+Km))   com T = 50, Vm = 10, Km = 50
+TR -> RR : ((50*10)/(50+50))
+# ((T*Vm)/(T+Km))   com T = 50, Vm = 10, Km = 50
+RT -> RR_2 : ((50*10)/(50+50))
+# ((S*Vm)/(S+Km))   com Vm = 10, Km = 50
+S -> TR : ((S*10)/(S+50))
+# ((S*Vm)/(S+Km))   com Vm = 10, Km = 50
+S_2 -> RT : ((S_2*10)/(S_2+50))

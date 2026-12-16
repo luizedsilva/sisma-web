@@ -1,0 +1,21 @@
+# Mapa convertido do SISMA antigo (glicolise.sis)
+titulo: Glicólise
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+Glc               = 100   cor #555555   pos 70, 262
+Glc6P             = 15    cor #555555   pos 235, 268
+Fru6P             = 15    cor #555555   pos 394, 266
+Fosfoenolpiruvato = 15    cor #555555   pos 569, 274
+Piruvato          = 10    cor #555555   pos 730, 269
+
+# Vias: Origem -> Destino : fórmula
+# ((Glc*Vm)/(Glc+Km))   com Vm = 50, Km = 50
+Glc -> Glc6P : ((Glc*50)/(Glc+50))
+# ((Glc6P*Vm)/(Glc6P+Km))   com Vm = 50, Km = 50
+Glc6P -> Fru6P : ((Glc6P*50)/(Glc6P+50))
+# ((Fru6P*Vm)/(Fru6P+Km))   com Vm = 50, Km = 50
+Fru6P -> Fosfoenolpiruvato : ((Fru6P*50)/(Fru6P+50))
+# ((Fosfoenolpiruvato*Vm)/(Fosfoenolpiruvato+Km))   com Vm = 50, Km = 50
+Fosfoenolpiruvato -> Piruvato : ((Fosfoenolpiruvato*50)/(Fosfoenolpiruvato+50))
+# ((Fru6P*Vm)/(Fru6P+Km))   com Vm = 50, Km = 50
+Fru6P -> Glc6P : ((Fru6P*50)/(Fru6P+50))

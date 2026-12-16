@@ -1,0 +1,20 @@
+# Mapa convertido do SISMA antigo (ajuste_induzido_exerc.sis)
+#
+# 1. Rode a simulação com a janela gráfica aberta.
+# 2. Perceba a necessidade de ativação da HK pelo substrato.
+# 3. Se preferir, altere a afinidade de S por HKclose mudando o valor de Km
+titulo: Ajuste induzido (hexoquinase)
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+HKclose = 0     cor #e15759   pos 276, 193
+HKopen  = 0     cor #4e79a7   pos 524, 195
+S       = 100   cor #59a14f   pos 278, 339
+P       = 0     cor #edc948   pos 518, 342
+
+# Vias: Origem -> Destino : fórmula
+# Vm*S/(Km+S)   com Vm = 50, Km = 50
+S -> HKclose : 50*S/(50+S)
+# Vm*HKclose/(Km+HKclose)   com Vm = 50, Km = 50
+HKclose -> HKopen : 50*HKclose/(50+HKclose)
+# Vm*HKopen/(Km+HKopen)   com Vm = 50, Km = 50
+HKopen -> P : 50*HKopen/(50+HKopen)

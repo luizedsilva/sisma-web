@@ -1,0 +1,18 @@
+# Mapa convertido do SISMA antigo (efetor_pos_exerc.sis)
+#
+# 1. Rode com o gráfico aberto e veja a formação de P acelerada pelo efetor.
+# 2. Altere a constante de velocidade de Ef-->P para k=0.001 e veja a
+# diferença.
+# (o mapa original tinha imagens, que não foram convertidas)
+titulo: Efetor Alostérico Positivo
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y   [oculto = fora do gráfico]
+S    = 100   cor #e15759   pos 272, 184
+P    = 0     cor #4e79a7   pos 528, 186
+Ef   = 100   cor #555555   pos 455, 350   oculto
+
+# Vias: Origem -> Destino : fórmula
+# ((S*Vm)/(S+Km))   com Vm = 10, Km = 50
+S -> P : ((S*10)/(S+50))
+# k*Ef   com k = 0.2
+Ef -> P : 0.2*Ef

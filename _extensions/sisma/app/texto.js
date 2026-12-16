@@ -32,12 +32,14 @@ function formatarNumero(v) {
 function modeloParaTexto(dados) {
   const largura = Math.max(4, ...dados.compostos.map(c => c.name.length));
   const linhas = [];
+  const temOculto = dados.compostos.some(c => c.grafico === false);
   if (dados.titulo) linhas.push(`titulo: ${dados.titulo}`, '');
-  linhas.push('# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y');
+  linhas.push('# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y' + (temOculto ? '   [oculto = fora do gráfico]' : ''));
   dados.compostos.forEach(c => {
     const valor = formatarNumero(c.transparencia).padEnd(5);
     const cor = c.cor && c.cor.levels ? `   cor ${levelsParaHex(c.cor.levels)}` : '';
-    linhas.push(`${c.name.padEnd(largura)} = ${valor}${cor}   pos ${Math.round(c.x)}, ${Math.round(c.y)}`);
+    const oculto = c.grafico === false ? '   oculto' : '';
+    linhas.push(`${c.name.padEnd(largura)} = ${valor}${cor}   pos ${Math.round(c.x)}, ${Math.round(c.y)}${oculto}`);
   });
   linhas.push('', '# Vias: Origem -> Destino : fórmula');
   dados.vias.forEach(v => {
@@ -109,13 +111,17 @@ function textoParaModelo(texto, anterior = null) {
           c.cor = { levels: hexParaLevels(h) };
           return ' ';
         });
+        resto = resto.replace(/\s(?:oculto|oculta)(?![\p{L}\p{N}_])/iu, () => {
+          c.grafico = false;
+          return ' ';
+        });
         resto = resto.replace(/\s(?:pos|posição|posicao)\s*:?\s*(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)/i, (_, x, y) => {
           c.x = parseFloat(x);
           c.y = parseFloat(y);
           return ' ';
         });
         if (resto.trim()) {
-          erros.push({ linha: n, msg: `não entendi "${resto.trim()}". Use: Nome = valor   cor #rrggbb   pos x, y` });
+          erros.push({ linha: n, msg: `não entendi "${resto.trim()}". Use: Nome = valor   cor #rrggbb   pos x, y   oculto` });
         }
         if (c.transparencia < 0 || c.transparencia > 100) {
           erros.push({ linha: n, msg: `o valor de "${c.name}" deve estar entre 0 e 100` });
@@ -205,7 +211,7 @@ function painelTextoAberto() {
 
 function textoDoDiagrama() {
   // Durante/apos a simulação mostra o modelo no estado inicial
-  return modeloParaTexto(backupMapa || serializarMapa());
+  return modeloParaTexto(estadoDoModelo());
 }
 
 // Ajusta a altura da caixa ao conteúdo (com limite)

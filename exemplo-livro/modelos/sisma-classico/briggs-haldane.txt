@@ -1,0 +1,25 @@
+# Mapa convertido do SISMA antigo (briggsHald.sis)
+#
+# 1. Clique para rodar com a janela gráfica aberta.
+# 2. Observe a manutenção de ES em relação a S e P.
+# 3. Rebobine, altere os valores das constantes e veja
+# o resultado.
+# 4. Altere o teor dos compostos (ES, por ex),e veja o resultado
+# 5. Salve somente com outro nome (Save as).
+# Obs: k1=0.1, k2=0.02, k3=0.02
+#
+# Rótulos do mapa original: k1, k2, k3
+titulo: Estado Estacionário de Briggs-Haldane
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+S    = 100   cor #e15759   pos 176, 268
+ES   = 65    cor #4e79a7   pos 400, 269
+P    = 5     cor #59a14f   pos 624, 266
+
+# Vias: Origem -> Destino : fórmula
+# k1*S   com k1 = 0.1
+S -> ES : 0.1*S
+# k2*ES   com k2 = 0.02
+ES -> S : 0.02*ES
+# k3*ES   com k3 = 0.02
+ES -> P : 0.02*ES

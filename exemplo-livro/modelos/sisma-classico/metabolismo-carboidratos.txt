@@ -1,0 +1,60 @@
+# Mapa convertido do SISMA antigo (mapaCHO.sis)
+# (o mapa original tinha imagens, que não foram convertidas)
+titulo: Metabolismo de carboidratos
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y   [oculto = fora do gráfico]
+Glu        = 100   cor #555555   pos 70, 400
+Fru16P     = 50    cor #555555   pos 168, 209   oculto
+G3P        = 50    cor #555555   pos 248, 210
+PEP        = 50    cor #555555   pos 336, 216
+Piruvato   = 50    cor #555555   pos 424, 212   oculto
+acetCoA    = 50    cor #555555   pos 519, 218   oculto
+Oxalac     = 50    cor #555555   pos 580, 483
+Citrat     = 50    cor #555555   pos 618, 66
+Cetoglut   = 50    cor #555555   pos 725, 454   oculto
+Ribose5P   = 50    cor #555555   pos 147, 495
+Glicogênio = 50    cor #555555   pos 155, 40
+Isocitr    = 50    cor #555555   pos 730, 192   oculto
+Glu6P      = 50    cor #555555   pos 124, 303
+
+# Vias: Origem -> Destino : fórmula
+# ((Fosfoenolpiruvato*Vm)/(Fosfoenolpiruvato+Km))   com Fosfoenolpiruvato = 50, Vm = 50, Km = 50
+PEP -> Piruvato : ((50*50)/(50+50))
+# ((Glicogênio*Vm)/(Glicogênio+Km))   com Vm = 50, Km = 50
+Glicogênio -> Glu : ((Glicogênio*50)/(Glicogênio+50))
+# ((Glc*Vm)/(Glc+Km))   com Glc = 50, Vm = 50, Km = 50
+Glu -> Glicogênio : ((50*50)/(50+50))
+# ((Glc*Vm)/(Glc+Km))   com Glc = 50, Vm = 50, Km = 50
+Glu -> Ribose5P : ((50*50)/(50+50))
+# ((Ribose5P*Vm)/(Ribose5P+Km))   com Vm = 50, Km = 50
+Ribose5P -> G3P : ((Ribose5P*50)/(Ribose5P+50))
+# ((Piruvato*Vm)/(Piruvato+Km))   com Vm = 50, Km = 50
+Piruvato -> acetCoA : ((Piruvato*50)/(Piruvato+50))
+# ((Oxalac*Vm)/(Oxalac+Km))   com Vm = 50, Km = 50
+Oxalac -> Citrat : ((Oxalac*50)/(Oxalac+50))
+# ((acetCoA*Vm)/(acetCoA+Km))   com Vm = 50, Km = 50
+acetCoA -> Citrat : ((acetCoA*50)/(acetCoA+50))
+# ((Citrat*Vm)/(Citrat+Km))   com Vm = 50, Km = 50
+Citrat -> Isocitr : ((Citrat*50)/(Citrat+50))
+# ((Isocitr*Vm)/(Isocitr+Km))   com Vm = 50, Km = 50
+Isocitr -> Cetoglut : ((Isocitr*50)/(Isocitr+50))
+# ((Cetoglut*Vm)/(Cetoglut+Km))   com Vm = 50, Km = 50
+Cetoglut -> Oxalac : ((Cetoglut*50)/(Cetoglut+50))
+# ((Oxalac*Vm)/(Oxalac+Km))   com Vm = 50, Km = 50
+Oxalac -> PEP : ((Oxalac*50)/(Oxalac+50))
+# ((PEP*Vm)/(PEP+Km))   com Vm = 50, Km = 50
+PEP -> G3P : ((PEP*50)/(PEP+50))
+# ((Fru6P*Vm)/(Fru6P+Km))   com Fru6P = 50, Vm = 50, Km = 50
+G3P -> PEP : ((50*50)/(50+50))
+# ((Glu*Vm)/(Glu+Km))   com Vm = 50, Km = 50
+Glu -> Glu6P : ((Glu*50)/(Glu+50))
+# ((Glu6P*Vm)/(Glu6P+Km))   com Vm = 50, Km = 50
+Glu6P -> Glu : ((Glu6P*50)/(Glu6P+50))
+# ((Glu6P*Vm)/(Glu6P+Km))   com Vm = 50, Km = 50
+Glu6P -> Fru16P : ((Glu6P*50)/(Glu6P+50))
+# ((Fru16P*Vm)/(Fru16P+Km))   com Vm = 50, Km = 50
+Fru16P -> Glu6P : ((Fru16P*50)/(Fru16P+50))
+# ((Fru16P*Vm)/(Fru16P+Km))   com Vm = 50, Km = 50
+Fru16P -> G3P : ((Fru16P*50)/(Fru16P+50))
+# ((G3P*Vm)/(G3P+Km))   com Vm = 50, Km = 50
+G3P -> Fru16P : ((G3P*50)/(G3P+50))

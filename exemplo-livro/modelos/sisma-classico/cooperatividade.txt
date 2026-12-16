@@ -1,0 +1,10 @@
+# Mapa convertido do SISMA antigo (cooperativ_exerc.sis)
+titulo: Cooperatividade
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y   [oculto = fora do gráfico]
+S    = 100   cor #4e79a7   pos 268, 268   oculto
+P    = 0     cor #e15759   pos 532, 268
+
+# Vias: Origem -> Destino : fórmula
+# (Vm*S*S)/(S*S+Ks*Ks)   com Vm = 10, Ks = 50
+S -> P : (10*S*S)/(S*S+50*50)

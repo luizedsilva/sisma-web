@@ -1,0 +1,26 @@
+# Mapa convertido do SISMA antigo (vitamin_exerc.sis)
+#
+# 1. Rode a simulação observando o gráfico de progresso.
+# 2. Altere o teor da vitamina e veja o resultado.
+# 3. Anule o teor da vitamina.
+titulo: Vitamina
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y   [oculto = fora do gráfico]
+S       = 100   cor #555555   pos 70, 76   oculto
+ES      = 0     cor #555555   pos 288, 78   oculto
+ESco    = 0     cor #555555   pos 506, 78   oculto
+Co      = 0     cor #555555   pos 506, 310   oculto
+P       = 0     cor #e15759   pos 730, 80
+vitamin = 100   cor #b07aa1   pos 233, 460   oculto
+
+# Vias: Origem -> Destino : fórmula
+# k1*S   com k1 = 50
+S -> ES : 50*S
+# k1*ES   com k1 = 0
+ES -> ESco : 0*ES
+# Vm*ESco/(Km+ESco)   com Vm = 10, Km = 50
+ESco -> P : 10*ESco/(50+ESco)
+# k2*Co   com k2 = 10
+Co -> ESco : 10*Co
+# k4*vitam   com k4 = 50, vitam = 50
+vitamin -> Co : 50*50

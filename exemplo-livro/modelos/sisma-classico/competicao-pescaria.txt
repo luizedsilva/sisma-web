@@ -1,0 +1,14 @@
+# Mapa convertido do SISMA antigo (compet2.sis)
+# (o mapa original tinha imagens, que não foram convertidas)
+# Nomes ajustados (sem espaços nem símbolos): Espécie A → Espécie_A, Espécie B → Espécie_B
+titulo: Competição em Pescaria
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+Espécie_A = 65    cor #e15759   pos 316, 192
+Espécie_B = 65    cor #4e79a7   pos 484, 343
+
+# Vias: Origem -> Destino : fórmula
+# ((Espécie A*km)/(Espécie A+km))   com Espécie = 50, A = 0, km = 0.8
+Espécie_A -> Espécie_B : ((Espécie_A*0.8)/(Espécie_A+0.8))
+# ((Espécie B*km)/(Espécie B+km))   com Espécie = 50, B = 0, km = 0.5
+Espécie_B -> Espécie_A : ((Espécie_B*0.5)/(Espécie_B+0.5))

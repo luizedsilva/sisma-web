@@ -1,0 +1,55 @@
+# Mapa convertido do SISMA antigo (mapamusic.sis)
+# (o mapa original tinha imagens, que não foram convertidas)
+titulo: Mapa de Cadências Musicais
+
+# Compostos: Nome = valor inicial (0 a 100)   cor #rrggbb   pos x, y
+I    = 60    cor #b07aa1   pos 370, 197
+IV   = 65    cor #b07aa1   pos 108, 225
+V7   = 100   cor #b07aa1   pos 594, 217
+IIIm = 80    cor #f28e2b   pos 314, 57
+Ir   = 70    cor #f28e2b   pos 328, 478
+dVr7 = 70    cor #59a14f   pos 190, 70
+dV   = 75    cor #f28e2b   pos 458, 330
+VIm7 = 100   cor #edc948   pos 628, 72
+IIm7 = 100   cor #edc948   pos 692, 328
+Im7  = 100   cor #edc948   pos 528, 418
+
+# Vias: Origem -> Destino : fórmula
+# ((I*km)/(I+km))   com km = 50
+I -> IV : ((I*50)/(I+50))
+# ((V*km)/(V+km))   com V = 0, km = 50
+V7 -> I : ((0*50)/(0+50))
+# ((IV*km)/(IV+km))   com km = 50
+IV -> I : ((IV*50)/(IV+50))
+# ((I*km)/(I+km))   com km = 50
+I -> V7 : ((I*50)/(I+50))
+# ((I*km)/(I+km))   com km = 50
+I -> IIIm : ((I*50)/(I+50))
+# ((IIIm*km)/(IIIm+km))   com km = 50
+IIIm -> I : ((IIIm*50)/(IIIm+50))
+# ((Ir*km)/(Ir+km))   com km = 50
+Ir -> dVr7 : ((Ir*50)/(Ir+50))
+# ((dVr7*km)/(dVr7+km))   com km = 50
+dVr7 -> Ir : ((dVr7*50)/(dVr7+50))
+# ((V*km)/(V+km))   com V = 0, km = 50
+V7 -> VIm7 : ((0*50)/(0+50))
+# ((IVm7*km)/(IVm7+km))   com km = 50, IVm7 = 50 (valor padrão)
+VIm7 -> IIIm : ((50*50)/(50+50))
+# ((IV*km)/(IV+km))   com km = 50
+IV -> dVr7 : ((IV*50)/(IV+50))
+# ((dV*km)/(dV+km))   com km = 50
+dV -> V7 : ((dV*50)/(dV+50))
+# ((IIIm*km)/(IIIm+km))   com km = 50
+IIIm -> VIm7 : ((IIIm*50)/(IIIm+50))
+# ((V7*km)/(V7+km))   com km = 50
+V7 -> IIm7 : ((V7*50)/(V7+50))
+# ((IIm7*km)/(IIm7+km))   com km = 50
+IIm7 -> Im7 : ((IIm7*50)/(IIm7+50))
+# ((dVr7*km)/(dVr7+km))   com km = 50
+dVr7 -> IV : ((dVr7*50)/(dVr7+50))
+# ((IVm7*km)/(IVm7+km))   com km = 50, IVm7 = 50 (valor padrão)
+VIm7 -> IIm7 : ((50*50)/(50+50))
+# ((Ir*km)/(Ir+km))   com km = 50
+Ir -> dV : ((Ir*50)/(Ir+50))
+# ((IV*km)/(IV+km))   com km = 50
+IV -> V7 : ((IV*50)/(IV+50))
