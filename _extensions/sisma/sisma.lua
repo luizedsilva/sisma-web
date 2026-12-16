@@ -26,7 +26,7 @@
 local APP_ARQUIVOS = {
   "index.html", "style.css", "config.js", "dialogo.js", "embed.js",
   "sketch.js", "menu.js", "mapa.js", "composto.js", "formula.js", "via.js", "texto.js",
-  "images/favicon.jpg",
+  "images/favicon.jpg", "versao.txt",
 }
 
 local function texto(v)
@@ -46,6 +46,19 @@ local function attr(s)
   return (s:gsub("&", "&amp;"):gsub('"', "&quot;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
 end
 
+-- Versão do aplicativo (hash do conteúdo, gerado por scripts/empacotar-extensao.sh).
+-- Entra no nome da pasta publicada, para que o cache do navegador nunca
+-- misture arquivos de versões diferentes.
+local function versao_app()
+  local f = io.open(quarto.utils.resolve_path("app/versao.txt"), "r")
+  if not f then return "1.0.0" end
+  local v = f:read("*l") or ""
+  f:close()
+  v = v:gsub("[^%w]", "")
+  if v == "" then return "1.0.0" end
+  return "1.0.0-" .. v
+end
+
 local function adicionar_dependencia()
   local recursos = {}
   for _, arq in ipairs(APP_ARQUIVOS) do
@@ -53,7 +66,7 @@ local function adicionar_dependencia()
   end
   quarto.doc.add_html_dependency({
     name = "sisma",
-    version = "1.0.0",
+    version = versao_app(),
     scripts = { "sisma-embed.js" },
     resources = recursos,
   })

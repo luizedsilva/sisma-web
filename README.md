@@ -131,6 +131,11 @@ O aplicativo fica na raiz do repositório. A extensão Quarto leva uma cópia em
 ./scripts/empacotar-extensao.sh
 ```
 
+O script também gera uma impressão digital da versão (`app/versao.txt`), usada
+no nome da pasta publicada e nos links dos scripts. Assim o cache do navegador
+nunca mistura arquivos de versões diferentes. Sem rodar o script, quem já
+visitou o site pode ver uma versão quebrada.
+
 Arquivos principais:
 
 - `sketch.js` — ciclo do p5, interação, menus, simulação e gráfico
